@@ -1,151 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ApniDukaan - Har Dukandaar Ki Apni Online Dukaan</title>
+<title>ApniDukaan - Sabki Dukaan, Ek App</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f0f7f0}
-.header{background:#16a34a;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
-.header h1{font-size:24px}.header p{font-size:13px;opacity:.9}
-.container{max-width:480px;margin:auto;padding:14px}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-h2{font-size:18px;margin-bottom:10px;color:#14532d}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:15px}
-.btn{width:100%;padding:13px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.btn2{background:#fff;color:#16a34a;border:2px solid #16a34a}
-.prod{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
-.prod img{width:55px;height:55px;border-radius:10px;object-fit:cover;background:#e8f5e9}
-.prod b{font-size:15px}.prod small{color:#666}
-.addbtn{background:#16a34a;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.linkbox{background:#dcfce7;padding:12px;border-radius:10px;word-break:break-all;font-size:13px;text-align:center;margin:10px 0}
-.badge{background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f2f2;padding-bottom:80px}
+.header{background:#0a7a42;color:white;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+.header h1{margin:0;font-size:22px}
+.header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.card{background:white;margin:12px;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#0a7a42;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:6px}
+button.secondary{background:#111}
+button.orange{background:#ff6b00}
+button.red{background:#e11d48}
+.shop-card{display:flex;gap:12px;align-items:center}
+.shop-logo{width:60px;height:60px;border-radius:50%;background:#e8f5ee;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;flex-shrink:0}
+.shop-logo img{width:100%;height:100%;object-fit:cover}
+.badge{background:#ffecb3;color:#7a5a00;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.product{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.product:last-child{border:none}
 .hidden{display:none}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ddd}
+.tabs div{flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:bold;cursor:pointer}
+.tabs div.active{color:#0a7a42;border-top:3px solid #0a7a42}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.small{font-size:12px;color:#666}
+.price{font-weight:bold;color:#0a7a42}
 </style>
 </head>
 <body>
-<div class="header"><h1>🛒 ApniDukaan</h1><p>Har Dukandaar Ki Apni Online Dukaan</p></div>
-<div class="container">
 
-<!-- SHOP BANAYEIN -->
-<div id="createBox" class="card">
-<h2>1. Apni Dukaan Banayein</h2>
-<input id="shopName" placeholder="Dukaan ka Naam - Jaise: Ali Pharmacy">
-<select id="shopType"><option>Grocery</option><option>Pharmacy</option><option>Kiryana Store</option><option>Bakery</option></select>
-<input id="shopCity" placeholder="City - Jaise: Lahore" value="Lahore">
-<input id="shopWhats" placeholder="WhatsApp Number - 03001234567">
-<input id="shopAddr" placeholder="Dukaan ka Address">
-<button class="btn" onclick="createShop()">Create My Shop ✅</button>
-<div id="myLink" class="linkbox hidden"></div>
-<button class="btn btn2 hidden" id="shareBtn" onclick="shareShop()">Share My Link on WhatsApp 📲</button>
+<div class="header">
+<h1>🛒 ApniDukaan</h1>
+<p>Sabki Dukaan, Ek App</p>
 </div>
 
-<!-- PRODUCT ADD -->
-<div id="prodBox" class="card hidden">
-<h2>2. Product Add Karein</h2>
-<input id="pName" placeholder="Product Naam - Panadol 500mg">
-<input id="pPrice" type="number" placeholder="Price Rs - 150">
-<select id="pCat"><option>Medicine</option><option>Grocery</option><option>Dairy</option><option>Other</option></select>
-<input id="pImg" placeholder="Photo Link (optional)">
-<button class="btn" onclick="addProduct()">+ Add Product</button>
+<!-- LOGIN / ROLE -->
+<div id="screen-login" class="card">
+<h2>Welcome Bhai! 👋</h2>
+<p class="small">Tum kaun ho?</p>
+<input id="myName" placeholder="Apna Naam likho - Jaise Rizwan">
+<input id="myPhone" placeholder="WhatsApp Number - 923001234567">
+<select id="myRole">
+<option value="customer">Me Customer Hun - Saman Kharidna Hai</option>
+<option value="dukandar">Me Dukandaar Hun - Dukaan Banani Hai</option>
+</select>
+<button onclick="login()">App Me Dakhil Ho Jao →</button>
+<p class="small" style="text-align:center;margin-top:10px">Pehli dafa? Koi baat nahi, naam likho aur andar aa jao!</p>
 </div>
 
-<!-- CUSTOMER VIEW -->
+<!-- CUSTOMER HOME - ALL SHOPS -->
+<div id="screen-customer" class="hidden">
+<div class="card topbar">
+<div><b id="custName">Customer</b><div class="small">Apne mohallay ki Dukaan chuno</div></div>
+<button style="width:auto;padding:8px 12px" class="red" onclick="logout()">Logout</button>
+</div>
 <div class="card">
-<h2>🛍️ <span id="viewShopName">Meri Dukaan</span> <span class="badge" id="viewType">Grocery</span></h2>
-<p style="font-size:13px;color:#666;margin-bottom:10px" id="viewAddr">Lahore - Order karein, WhatsApp pe bhejein!</p>
-<input id="search" placeholder="🔍 Search - Panadol, Chawal..." oninput="render()">
-<div id="list"></div>
+<input id="searchShop" placeholder="🔍 Dukaan dhoondo - Pharmacy, Kiryana..." oninput="renderShops()">
+</div>
+<div id="shopsList"></div>
 </div>
 
-<!-- CART -->
+<!-- DUKANDAR DASHBOARD -->
+<div id="screen-dukandar" class="hidden">
+<div class="card topbar">
+<div><b id="dukName">Dukandaar</b><div class="small" id="subStatus">Subscription: 7 Din FREE Trial</div></div>
+<button style="width:auto;padding:8px 12px" class="red" onclick="logout()">Logout</button>
+</div>
+
+<!-- CREATE SHOP -->
+<div id="createShopCard" class="card">
+<h3>🏪 Apni Dukaan Banayein</h3>
+<input id="shopName" placeholder="Dukaan ka Naam - Jaise Ali Pharmacy">
+<input id="shopType" placeholder="Kis cheez ki Dukaan? - Pharmacy / Kiryana / Bakery">
+<input id="shopArea" placeholder="Area - Jaise Al Noor Town, Lahore">
+<input id="shopWhats" placeholder="WhatsApp Number - 923001234567">
+<label class="small">Apna Logo (Photo):</label>
+<input type="file" id="shopLogoInput" accept="image/*">
+<input id="shopLogoEmoji" placeholder="Ya Emoji Logo - Jaise 💊 🏪 🍞">
+<button onclick="createShop()">Meri Dukaan Bana Do ✅</button>
+</div>
+
+<!-- MY SHOP MANAGE -->
+<div id="myShopCard" class="card hidden">
+<div class="shop-card">
+<div class="shop-logo" id="myShopLogo">🏪</div>
+<div><b id="myShopNameShow"></b><div class="small" id="myShopDetail"></div><span class="badge" id="myShopSub">FREE TRIAL - 7 DIN</span></div>
+</div>
+<button class="orange" onclick="showSubscribe()">🔒 Subscription Lo - Rs 500 / Month</button>
+<div id="subscribeBox" class="hidden" style="background:#fff7ed;padding:10px;border-radius:10px;margin-top:10px">
+<p><b>ApniDukaan Pro - Rs 500 / Month</b><br><span class="small">JazzCash / Easypaisa pe bhejo: 0300-1234567 aur screenshot WhatsApp karo. Admin tumhari Dukaan ON kar dega.</span></p>
+<button onclick="requestSub()">Maine Paisa Bhej Diya Hai ✅</button>
+</div>
+<h3 style="margin-top:16px">➕ Product Add Karo</h3>
+<input id="pName" placeholder="Product Naam - Panadol">
+<input id="pPrice" type="number" placeholder="Rate - 150">
+<button onclick="addProduct()">+ Product Add Karo</button>
+<h3>Mere Products</h3>
+<div id="myProducts"></div>
+<h3>📦 Mere Orders (WhatsApp pe bhi aayenge)</h3>
+<div id="myOrders"></div>
+<button class="secondary" onclick="copyShopLink()">🔗 Apni Dukaan ka Link Copy Karo</button>
+</div>
+</div>
+
+<!-- SHOP DETAIL FOR CUSTOMER -->
+<div id="screen-shopDetail" class="hidden">
 <div class="card">
-<h2>🧺 Cart - <span id="cartCount">0</span> Items</h2>
-<div id="cartList" style="font-size:14px;color:#555">Cart khaali hai</div>
-<h3 style="margin:10px 0">Total: Rs <span id="total">0</span></h3>
-<input id="custName" placeholder="Apna Naam - Ahmed Khan">
-<input id="custAddr" placeholder="Apna Address - Johar Town, Lahore">
-<button class="btn" onclick="orderWhatsApp()">Place Order on WhatsApp ✅</button>
+<button class="secondary" onclick="backToShops()">← Wapis Saari Dukaanein</button>
+<div class="shop-card" style="margin-top:12px">
+<div class="shop-logo" id="detailLogo">🏪</div>
+<div><b id="detailName"></b><div class="small" id="detailInfo"></div></div>
+</div>
+</div>
+<div class="card"><h3>Products</h3><div id="detailProducts"></div></div>
+<div class="card">
+<h3>🛒 Mera Cart</h3>
+<div id="cartItems">Cart khaali hai</div>
+<input id="custAddr" placeholder="Apna Address likho">
+<button class="orange" onclick="placeOrder()">WhatsApp pe Order Bhejo ✅</button>
+</div>
 </div>
 
+<div class="tabs">
+<div id="tab-home" class="active" onclick="goHome()">🏠 Home</div>
+<div onclick="goHome()">🏪 Dukaanein</div>
+<div onclick="alert('Cart dekhne ke liye kisi Dukaan me jao')">🛒 Cart</div>
 </div>
+
 <script>
-let products = JSON.parse(localStorage.getItem('apni_products')||'[]');
-let shop = JSON.parse(localStorage.getItem('apni_shop')||'null');
+let shops = JSON.parse(localStorage.getItem('ad_shops_v2')||'[]');
+let currentUser = JSON.parse(localStorage.getItem('ad_user_v2')||'null');
+let currentShopId = null;
 let cart = [];
-if(products.length==0){
- products=[
-  {name:'Panadol 500mg',price:150,cat:'Medicine',img:'https://via.placeholder.com/100?text=Panadol'},
-  {name:'Dalda Oil 1L',price:650,cat:'Grocery',img:'https://via.placeholder.com/100?text=Oil'},
-  {name:'Basmati Rice 1kg',price:450,cat:'Grocery',img:'https://via.placeholder.com/100?text=Rice'},
-  {name:'Brufen 400mg',price:180,cat:'Medicine',img:'https://via.placeholder.com/100?text=Brufen'}
- ];
- save();
+
+// Demo shops agar pehli dafa hai
+if(shops.length===0){
+  shops=[
+    {id:1, owner:'Ali', name:'Ali Pharmacy', type:'Pharmacy', area:'Al Noor Town, Lahore', whats:'923001234567', logo:'💊', products:[{name:'Panadol 500mg',price:150},{name:'Brufen 400mg',price:180}]},
+    {id:2, owner:'Ahmed', name:'Ahmed Kiryana Store', type:'Kiryana', area:'Walton Cantt, Lahore', whats:'923001234567', logo:'🏪', products:[{name:'Dal Chana 1kg',price:350},{name:'Cheeni 1kg',price:180}]}
+  ];
+  saveShops();
 }
-if(shop){ showShop(); }
-function save(){ localStorage.setItem('apni_products',JSON.stringify(products)); }
+function saveShops(){localStorage.setItem('ad_shops_v2', JSON.stringify(shops))}
+function login(){
+  let name=document.getElementById('myName').value.trim();
+  let phone=document.getElementById('myPhone').value.trim();
+  let role=document.getElementById('myRole').value;
+  if(!name||!phone){alert('Bhai Naam aur Number to likho!');return;}
+  currentUser={name,phone,role};
+  localStorage.setItem('ad_user_v2', JSON.stringify(currentUser));
+  showApp();
+}
+function logout(){localStorage.removeItem('ad_user_v2'); location.reload();}
+function showApp(){
+  document.getElementById('screen-login').classList.add('hidden');
+  if(!currentUser) return;
+  if(currentUser.role==='customer'){
+    document.getElementById('screen-customer').classList.remove('hidden');
+    document.getElementById('custName').innerText='Assalam-o-Alaikum, '+currentUser.name;
+    renderShops();
+  } else {
+    document.getElementById('screen-dukandar').classList.remove('hidden');
+    document.getElementById('dukName').innerText=currentUser.name+' (Dukandaar)';
+    renderMyShop();
+  }
+}
+function renderShops(){
+  let q=(document.getElementById('searchShop').value||'').toLowerCase();
+  let html='';
+  shops.filter(s=> (s.name+s.type+s.area).toLowerCase().includes(q)).forEach(s=>{
+    html+=`<div class="card shop-card"><div class="shop-logo">${s.logoImg?`<img src="${s.logoImg}">`:s.logo||'🏪'}</div><div style="flex:1"><b>${s.name}</b><div class="small">${s.type} • ${s.area}</div><div class="small">${s.products.length} Products • ⭐ 4.8</div></div><button style="width:auto;padding:8px 14px" onclick="openShop(${s.id})">Khollo →</button></div>`;
+  });
+  if(!html) html='<div class="card">Koi Dukaan nahi mili. Dukandaar bano aur pehli Dukaan banao!</div>';
+  document.getElementById('shopsList').innerHTML=html;
+}
+function renderMyShop(){
+  let my=shops.find(s=>s.ownerPhone===currentUser.phone);
+  if(!my){
+    document.getElementById('createShopCard').classList.remove('hidden');
+    document.getElementById('myShopCard').classList.add('hidden');
+    return;
+  }
+  document.getElementById('createShopCard').classList.add('hidden');
+  document.getElementById('myShopCard').classList.remove('hidden');
+  document.getElementById('myShopNameShow').innerText=my.name;
+  document.getElementById('myShopDetail').innerText=my.type+' • '+my.area;
+  document.getElementById('myShopLogo').innerHTML=my.logoImg?`<img src="${my.logoImg}">`:(my.logo||'🏪');
+  document.getElementById('myProducts').innerHTML=my.products.map((p,i)=>`<div class="product"><span>${p.name}</span><span class="price">Rs ${p.price} <button style="width:auto;padding:4px 8px;background:red;display:inline" onclick="delProduct(${i})">X</button></span></div>`).join('')||'Abhi koi product nahi';
+  let orders=JSON.parse(localStorage.getItem('ad_orders_'+my.id)||'[]');
+  document.getElementById('myOrders').innerHTML=orders.map(o=>`<div style="background:#f9f9f9;padding:8px;border-radius:8px;margin:6px 0"><b>${o.cust}</b> - Rs ${o.total}<br><span class="small">${o.items} | ${o.addr}</span></div>`).join('')||'Abhi koi order nahi';
+}
 function createShop(){
- let n=document.getElementById('shopName').value;
- let t=document.getElementById('shopType').value;
- let c=document.getElementById('shopCity').value;
- let w=document.getElementById('shopWhats').value;
- let a=document.getElementById('shopAddr').value;
- if(!n||!w){ alert('Bhai Dukaan ka Naam aur WhatsApp Number to likho!'); return; }
- shop={name:n,type:t,city:c,whats:w,addr:a};
- localStorage.setItem('apni_shop',JSON.stringify(shop));
- showShop();
- document.getElementById('prodBox').classList.remove('hidden');
- alert('Mubarak Ho! ApniDukaan ban gayi! 🎉');
-}
-function showShop(){
- document.getElementById('viewShopName').innerText=shop.name;
- document.getElementById('viewType').innerText=shop.type;
- document.getElementById('viewAddr').innerText=shop.city+' - '+shop.addr;
- let link=location.origin+location.pathname+'?shop='+encodeURIComponent(shop.name);
- let lb=document.getElementById('myLink');
- lb.classList.remove('hidden'); lb.innerText='Tumhara Link: '+link;
- document.getElementById('shareBtn').classList.remove('hidden');
-}
-function shareShop(){
- let msg='Assalam-o-Alaikum! Meri Dukaan *'+shop.name+'* ab online hai! 🛒\nYahan se order karein: '+location.href;
- window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  let name=document.getElementById('shopName').value.trim();
+  let type=document.getElementById('shopType').value.trim();
+  let area=document.getElementById('shopArea').value.trim();
+  let whats=document.getElementById('shopWhats').value.trim();
+  let emoji=document.getElementById('shopLogoEmoji').value.trim()||'🏪';
+  if(!name||!whats){alert('Dukaan ka Naam aur WhatsApp Number zaroori hai!');return;}
+  let file=document.getElementById('shopLogoInput').files[0];
+  let done=(logoImg)=>{
+    let s={id:Date.now(), owner:currentUser.name, ownerPhone:currentUser.phone, name, type:type||'General Store', area:area||'Lahore', whats, logo:emoji, logoImg:logoImg||'', products:[]};
+    shops.push(s); saveShops(); alert('Mubarak Ho! Tumhari Dukaan Ban Gayi: '+name); renderMyShop();
+  };
+  if(file){
+    let r=new FileReader(); r.onload=e=>done(e.target.result); r.readAsDataURL(file);
+  } else done('');
 }
 function addProduct(){
- let n=document.getElementById('pName').value;
- let p=document.getElementById('pPrice').value;
- let c=document.getElementById('pCat').value;
- let img=document.getElementById('pImg').value||'https://via.placeholder.com/100?text='+n;
- if(!n||!p){ alert('Naam aur Price likho bhai!'); return; }
- products.push({name:n,price:Number(p),cat:c,img:img}); save(); render();
- document.getElementById('pName').value=''; document.getElementById('pPrice').value='';
- alert('Product Add Ho Gaya! ✅');
+  let my=shops.find(s=>s.ownerPhone===currentUser.phone);
+  let n=document.getElementById('pName').value.trim();
+  let pr=parseInt(document.getElementById('pPrice').value);
+  if(!n||!pr){alert('Product Naam aur Rate likho!');return;}
+  my.products.push({name:n,price:pr}); saveShops();
+  document.getElementById('pName').value=''; document.getElementById('pPrice').value='';
+  renderMyShop();
 }
-function render(){
- let q=(document.getElementById('search').value||'').toLowerCase();
- let html='';
- products.filter(x=>x.name.toLowerCase().includes(q)).forEach((p,i)=>{
-  html+=`<div class="prod"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br><small>${p.cat} - Rs ${p.price}</small></div><button class="addbtn" onclick="addToCart(${i})">+ Add</button></div>`;
- });
- document.getElementById('list').innerHTML=html||'Koi product nahi mila';
+function delProduct(i){
+  let my=shops.find(s=>s.ownerPhone===currentUser.phone);
+  my.products.splice(i,1); saveShops(); renderMyShop();
 }
-function addToCart(i){ cart.push(products[i]); updateCart(); }
-function updateCart(){
- document.getElementById('cartCount').innerText=cart.length;
- let total=cart.reduce((a,b)=>a+b.price,0);
- document.getElementById('total').innerText=total;
- document.getElementById('cartList').innerHTML=cart.length?cart.map(c=>`• ${c.name} - Rs ${c.price}`).join('<br>'):'Cart khaali hai';
+function openShop(id){
+  currentShopId=id; cart=[];
+  let s=shops.find(x=>x.id===id);
+  document.getElementById('screen-customer').classList.add('hidden');
+  document.getElementById('screen-shopDetail').classList.remove('hidden');
+  document.getElementById('detailName').innerText=s.name;
+  document.getElementById('detailInfo').innerText=s.type+' • '+s.area;
+  document.getElementById('detailLogo').innerHTML=s.logoImg?`<img src="${s.logoImg}">`:(s.logo||'🏪');
+  document.getElementById('detailProducts').innerHTML=s.products.map((p,i)=>`<div class="product"><span>${p.name}</span><span><b class="price">Rs ${p.price}</b> <button style="width:auto;padding:6px 12px;display:inline" onclick="addToCart(${i})">+ Add</button></span></div>`).join('')||'Is Dukaan me abhi product nahi';
+  renderCart();
 }
-function orderWhatsApp(){
- if(cart.length==0){ alert('Pehle koi product Add karo!'); return; }
- let name=document.getElementById('custName').value||'Customer';
- let addr=document.getElementById('custAddr').value||'';
- let total=cart.reduce((a,b)=>a+b.price,0);
- let msg=`*NEW ORDER - ApniDukaan* 🛒\n\nDukaan: ${shop?shop.name:'Meri Dukaan'}\nCustomer: ${name}\nAddress: ${addr}\n\nItems:\n`+cart.map(c=>`• ${c.name} - Rs ${c.price}`).join('\n')+`\n\n*Total: Rs ${total}*`;
- let num=shop?shop.whats:'923001234567';
- window.open('https://wa.me/'+num.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(msg),'_blank');
+function addToCart(i){
+  let s=shops.find(x=>x.id===currentShopId);
+  cart.push(s.products[i]); renderCart();
 }
-render();
+function renderCart(){
+  if(cart.length===0){document.getElementById('cartItems').innerHTML='Cart khaali hai';return;}
+  let total=cart.reduce((a,b)=>a+b.price,0);
+  document.getElementById('cartItems').innerHTML=cart.map(c=>`• ${c.name} - Rs ${c.price}`).join('<br>')+`<br><b>Total: Rs ${total}</b>`;
+}
+function placeOrder(){
+  let s=shops.find(x=>x.id===currentShopId);
+  let addr=document.getElementById('custAddr').value.trim()||'Address nahi diya';
+  if(cart.length===0){alert('Pehle koi product Add karo!');return;}
+  let total=cart.reduce((a,b)=>a+b.price,0);
+  let items=cart.map(c=>`• ${c.name} - Rs ${c.price}`).join('%0A');
+  let msg=`NEW ORDER - ApniDukaan 🛒%0ADukaan: ${s.name}%0ACustomer: ${currentUser.name}%0AAddress: ${addr}%0A%0A${items}%0A%0ATotal: Rs ${total}`;
+  let orders=JSON.parse(localStorage.getItem('ad_orders_'+s.id)||'[]');
+  orders.push({cust:currentUser.name,total,items:cart.map(c=>c.name).join(', '),addr});
+  localStorage.setItem('ad_orders_'+s.id, JSON.stringify(orders));
+  window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
+  cart=[]; renderCart(); alert('Order Dukandaar ke WhatsApp pe chala gaya!');
+}
+function backToShops(){document.getElementById('screen-shopDetail').classList.add('hidden');document.getElementById('screen-customer').classList.remove('hidden');renderShops();}
+function goHome(){backToShops();}
+function showSubscribe(){document.getElementById('subscribeBox').classList.remove('hidden');}
+function requestSub(){alert('Request mil gayi! Admin se kaho tumhari Dukaan ON kar de. JazzCash bhejne ke baad WhatsApp karo.');}
+function copyShopLink(){
+  let my=shops.find(s=>s.ownerPhone===currentUser.phone);
+  let link=location.href+'#shop-'+my.id;
+  navigator.clipboard.writeText(link); alert('Link Copy Ho Gaya! Ab isay apne Customers ko WhatsApp pe bhejo: '+link);
+}
+if(currentUser) showApp();
 </script>
 </body>
 </html>
