@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ApniDukaan V7.1 - PIN Fix</title>
+<title>ApniDukaan V7.1</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f2f2f2;padding-bottom:90px}
-.header{background:#0a7a42;color:white;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+.header{background:#0a7a42;color:white;padding:16px;text-align:center}
 .header h1{margin:0;font-size:22px}
 .card{background:white;margin:12px;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
@@ -20,8 +20,6 @@ button.secondary{background:#111} button.orange{background:#ff6b00} button.red{b
 .badge.green{background:#dcfce7;color:#166534} .badge.redb{background:#fee2e2;color:#991b1b}
 .product{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
 .hidden{display:none}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ddd}
-.tabs div{flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:bold;cursor:pointer}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 .small{font-size:12px;color:#666} .price{font-weight:bold;color:#0a7a42}
 .adminBox{background:#111;color:white}
@@ -32,4 +30,66 @@ button.secondary{background:#111} button.orange{background:#ff6b00} button.red{b
 </style>
 </head>
 <body>
-<div class="header"><h1>🛒 ApniDukaan V7.1</h1><p>💰 Payment Wala • PIN Fix • Har Dukaan Alag</
+<div class="header"><h1>🛒 ApniDukaan V7.1</h1><p>💰 Payment Wala • PIN Fix</p></div>
+
+<div id="screen-login" class="card">
+<h2>Welcome Bhai! 👋</h2>
+<input id="myName" placeholder="Apna Naam" maxlength="30" value="Rizwan">
+<input id="myPhone" placeholder="WhatsApp Number" maxlength="13" value="03216556089">
+<select id="myRole"><option value="customer">Me Customer Hun</option><option value="dukandar">Me Dukandaar Hun</option><option value="admin" selected>Me ADMIN Hun</option></select>
+<div class="passBox"><b>🔒 PIN - Ab Dikhega:</b>
+<div style="display:flex;gap:6px"><input id="myPin" type="text" value="1234" maxlength="4" style="flex:1"><button style="width:90px;margin:6px 0" class="blue" onclick="clearPin()">Saaf Karo</button></div>
+<p class="small">Admin PIN: <b>1234</b> - Pehle se likha hai!</p></div>
+<button onclick="login()">App Me Dakhil Ho Jao →</button>
+<button class="purple" onclick="adminDirect()">👑 Admin Seedha Enter - Bina PIN ke</button>
+<button class="secondary" onclick="resetAll()">🔄 Sab Reset Karo</button>
+</div>
+
+<div id="screen-admin" class="hidden">
+<div class="card adminBox topbar"><div><b>👑 ADMIN - Rizwan Bhai</b><div class="small" style="color:#ccc">Sirf ON/OFF/Delete + Payment Approve</div></div><button style="width:auto;padding:8px 12px" class="red" onclick="logout()">Logout</button></div>
+<div class="card"><div class="stat"><div><b id="statShops">0</b><div class="small">Dukaanein</div></div><div><b id="statPaid">0</b><div class="small">PAID</div></div><div><b id="statPending">0</b><div class="small">Payment Pending</div></div></div></div>
+<div class="card payBox"><h3>💰 Meri Payment Details</h3><p><b>JazzCash:</b> 0300-1234567 - Rizwan<br><b>Easypaisa:</b> 0300-1234567 - Rizwan</p></div>
+<div class="card"><h3>🏪 Dukaanein</h3><input id="adminSearch" placeholder="Dhoondo..." oninput="renderAdmin()"><div id="adminList"></div></div>
+<div class="card"><h3>⏳ Payment Requests</h3><div id="payRequests"></div></div>
+</div>
+
+<div id="screen-customer" class="hidden">
+<div class="card topbar"><div><b id="custName">Customer</b><div class="small">Payment Seedha Dukandaar ko</div></div><button style="width:auto;padding:8px 12px" class="red" onclick="logout()">Logout</button></div>
+<div class="card"><input id="searchShop" placeholder="🔍 Dukaan dhoondo..." oninput="renderShops()"></div>
+<div id="shopsList"></div>
+</div>
+<div id="screen-dukandar" class="hidden">
+<div class="card topbar"><div><b id="dukName">Dukandaar</b><div class="small">🔒 Sirf Tumhari Dukaan</div></div><button style="width:auto;padding:8px 12px" class="red" onclick="logout()">Logout</button></div>
+<div id="createShopCard" class="card"><h3>🏪 Apni Dukaan Banayein</h3><input id="shopName" placeholder="Dukaan ka Naam" maxlength="40"><input id="shopType" placeholder="Kis cheez ki Dukaan?" maxlength="30"><input id="shopArea" placeholder="Area" maxlength="40"><input id="shopWhats" placeholder="WhatsApp Number" maxlength="13"><input id="shopJazz" placeholder="Apna JazzCash Number" maxlength="13"><input id="shopEasy" placeholder="Apna Easypaisa Number" maxlength="13"><label class="small">Logo:</label><input type="file" id="shopLogoInput" accept="image/*"><input id="shopLogoEmoji" placeholder="Emoji - 💊 🏪" maxlength="4"><button onclick="createShop()">Meri Dukaan Bana Do ✅</button></div>
+<div id="myShopCard" class="card hidden">
+<div class="shop-card"><div class="shop-logo" id="myShopLogo">🏪</div><div><b id="myShopNameShow"></b><div class="small" id="myShopDetail"></div><span class="badge" id="myShopSub">FREE TRIAL</span></div></div>
+<div id="bandMsg" class="hidden" style="background:#fee2e2;padding:10px;border-radius:10px;margin-top:10px"><b>⛔ Dukaan BAND Hai!</b></div>
+<div class="payBox"><h3>💰 Subscription Payment - Admin ko bhejo</h3><p><b>Rs 500 / Month</b><br>JazzCash: <b>0300-1234567</b> (Rizwan)</p><input id="transId" placeholder="Transaction ID likho" maxlength="30"><select id="payMethod"><option>JazzCash se bheja</option><option>Easypaisa se bheja</option><option>Bank Transfer se bheja</option></select><button class="purple" onclick="sendPayRequest()">💰 Payment Request Bhejo - Rs 500</button><p class="small" id="myPayStatus"></p></div>
+<h3>➕ Product Add Karo</h3><input id="pName" placeholder="Product Naam" maxlength="40"><input id="pPrice" type="number" placeholder="Rate" max="100000"><button onclick="addProduct()">+ Product Add Karo</button><h3>Mere Products</h3><div id="myProducts"></div><h3>📦 Mere Orders</h3><div id="myOrders"></div>
+<div class="payBox2"><h3>💰 Meri Payment Details</h3><p class="small" id="myPayDetails"></p><input id="editJazz" placeholder="Apna JazzCash badlo" maxlength="13"><button class="blue" onclick="updatePay()">Payment Number Update Karo</button></div>
+<button class="secondary" onclick="copyShopLink()">🔗 Link Copy Karo</button>
+</div>
+</div>
+
+<div id="screen-shopDetail" class="hidden">
+<div class="card"><button class="secondary" onclick="backToShops()">← Wapis</button><div class="shop-card" style="margin-top:12px"><div class="shop-logo" id="detailLogo">🏪</div><div><b id="detailName"></b><div class="small" id="detailInfo"></div><div class="small" id="detailPayInfo" style="color:#0a7a42;font-weight:bold"></div></div></div></div>
+<div class="card"><h3>Products</h3><div id="detailProducts"></div></div>
+<div class="card"><h3>🛒 Mera Cart + Payment</h3><div id="cartItems">Cart khaali hai</div><input id="custAddr" placeholder="Apna Address" maxlength="100"><label class="small"><b>Payment Chuno - Paisa Seedha Dukandaar ko:</b></label><select id="custPay"><option value="COD">💵 Cash on Delivery</option><option value="JazzCash">📱 JazzCash - Dukandaar ko</option><option value="Easypaisa">📱 Easypaisa - Dukandaar ko</option></select><div id="custPayHint" class="payBox2 small"></div><button class="orange" onclick="placeOrder()">Order + Payment Bhejo ✅</button></div>
+</div>
+
+<script>
+function safe(t){if(t==null)return '';return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').substring(0,100)}
+function hashPin(p,ph){let s='ApniDukaan-'+ph+'-'+p;let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h}return 'H'+Math.abs(h).toString(16)}
+function onlyDigits(v){return String(v).replace(/[^0-9]/g,'')}
+function cleanPrice(v){let n=parseInt(v);if(isNaN(n)||n<=0)return 0;if(n>100000)return 100000;return n}
+function clearPin(){document.getElementById('myPin').value=''}
+function adminDirect(){localStorage.setItem('ad_user_v7',JSON.stringify({name:'Rizwan',phone:'03216556089',role:'admin'}));location.reload()}
+function resetAll(){if(confirm('Sab Reset kar dun?')){localStorage.clear();location.reload()}}
+let shops=JSON.parse(localStorage.getItem('ad_shops_v7')||'[]');
+let users=JSON.parse(localStorage.getItem('ad_users_v7')||'{}');
+let payReqs=JSON.parse(localStorage.getItem('ad_payreq_v7')||'[]');
+let currentUser=JSON.parse(localStorage.getItem('ad_user_v7')||'null');
+let currentShopId=null;let cart=[];
+if(shops.length===0){let p1=hashPin('1111','923001234567');shops=[{id:1,owner:'Ali',ownerPhone:'923001234567',pinHash:p1,name:'Ali Pharmacy',type:'Pharmacy',area:'Al Noor Town, Lahore',whats:'923001234567',jazz:'923001234567',easy:'923001234567',logo:'💊',logoImg:'',active:true,sub:'PAID',products:[{name:'Panadol 500mg',price:150}]}];users['923001234567']={pinHash:p1,name:'Ali'};saveAll()}
+function saveAll(){localStorage.setItem('ad_shops_v7',JSON.stringify(shops));localStorage.setItem('ad_users_v7',JSON.stringify(users));localStorage.setItem('ad_payreq_v7',JSON.stringify(payReqs))}
+function login(){let name
