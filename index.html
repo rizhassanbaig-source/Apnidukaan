@@ -3,303 +3,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ApniDukaan - Mega Billa Wala</title>
+<title>ApniDukaan - Ultra Animated</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',system-ui}
-body{margin:0;background:linear-gradient(180deg,#fef3c7,#fff7ed,#f6f7fb);min-height:100vh;color:#111;overflow-x:hidden}
-header{background:linear-gradient(135deg,#6d28d9,#db2777,#f59e0b,#6d28d9);background-size:300% 300%;animation:grad 8s ease infinite;color:#fff;padding:16px 14px 12px;border-radius:0 0 24px 24px;position:sticky;top:0;z-index:20}
-@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-header h1{margin:0;font-size:22px}
-.wrap{max-width:520px;margin:auto;padding:14px 14px 310px;position:relative;z-index:10}
-.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 20px rgba(0,0,0,.08);animation:pop .5s ease}
-@keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-input,select{width:100%;padding:13px;border:1.5px solid #e5e7eb;border-radius:12px;margin:7px 0;font-size:15px}
-button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;margin:6px 0;color:#fff;background:linear-gradient(135deg,#6d28d9,#db2777)}
-button.b{background:#111}button.g{background:#16a34a}button.o{background:#f59e0b}button.r{background:#ef4444}
-.row{display:flex;gap:10px}.row button{flex:1}
-.shop{display:flex;gap:12px;align-items:center;background:#fff;padding:12px;border-radius:16px;margin:10px 0}
-.logo{width:52px;height:52px;border-radius:14px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;font-size:26px}
-.small{font-size:12px;color:#666}
-.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#dcfce7}
-.badge.red{background:#fee2e2}
-.prod{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f1f1}
-.price{color:#db2777;font-weight:800}
-.hidden{display:none}
-.top{display:flex;justify-content:space-between;align-items:center}
-.pill{background:#fff;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700}
-.robot{display:flex;gap:10px;align-items:center;background:#f9fafb;border:1.5px solid #e5e7eb;padding:12px;border-radius:12px;margin:8px 0}
-.robot input{width:22px;height:22px;margin:0}
-.wave{display:inline-block;animation:wave 1.5s infinite}
-@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(20deg)}75%{transform:rotate(-10deg)}}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 
-/* ================= MEGA WALKING CAT ================= */
-.billaZone{
+body{
+  margin:0;
+  min-height:100vh;
+  color:#1e1b4b;
+  overflow-x:hidden;
+  background:linear-gradient(-45deg,#fef3c7,#fce7f3,#e0e7ff,#dcfce7);
+  background-size:400% 400%;
+  animation:bgShift 14s ease infinite;
+}
+@keyframes bgShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Floating Animated Background Orbs & Icons */
+.bg-fx{
   position:fixed;
-  bottom:0;left:0;right:0;
-  z-index:25;
+  inset:0;
   pointer-events:none;
-  height:270px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
+  z-index:1;
+  overflow:hidden;
 }
-.cat-walker{
+.orb{
   position:absolute;
-  bottom:26px;
-  left:10px;
-  width:270px;
+  border-radius:50%;
+  filter:blur(45px);
+  opacity:0.55;
+  animation:floatOrb 12s ease-in-out infinite alternate;
+}
+.orb1{width:240px;height:240px;background:#c084fc;top:8%;left:-60px}
+.orb2{width:280px;height:280px;background:#f472b6;bottom:10%;right:-70px;animation-delay:-4s}
+.orb3{width:200px;height:200px;background:#fbbf24;top:48%;left:55%;animation-delay:-8s}
+
+@keyframes floatOrb{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(35px,-45px) scale(1.18)}
+}
+
+.floater{
+  position:absolute;
+  font-size:24px;
+  opacity:0.22;
+  animation:riseUp 16s linear infinite;
+  bottom:-40px;
+}
+@keyframes riseUp{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  15%{opacity:0.25}
+  85%{opacity:0.25}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+/* Animated Sticky Header */
+header{
+  background:linear-gradient(135deg,#4f46e5,#9333ea,#db2777,#f59e0b);
+  background-size:300% 300%;
+  animation:grad 7s ease infinite;
+  color:#fff;
+  padding:16px 16px 14px;
+  border-radius:0 0 28px 28px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-shadow:0 10px 28px rgba(124,58,237,0.32);
+  backdrop-filter:blur(10px);
+}
+@keyframes grad{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.head-inner{
+  max-width:520px;
+  margin:auto;
   display:flex;
-  flex-direction:column;
   align-items:center;
-  pointer-events:auto;
-  cursor:pointer;
-  transition:transform 0.2s ease;
-  will-change:left;
+  justify-content:space-between;
 }
-.billaBubble{
-  background:#fff;
-  border:2px solid #f59e0b;
+.brand-box{display:flex;align-items:center;gap:12px}
+.brand-logo{
+  width:48px;height:48px;
+  background:rgba(255,255,255,0.2);
+  border:1.5px solid rgba(255,255,255,0.45);
   border-radius:16px;
-  padding:8px 14px;
-  font-size:13px;
-  font-weight:800;
-  color:#111;
-  box-shadow:0 6px 16px rgba(0,0,0,.18);
-  margin-bottom:4px;
-  white-space:nowrap;
-  position:relative;
-  animation:bub 2.5s ease-in-out infinite;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;
+  animation:logoBounce 2.6s ease-in-out infinite;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
 }
-.billaBubble:after{
+@keyframes logoBounce{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-4px) rotate(-6deg)}
+}
+header h1{margin:0;font-size:21px;letter-spacing:0.3px;display:flex;align-items:center;gap:7px}
+.ver-pill{
+  font-size:10px;
+  background:#fff;
+  color:#6d28d9;
+  padding:3px 9px;
+  border-radius:20px;
+  font-weight:800;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+.live-dot{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(0,0,0,0.22);
+  padding:5px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;
+}
+.pulse{
+  width:8px;height:8px;border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 0 0 rgba(74,222,128,0.8);
+  animation:pulseRing 1.6s infinite;
+}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(74,222,128,0.8)}
+  70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}
+  100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}
+}
+
+/* Main Container & Glass Cards */
+.wrap{
+  max-width:520px;
+  margin:auto;
+  padding:16px 14px 60px;
+  position:relative;
+  z-index:10;
+}
+.card{
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1.5px solid rgba(255,255,255,0.9);
+  border-radius:22px;
+  padding:18px;
+  margin:14px 0;
+  box-shadow:0 12px 32px rgba(79,70,229,0.10);
+  animation:cardEntrance 0.55s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes cardEntrance{
+  from{opacity:0;transform:translateY(26px) scale(0.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Inputs & Interactive Focus */
+input,select{
+  width:100%;
+  padding:13px 14px;
+  border:1.5px solid #e2e8f0;
+  border-radius:14px;
+  margin:7px 0;
+  font-size:15px;
+  background:rgba(255,255,255,0.95);
+  transition:all 0.25s ease;
+  outline:none;
+}
+input:focus,select:focus{
+  border-color:#8b5cf6;
+  box-shadow:0 0 0 4px rgba(139,92,246,0.16);
+  transform:translateY(-1px);
+}
+
+/* Shimmer Animated Buttons */
+button{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:14px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  margin:7px 0;
+  color:#fff;
+  background:linear-gradient(135deg,#6d28d9,#db2777);
+  box-shadow:0 8px 20px rgba(219,39,119,0.28);
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.18s ease, box-shadow 0.18s ease;
+}
+button::after{
   content:'';
   position:absolute;
-  bottom:-8px;left:50%;
-  width:12px;height:12px;
+  top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+  transform:skewX(-20deg);
+  animation:shimmer 3.2s infinite;
+}
+@keyframes shimmer{
+  0%{left:-100%}
+  45%,100%{left:150%}
+}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(109,40,217,0.34)}
+button:active{transform:scale(0.96)}
+
+button.b{background:linear-gradient(135deg,#1e293b,#0f172a);box-shadow:0 6px 16px rgba(15,23,42,0.22)}
+button.g{background:linear-gradient(135deg,#16a34a,#059669);box-shadow:0 8px 20px rgba(22,163,74,0.28)}
+button.o{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 8px 20px rgba(245,158,11,0.28)}
+button.r{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 16px rgba(239,68,68,0.25)}
+
+.row{display:flex;gap:10px}.row button{flex:1}
+
+/* Animated Shop Cards */
+.shop{
+  display:flex;gap:12px;align-items:center;
   background:#fff;
-  border-right:2px solid #f59e0b;
-  border-bottom:2px solid #f59e0b;
-  transform:translateX(-50%) rotate(45deg);
+  padding:13px;
+  border-radius:18px;
+  margin:11px 0;
+  border:1.5px solid #f1f5f9;
+  box-shadow:0 6px 16px rgba(0,0,0,0.04);
+  transition:all 0.25s cubic-bezier(0.22,1,0.36,1);
+  animation:slideIn 0.45s ease both;
 }
-@keyframes bub{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-
-.cat-svg{
-  width:260px;
-  height:175px;
-  overflow:visible;
-  filter:drop-shadow(0 12px 16px rgba(0,0,0,0.32));
+.shop:hover{
+  transform:translateY(-3px) scale(1.01);
+  border-color:#ddd6fe;
+  box-shadow:0 12px 24px rgba(109,40,217,0.12);
 }
-.cat-walker.flip .cat-svg{
-  transform:scaleX(-1);
-}
-.cat-body-bob{
-  animation:bodyBob 0.5s ease-in-out infinite alternate;
-}
-@keyframes bodyBob{
-  0%{transform:translateY(0px)}
-  100%{transform:translateY(-4px)}
-}
-.cat-tail{
-  transform-origin:42px 98px;
-  animation:tailWag 1.35s ease-in-out infinite alternate;
-}
-@keyframes tailWag{
-  0%{transform:rotate(-14deg)}
-  100%{transform:rotate(18deg)}
-}
-.cat-head{
-  transform-origin:192px 72px;
-  animation:headNod 2s ease-in-out infinite alternate;
-}
-@keyframes headNod{
-  0%{transform:rotate(-3deg)}
-  100%{transform:rotate(4deg)}
-}
-.cat-ear-l{
-  transform-origin:186px 38px;
-  animation:earTwitch 4s infinite;
-}
-@keyframes earTwitch{
-  0%,90%,100%{transform:rotate(0deg)}
-  93%{transform:rotate(-12deg)}
-  96%{transform:rotate(4deg)}
-}
-.cat-eye{
-  transform-origin:214px 56px;
-  animation:eyeBlink 4s infinite;
-}
-@keyframes eyeBlink{
-  0%,92%,100%{transform:scaleY(1)}
-  95%{transform:scaleY(0.08)}
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(-16px)}
+  to{opacity:1;transform:translateX(0)}
 }
 
-.leg-fl{transform-origin:182px 112px;animation:walkA 0.55s ease-in-out infinite alternate}
-.leg-br{transform-origin:76px 112px;animation:walkA 0.55s ease-in-out infinite alternate}
-.leg-fr{transform-origin:168px 112px;animation:walkB 0.55s ease-in-out infinite alternate}
-.leg-bl{transform-origin:92px 112px;animation:walkB 0.55s ease-in-out infinite alternate}
-
-@keyframes walkA{
-  0%{transform:rotate(-24deg)}
-  100%{transform:rotate(24deg)}
+.logo{
+  width:54px;height:54px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#f3e8ff,#fce7f3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:27px;
+  box-shadow:inset 0 2px 6px rgba(255,255,255,0.9), 0 4px 10px rgba(109,40,217,0.12);
 }
-@keyframes walkB{
-  0%{transform:rotate(24deg)}
-  100%{transform:rotate(-24deg)}
+.small{font-size:12.5px;color:#64748b}
+.badge{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+  background:#dcfce7;
+  color:#15803d;
+}
+.badge.red{background:#fee2e2;color:#b91c1c}
+
+.prod{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 4px;
+  border-bottom:1px solid #f1f5f9;
+  transition:background 0.2s;
+}
+.prod:hover{background:#faf5ff;border-radius:10px}
+.price{color:#db2777;font-weight:800;font-size:15px}
+.hidden{display:none !important}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+
+.pill{
+  flex:1;
+  text-align:center;
+  background:linear-gradient(135deg,#ffffff,#f8fafc);
+  border:1.5px solid #e2e8f0;
+  padding:10px 8px;
+  border-radius:16px;
+  font-size:12.5px;
+  font-weight:800;
+  box-shadow:0 4px 12px rgba(0,0,0,0.04);
+  transition:transform 0.2s;
+}
+.pill:hover{transform:translateY(-2px)}
+
+.robot{
+  display:flex;gap:10px;align-items:center;
+  background:linear-gradient(135deg,#f8fafc,#f3e8ff);
+  border:1.5px solid #ddd6fe;
+  padding:12px;border-radius:14px;margin:8px 0;
+  transition:all 0.25s;
+}
+.robot input{width:22px;height:22px;margin:0;accent-color:#7c3aed;cursor:pointer}
+
+.wave{display:inline-block;animation:wave 1.6s infinite;transform-origin:70% 70%}
+@keyframes wave{
+  0%,100%{transform:rotate(0)}
+  20%{transform:rotate(22deg)}
+  40%{transform:rotate(-10deg)}
+  60%{transform:rotate(18deg)}
 }
 
-.cat-walker.paused .leg-fl,
-.cat-walker.paused .leg-br,
-.cat-walker.paused .leg-fr,
-.cat-walker.paused .leg-bl{
-  animation:none;
-  transform:rotate(0deg);
+/* Cart Pop Animation */
+.cart-box{
+  background:linear-gradient(135deg,#fdf2f8,#f5f3ff);
+  border:1.5px dashed #f472b6;
+  padding:13px;
+  border-radius:14px;
+  margin-top:12px;
+  transition:transform 0.25s ease;
+}
+.cart-bump{animation:bump 0.35s ease}
+@keyframes bump{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.03)}
+  100%{transform:scale(1)}
 }
 
-.billaFloor{
-  width:100%;
-  height:28px;
-  background:linear-gradient(180deg,#fde68a,#f59e0b);
-  border-top:4px solid #d97706;
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
-  font-size:15px;
+/* Toast Notification */
+.toast{
+  position:fixed;
+  bottom:22px;left:50%;
+  transform:translateX(-50%) translateY(90px);
+  background:#1e1b4b;
+  color:#fff;
+  padding:11px 20px;
+  border-radius:30px;
+  font-size:13.5px;
   font-weight:700;
-  color:#78350f;
+  box-shadow:0 10px 25px rgba(0,0,0,0.28);
+  z-index:99;
+  opacity:0;
+  transition:all 0.35s cubic-bezier(0.22,1,0.36,1);
+  pointer-events:none;
+  white-space:nowrap;
 }
-@media(max-width:560px){
-  .cat-svg{width:225px;height:150px}
-  .cat-walker{width:235px}
-  .wrap{padding-bottom:270px}
+.toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
 }
 </style>
 </head>
 <body>
 
-<div class="billaZone">
-  <div class="cat-walker" id="catWalker" onclick="billaMeow()" title="Billa pe click karo!">
-    <div class="billaBubble" id="billaTalk">Meow! 😺 Naam likho, andar aao!</div>
-
-    <svg class="cat-svg" viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="furMain" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f97316"/>
-          <stop offset="65%" stop-color="#ea580c"/>
-          <stop offset="100%" stop-color="#c2410c"/>
-        </linearGradient>
-        <linearGradient id="furBelly" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fed7aa"/>
-          <stop offset="100%" stop-color="#ffedd5"/>
-        </linearGradient>
-        <linearGradient id="furDark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c2410c"/>
-          <stop offset="100%" stop-color="#9a3412"/>
-        </linearGradient>
-        <radialGradient id="irisGrad" cx="40%" cy="35%" r="60%">
-          <stop offset="0%" stop-color="#fef08a"/>
-          <stop offset="60%" stop-color="#eab308"/>
-          <stop offset="100%" stop-color="#a16207"/>
-        </radialGradient>
-      </defs>
-
-      <!-- Back Left Leg -->
-      <g class="leg-bl">
-        <path d="M84 108 C80 132, 76 150, 82 162 C85 166, 99 166, 99 159 C99 153, 92 153, 94 135 L100 108 Z" fill="url(#furDark)"/>
-        <ellipse cx="90" cy="162" rx="10" ry="6" fill="#ffedd5"/>
-      </g>
-
-      <!-- Front Left Leg -->
-      <g class="leg-fl">
-        <path d="M166 108 C163 132, 160 150, 165 162 C168 166, 182 166, 182 159 C182 153, 175 153, 176 135 L181 108 Z" fill="url(#furDark)"/>
-        <ellipse cx="173" cy="162" rx="10" ry="6" fill="#ffedd5"/>
-      </g>
-
-      <!-- Fluffy Animated Tail -->
-      <g class="cat-tail">
-        <path d="M62 96 C30 82, 12 45, 26 22 C34 11, 47 19, 40 32 C31 49, 44 72, 68 84 Z" fill="url(#furMain)" stroke="#9a3412" stroke-width="1.5"/>
-        <path d="M25 36 Q32 37 37 33" stroke="#9a3412" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <path d="M31 55 Q38 55 43 51" stroke="#9a3412" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <path d="M44 73 Q50 72 53 67" stroke="#9a3412" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      </g>
-
-      <!-- Main Torso -->
-      <g class="cat-body-bob">
-        <path d="M58 93 C58 68, 95 63, 138 66 C168 68, 190 75, 193 97 C195 119, 173 127, 128 127 C84 127, 58 117, 58 93 Z" fill="url(#furMain)"/>
-        <path d="M90 122 C124 128, 168 127, 187 109 C195 97, 193 84, 184 78 C178 97, 158 115, 90 122 Z" fill="url(#furBelly)"/>
-        <path d="M95 66 Q98 81 92 90" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M114 66 Q117 83 111 92" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M133 66 Q136 82 130 91" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <path d="M152 68 Q154 80 149 87" stroke="#9a3412" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      </g>
-
-      <!-- Back Right Leg -->
-      <g class="leg-br">
-        <path d="M68 105 C62 130, 59 150, 65 163 C68 168, 84 168, 84 160 C84 154, 75 154, 78 135 L85 105 Z" fill="url(#furMain)"/>
-        <ellipse cx="75" cy="163" rx="11" ry="6" fill="#fff"/>
-      </g>
-
-      <!-- Front Right Leg -->
-      <g class="leg-fr">
-        <path d="M174 106 C172 131, 171 150, 175 163 C178 168, 194 168, 194 160 C194 154, 185 154, 187 135 L190 106 Z" fill="url(#furMain)"/>
-        <ellipse cx="185" cy="163" rx="11" ry="6" fill="#fff"/>
-      </g>
-
-      <!-- Cat Head -->
-      <g class="cat-head">
-        <polygon points="198,39 210,12 224,40" fill="#c2410c"/>
-        <g class="cat-ear-l">
-          <polygon points="178,42 187,10 206,36" fill="url(#furMain)"/>
-          <polygon points="182,39 188,18 200,36" fill="#fbcfe8"/>
-        </g>
-
-        <ellipse cx="207" cy="60" rx="32" ry="28" fill="url(#furMain)"/>
-        <ellipse cx="222" cy="69" rx="20" ry="15" fill="#ffedd5"/>
-
-        <path d="M194 40 L198 48 L203 42 L207 48 L212 40" stroke="#9a3412" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-
-        <g class="cat-eye">
-          <ellipse cx="214" cy="56" rx="7" ry="7.5" fill="url(#irisGrad)"/>
-          <ellipse cx="215" cy="56" rx="2.6" ry="6.2" fill="#111"/>
-          <circle cx="212.5" cy="53.5" r="2" fill="#fff"/>
-        </g>
-
-        <polygon points="235,63 241,63 238,68" fill="#f43f5e"/>
-
-        <path d="M238 68 Q233 74 227 71" stroke="#78350f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M238 68 Q241 74 244 71" stroke="#78350f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-
-        <line x1="231" y1="66" x2="260" y2="62" stroke="#fff" stroke-width="1.8" opacity="0.92"/>
-        <line x1="231" y1="69" x2="262" y2="69" stroke="#fff" stroke-width="1.8" opacity="0.92"/>
-        <line x1="230" y1="72" x2="257" y2="77" stroke="#fff" stroke-width="1.8" opacity="0.92"/>
-
-        <path d="M179 79 Q201 88 219 81" stroke="#dc2626" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-        <circle cx="212" cy="87" r="5" fill="#facc15" stroke="#ca8a04" stroke-width="1.4"/>
-      </g>
-    </svg>
-  </div>
-
-  <div class="billaFloor">
-    <span>🐾</span>
-    <span>🧶 Wool Ball</span>
-    <span>🐟 Machli</span>
-    <span>🥛 Doodh</span>
-    <span>🐾</span>
-  </div>
+<!-- Animated Floating Background -->
+<div class="bg-fx">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <span class="floater" style="left:10%;animation-duration:14s;animation-delay:0s">🛍️</span>
+  <span class="floater" style="left:28%;animation-duration:18s;animation-delay:3s">✨</span>
+  <span class="floater" style="left:52%;animation-duration:15s;animation-delay:6s">🚀</span>
+  <span class="floater" style="left:75%;animation-duration:19s;animation-delay:2s">💎</span>
+  <span class="floater" style="left:88%;animation-duration:13s;animation-delay:5s">📦</span>
 </div>
 
+<!-- Floating Toast -->
+<div id="toast" class="toast">✨ Welcome to ApniDukaan!</div>
+
+<!-- Animated Header -->
 <header>
-  <div style="display:flex;align-items:center;gap:10px">
-    <div style="font-size:44px">🐱</div>
-    <div>
-      <h1>ApniDukaan <span style="font-size:11px;background:#fff;color:#7c3aed;padding:3px 8px;border-radius:20px">V8.6 MEGA BILLA</span></h1>
-      <p style="margin:4px 0 0;opacity:.9;font-size:13px">Chalti Phirti Billi ke saath Dukaan! 😺 Lahore</p>
+  <div class="head-inner">
+    <div class="brand-box">
+      <div class="brand-logo">🏪</div>
+      <div>
+        <h1>ApniDukaan <span class="ver-pill">V10 ULTRA</span></h1>
+        <p style="margin:3px 0 0;opacity:.92;font-size:12.5px">Smart Digital Bazaar • Lahore ✨</p>
+      </div>
     </div>
+    <div class="live-dot"><span class="pulse"></span> LIVE</div>
   </div>
 </header>
 
 <div class="wrap">
+  <!-- LOGIN -->
   <div id="login" class="card">
-    <h2 style="margin:0"><span class="wave">👋</span> Welcome Bhai!</h2>
-    <p class="small">Neeche dekho, bari billi chal phir rahi hai! Naam likho!</p>
+    <h2 style="margin:0 0 4px"><span class="wave">👋</span> Khush Amdeed Bhai!</h2>
+    <p class="small" style="margin-top:0">Apni digital dukaan aur shopping ka naya andaaz!</p>
     <input id="n" placeholder="Apna Naam - Rizwan">
     <input id="p" placeholder="Mobile - 0321...">
     <select id="r">
@@ -310,85 +381,88 @@ button.b{background:#111}button.g{background:#16a34a}button.o{background:#f59e0b
     <input id="pin" placeholder="PIN - Admin: 1234" type="password">
     <div class="robot">
       <input type="checkbox" id="robot">
-      <span>🐱 <b>I'm not a robot - Me Billa Hun!</b></span>
+      <span>🛡️ <b>I'm not a robot - Security Verify</b></span>
       <span id="rTick" style="margin-left:auto;font-size:20px"></span>
     </div>
     <p class="small" id="capQ"></p>
-    <input id="capA" placeholder="Upar wala Jawab likho - Billa Check">
+    <input id="capA" placeholder="Upar wala Jawab likho">
     <button onclick="go()">✨ App Me Dakhil Ho Jao →</button>
     <button class="b" onclick="reset()">🗑️ Sab Reset Karo</button>
-    <p class="small">Billa se milo: Neeche chalti billi pe click karo, Meow karega! 🐱</p>
   </div>
 
+  <!-- CUSTOMER -->
   <div id="cust" class="hidden">
     <div class="top">
-      <h2 style="margin:0" id="cn"></h2>
-      <button style="width:auto;padding:8px 12px" class="b" onclick="out()">Logout</button>
+      <h2 style="margin:0;font-size:19px" id="cn"></h2>
+      <button style="width:auto;padding:8px 14px" class="b" onclick="out()">Logout</button>
     </div>
     <div class="card">
-      <input id="q" placeholder="🔍 Dukaan Dhoondo..." oninput="shops()">
+      <input id="q" placeholder="🔍 Dukaan ya Area Dhoondo..." oninput="shops()">
       <div id="list"></div>
     </div>
   </div>
 
+  <!-- SHOP DETAIL -->
   <div id="detail" class="hidden">
-    <button class="b" onclick="back()">← Wapis</button>
+    <button class="b" onclick="back()">← Wapis Dukaano Pe</button>
     <div class="card">
-      <div style="display:flex;gap:12px;align-items:center">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
         <div class="logo" id="dl">🏪</div>
         <div>
-          <b id="dn" style="font-size:18px"></b>
+          <b id="dn" style="font-size:19px"></b>
           <div class="small" id="di"></div>
           <span class="badge" id="dp"></span>
         </div>
       </div>
       <div id="prods"></div>
-      <div id="cart" style="background:#fdf2f8;padding:12px;border-radius:12px;margin-top:10px">Cart khaali hai</div>
-      <input id="addr" placeholder="Ghar ka Address">
+      <div id="cart" class="cart-box">🛒 Cart khaali hai</div>
+      <input id="addr" placeholder="📍 Ghar ka Mukammal Address">
       <select id="pay" onchange="hint()">
         <option value="COD">💵 Cash on Delivery</option>
         <option value="JazzCash">📱 JazzCash</option>
         <option value="Easypaisa">📱 Easypaisa</option>
       </select>
-      <div id="hint" class="small"></div>
-      <button class="g" onclick="order()">📲 WhatsApp Pe Order Karo</button>
+      <div id="hint" class="small" style="margin:4px 0"></div>
+      <button class="g" onclick="order()">📲 WhatsApp Pe Order Bhejo</button>
     </div>
   </div>
 
+  <!-- DUKANDAAR -->
   <div id="duk" class="hidden">
     <div class="top">
-      <h2 style="margin:0" id="dn2"></h2>
-      <div>
-        <button style="width:auto;padding:8px 10px" onclick="changePin()">🔑 PIN</button>
-        <button style="width:auto;padding:8px 10px" class="b" onclick="out()">Logout</button>
+      <h2 style="margin:0;font-size:19px" id="dn2"></h2>
+      <div style="display:flex;gap:6px">
+        <button style="width:auto;padding:8px 11px" onclick="changePin()">🔑 PIN</button>
+        <button style="width:auto;padding:8px 11px" class="b" onclick="out()">Logout</button>
       </div>
     </div>
     <div id="create" class="card">
-      <h3 style="margin:0">🏪 Nayi Dukaan Khollo 🚀</h3>
+      <h3 style="margin:0 0 6px">🏪 Nayi Dukaan Khollo 🚀</h3>
       <input id="sn" placeholder="Dukaan ka Naam">
-      <input id="st" placeholder="Kis Cheez ki?">
-      <input id="sa" placeholder="Area - DHA">
+      <input id="st" placeholder="Kis Cheez ki? (e.g. Grocery, Shoes)">
+      <input id="sa" placeholder="Area - Walton Road, DHA">
       <input id="sw" placeholder="WhatsApp Number (923...)">
-      <input id="sj" placeholder="JazzCash Number">
-      <button onclick="mk()">🚀 Dukaan Bana Do!</button>
+      <input id="sj" placeholder="JazzCash / Easypaisa Number">
+      <button onclick="mk()">🚀 Dukaan Launch Karo!</button>
     </div>
     <div id="mine" class="card hidden">
-      <div style="display:flex;gap:10px;align-items:center">
+      <div style="display:flex;gap:12px;align-items:center">
         <div class="logo" id="ml">🏪</div>
         <div>
-          <b id="mn"></b>
+          <b id="mn" style="font-size:18px"></b>
           <div class="small" id="md"></div>
           <span class="badge" id="ms"></span>
         </div>
       </div>
       <p class="small" id="mj"></p>
-      <input id="pn" placeholder="Product Naam">
+      <input id="pn" placeholder="Product ka Naam">
       <input id="pp" placeholder="Price - 500" type="number">
       <button onclick="addP()">➕ Product Add Karo</button>
       <div id="myP"></div>
-      <h3>📦 Orders</h3>
+      <h3 style="margin-bottom:6px">📦 Aane Wale Orders</h3>
       <div id="myO"></div>
-      <input id="tid" placeholder="Transaction ID">
+      <h3 style="margin-bottom:6px">💳 Subscription / Fee</h3>
+      <input id="tid" placeholder="Transaction ID (TID)">
       <select id="pm">
         <option>JazzCash</option>
         <option>Easypaisa</option>
@@ -397,21 +471,22 @@ button.b{background:#111}button.g{background:#16a34a}button.o{background:#f59e0b
     </div>
   </div>
 
+  <!-- ADMIN -->
   <div id="adm" class="hidden">
     <div class="top">
-      <h2 style="margin:0">👑 Admin Panel</h2>
-      <div>
-        <button style="width:auto;padding:8px 10px" onclick="changePin()">🔑 PIN</button>
-        <button style="width:auto;padding:8px 10px" class="b" onclick="out()">Logout</button>
+      <h2 style="margin:0;font-size:19px">👑 Admin Control</h2>
+      <div style="display:flex;gap:6px">
+        <button style="width:auto;padding:8px 11px" onclick="changePin()">🔑 PIN</button>
+        <button style="width:auto;padding:8px 11px" class="b" onclick="out()">Logout</button>
       </div>
     </div>
     <div class="card">
-      <div class="row">
-        <div class="pill">Dukaanein: <span id="s1">0</span></div>
-        <div class="pill">PAID: <span id="s2">0</span></div>
-        <div class="pill">Pending: <span id="s3">0</span></div>
+      <div class="row" style="margin-bottom:8px">
+        <div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#6d28d9">0</span></div>
+        <div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#16a34a">0</span></div>
+        <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#d97706">0</span></div>
       </div>
-      <input id="aq" placeholder="Search Dukaan..." oninput="admin()">
+      <input id="aq" placeholder="🔍 Search Dukaan..." oninput="admin()">
       <div id="alist"></div>
       <h3>💰 Payment Requests</h3>
       <div id="preq"></div>
@@ -429,64 +504,18 @@ const $=i=>document.getElementById(i),
       sv=()=>{localStorage.setItem('s',JSON.stringify(S));localStorage.setItem('pr',JSON.stringify(P))},
       esc=s=>String(s||'').replace(/</g,'&lt;');
 
-let catX = 10;
-let catDir = 1;
-let catPaused = false;
-const catEl = $('catWalker');
-
-function walkCatLoop(){
-  if(!catPaused){
-    const maxW = Math.max(10, window.innerWidth - catEl.offsetWidth - 10);
-    catX += catDir * 1.4;
-    if(catX >= maxW){
-      catX = maxW;
-      catDir = -1;
-      catEl.classList.add('flip');
-    } else if(catX <= 10){
-      catX = 10;
-      catDir = 1;
-      catEl.classList.remove('flip');
-    }
-    catEl.style.left = catX + 'px';
-  }
-  requestAnimationFrame(walkCatLoop);
-}
-requestAnimationFrame(walkCatLoop);
-
-let talks=[
-  'Meow! 😺 Naam likho, andar aao!',
-  'Meow! Bhook lagi hai! 🐟',
-  'Purrrr... 😻 Mujhe Doodh do!',
-  'Meow! Dukaan kholni hai? 🏪',
-  'Meow! Me sair kar raha hun! 🐾',
-  'Meeeeow! Tum ache ho! 😺',
-  'Purrr... Mujh pe click karo! 🐱'
-];
-let ti=0;
-setInterval(()=>{
-  if(!catPaused){
-    ti++;
-    $('billaTalk').innerText=talks[ti%talks.length];
-  }
-},3500);
-
-function billaMeow(){
-  let m=['MEOWWW! 😺❤️','PURRRR... 😻','MEOW MEOW! 🐱','Meeeeow! Machli do! 🐟'];
-  $('billaTalk').innerText=m[Math.floor(Math.random()*m.length)];
-  catPaused = true;
-  catEl.classList.add('paused');
-  catEl.style.transform = 'scale(1.06)';
-  setTimeout(()=>{
-    catEl.style.transform = '';
-    catEl.classList.remove('paused');
-    catPaused = false;
-  }, 1500);
+function notify(msg){
+  const t=$('toast');
+  t.innerText=msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm=setTimeout(()=>t.classList.remove('show'),2600);
 }
 
 function newCap(){
   capA=Math.floor(Math.random()*8)+2;
   capB=Math.floor(Math.random()*8)+2;
-  $('capQ').innerHTML='Billa Check: <b>'+capA+' + '+capB+' = ?</b>';
+  $('capQ').innerHTML='🔐 Security Sawal: <b>'+capA+' + '+capB+' = ?</b>';
   $('capA').value='';
   $('robot').checked=false;
   $('rTick').innerText='';
@@ -495,7 +524,7 @@ function newCap(){
 $('robot').addEventListener('change',()=>{
   if($('robot').checked){
     $('rTick').innerText='✅';
-    alert('Billa Check ke liye neeche Sawal ka Jawab likho!');
+    notify('✅ Verified! Ab neeche sawal ka jawab likhein');
   } else {
     $('rTick').innerText='';
   }
@@ -503,28 +532,28 @@ $('robot').addEventListener('change',()=>{
 
 function go(){
   let n=$('n').value.trim(),p=$('p').value.trim(),r=$('r').value,pin=$('pin').value.trim();
-  if(!n||!p)return alert('Naam aur Number likho!');
-  if(!$('robot').checked)return alert('Pehle Billa wale Tick pe Click karo! 🐱');
-  if($('capA').value.trim()===''|| +$('capA').value!==capA+capB)return alert('Billa wala Sawal ghalat hai!');
+  if(!n||!p)return notify('⚠️ Naam aur Mobile Number likho!');
+  if(!$('robot').checked)return notify('⚠️ Pehle Security Tick pe click karo!');
+  if($('capA').value.trim()===''|| +$('capA').value!==capA+capB)return notify('❌ Sawal ka jawab ghalat hai!');
   let adminPin=localStorage.getItem('adminPin')||'1234';
-  if(r==='admin'&&pin!==adminPin)return alert('Admin PIN ghalat hai! PIN: '+adminPin);
+  if(r==='admin'&&pin!==adminPin)return notify('❌ Admin PIN ghalat hai! (Default: '+adminPin+')');
   U={name:n,phone:p,role:r,pin:pin||'1234'};
   localStorage.setItem('u',JSON.stringify(U));
-  $('billaTalk').innerText='Meow! Welcome '+n+'! 😻';
+  notify('🎉 Khush Amdeed, '+n+'!');
   show();
 }
 
 function out(){localStorage.removeItem('u');location.reload()}
-function reset(){if(confirm('Sab Delete?')){localStorage.clear();location.reload()}}
+function reset(){if(confirm('Sab data delete karna hai?')){localStorage.clear();location.reload()}}
 
 function changePin(){
-  let np=prompt('Naya PIN likho (4 number ka):');
+  let np=prompt('Naya PIN likho (4 digits):');
   if(!np)return;
-  if(np.length<4)return alert('4 number ka PIN likho!');
+  if(np.length<4)return notify('⚠️ Kam az kam 4 number ka PIN likho!');
   U.pin=np;
   localStorage.setItem('u',JSON.stringify(U));
   if(U.role==='admin'){localStorage.setItem('adminPin',np)}
-  alert('✅ PIN badal gaya! Naya PIN: '+np);
+  notify('✅ PIN tabdeel ho gaya: '+np);
 }
 
 function show(){
@@ -532,7 +561,7 @@ function show(){
   if(!U){$('login').classList.remove('hidden');newCap();return}
   if(U.role==='customer'){
     $('cust').classList.remove('hidden');
-    $('cn').innerText='Assalam-o-Alaikum, '+U.name;
+    $('cn').innerText='Assalam-o-Alaikum, '+U.name+' 👋';
     shops();
   } else if(U.role==='dukandar'){
     $('duk').classList.remove('hidden');
@@ -546,10 +575,18 @@ function show(){
 
 function shops(){
   let q=($('q').value||'').toLowerCase(),h='';
-  S.filter(s=>s.on!==false).filter(s=>(s.name+s.type+s.area).toLowerCase().includes(q)).forEach(s=>{
-    h+=`<div class="shop"><div class="logo">${esc(s.logo||'🏪')}</div><div style="flex:1"><b>${esc(s.name)}</b><div class="small">${esc(s.type)} • ${esc(s.area)}</div><div class="small">${s.items.length} Products • <span class="badge">${esc(s.sub||'FREE')}</span></div></div><button style="width:auto;padding:9px 14px" onclick="openShop(${s.id})">Khollo →</button></div>`;
+  S.filter(s=>s.on!==false).filter(s=>(s.name+s.type+s.area).toLowerCase().includes(q)).forEach((s,idx)=>{
+    h+=`<div class="shop" style="animation-delay:${idx*0.06}s">
+      <div class="logo">${esc(s.logo||'🏪')}</div>
+      <div style="flex:1">
+        <b style="font-size:16px">${esc(s.name)}</b>
+        <div class="small">${esc(s.type)} • ${esc(s.area)}</div>
+        <div class="small" style="margin-top:3px">${s.items.length} Products • <span class="badge">${esc(s.sub||'FREE')}</span></div>
+      </div>
+      <button style="width:auto;padding:10px 15px" onclick="openShop(${s.id})">Khollo →</button>
+    </div>`;
   });
-  $('list').innerHTML=h||'<p class="small">Koi Dukaan nahi mili. Pehle Dukandaar ban ke Dukaan kholo!</p>';
+  $('list').innerHTML=h||'<p class="small" style="text-align:center;padding:14px">Koi Dukaan nahi mili. Pehle Dukandaar ban ke Dukaan kholo! 🏪</p>';
 }
 
 function openShop(id){
@@ -561,45 +598,55 @@ function openShop(id){
   $('di').innerText=s.type+' • '+s.area;
   $('dp').innerText=s.sub||'FREE';
   $('dl').innerText=s.logo||'🏪';
-  $('prods').innerHTML=s.items.map((p,i)=>`<div class="prod"><span>${esc(p.n)}</span><span><b class="price">Rs ${p.pr}</b> <button style="width:auto;padding:7px 12px;display:inline" onclick="add(${i})">+ Add</button></span></div>`).join('')||'Abhi product nahi';
+  $('prods').innerHTML=s.items.map((p,i)=>`<div class="prod"><span><b>${esc(p.n)}</b></span><span><b class="price">Rs ${p.pr}</b> <button style="width:auto;padding:7px 13px;display:inline;margin-left:6px" onclick="add(${i})">+ Add</button></span></div>`).join('')||'<p class="small">Abhi koi product add nahi hua</p>';
   rc();hint();
 }
 
-function add(i){let s=S.find(x=>x.id===cur);cart.push(s.items[i]);rc()}
+function add(i){
+  let s=S.find(x=>x.id===cur);
+  cart.push(s.items[i]);
+  rc();
+  const cb=$('cart');
+  cb.classList.remove('cart-bump');
+  void cb.offsetWidth;
+  cb.classList.add('cart-bump');
+  notify('🛒 '+s.items[i].n+' cart mein shamil!');
+}
 
 function rc(){
-  if(!cart.length){$('cart').innerHTML='Cart khaali hai';return}
+  if(!cart.length){$('cart').innerHTML='🛒 Cart khaali hai';return}
   let t=cart.reduce((a,b)=>a+ +b.pr,0);
-  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)} - Rs ${c.pr}`).join('<br>')+`<br><b>Total: Rs ${t}</b>`;
+  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #f472b6;margin:8px 0"><b style="color:#6d28d9;font-size:16px">Total: Rs ${t}</b>`;
 }
 
 function hint(){
   let s=S.find(x=>x.id===cur);
   if(!s)return;
   let m=$('pay').value,t=cart.reduce((a,b)=>a+ +b.pr,0);
-  $('hint').innerHTML=m==='COD'?'Ghar pe Cash doge.':m+': Rs '+t+' is pe bhejo: <b>'+esc(s.jazz||'')+'</b>';
+  $('hint').innerHTML=m==='COD'?'💵 Delivery ke waqt cash ada karein.':m+': Rs '+t+' is number pe bhejein: <b>'+esc(s.jazz||'')+'</b>';
 }
 
 function order(){
   let s=S.find(x=>x.id===cur),a=$('addr').value.trim()||'Address nahi diya';
-  if(!cart.length)return alert('Pehle Product Add karo!');
+  if(!cart.length)return notify('⚠️ Pehle koi Product Add karo!');
   let t=cart.reduce((a,b)=>a+ +b.pr,0),m=$('pay').value,
       msg=`NEW ORDER%0ADukaan: ${s.name}%0ACustomer: ${U.name}%0AAddress: ${a}%0A%0A`+cart.map(c=>`• ${c.n} - Rs ${c.pr}`).join('%0A')+`%0A%0ATotal: Rs ${t}%0APayment: ${m}`;
   let o=JSON.parse(localStorage.getItem('o'+s.id)||'[]');
   o.push({c:U.name,t:t,p:m});
   localStorage.setItem('o'+s.id,JSON.stringify(o));
   window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
-  cart=[];rc();alert('Order WhatsApp pe chala gaya!');
+  cart=[];rc();
+  notify('🚀 Order WhatsApp pe bhej diya gaya!');
 }
 
 function back(){$('detail').classList.add('hidden');$('cust').classList.remove('hidden');shops()}
 
 function mk(){
   let n=$('sn').value.trim(),w=$('sw').value.trim(),j=$('sj').value.trim();
-  if(!n||!w)return alert('Naam aur WhatsApp zaroori hai!');
-  if(S.find(s=>s.phone===U.phone))return alert('Dukaan pehle se hai!');
+  if(!n||!w)return notify('⚠️ Dukaan ka naam aur WhatsApp zaroori hai!');
+  if(S.find(s=>s.phone===U.phone))return notify('⚠️ Aap ki dukaan pehle se maujood hai!');
   S.push({id:Date.now(),owner:U.name,phone:U.phone,name:n,type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',whats:w,jazz:j,logo:'🏪',on:true,sub:'FREE TRIAL',items:[]});
-  sv();alert('Mubarak Ho! Dukaan ban gayi!');myShop();
+  sv();notify('🎉 Mubarak Ho! Dukaan launch ho gayi!');myShop();
 }
 
 function myShop(){
@@ -607,33 +654,35 @@ function myShop(){
   if(!my){$('create').classList.remove('hidden');$('mine').classList.add('hidden');return}
   $('create').classList.add('hidden');$('mine').classList.remove('hidden');
   $('mn').innerText=my.name;$('md').innerText=my.type+' • '+my.area;
-  $('ms').innerText=my.sub+' - '+(my.on===false?'BAND':'CHAL RAHI');
+  $('ms').innerText=my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
   $('ms').className='badge '+(my.on===false?'red':'');
-  $('mj').innerText='JazzCash: '+my.jazz;
-  $('myP').innerHTML=my.items.map((p,i)=>`<div class="prod"><span>${esc(p.n)}</span><span class="price">Rs ${p.pr} <button style="width:auto;padding:5px 9px;background:#ef4444;display:inline" onclick="delP(${i})">X</button></span></div>`).join('')||'Koi product nahi';
+  $('mj').innerText='💳 Account: '+my.jazz;
+  $('myP').innerHTML=my.items.map((p,i)=>`<div class="prod"><span>${esc(p.n)}</span><span class="price">Rs ${p.pr} <button style="width:auto;padding:5px 10px;display:inline;margin-left:6px" class="r" onclick="delP(${i})">X</button></span></div>`).join('')||'<p class="small">Abhi koi product nahi</p>';
   let o=JSON.parse(localStorage.getItem('o'+my.id)||'[]');
-  $('myO').innerHTML=o.map(x=>`<div style="background:#f9fafb;padding:9px;border-radius:10px;margin:6px 0"><b>${esc(x.c)}</b> - Rs ${x.t} - ${esc(x.p)}</div>`).join('')||'Koi order nahi';
+  $('myO').innerHTML=o.map(x=>`<div style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.c)}</b> — Rs ${x.t} <span class="badge">${esc(x.p)}</span></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
 }
 
 function addP(){
   let my=S.find(s=>s.phone===U.phone);
   let pn=$('pn').value.trim(),pp=$('pp').value.trim();
-  if(!pn||!pp)return alert('Product naam aur price likho!');
+  if(!pn||!pp)return notify('⚠️ Product naam aur price likho!');
   my.items.push({n:pn,pr:pp});
   sv();$('pn').value='';$('pp').value='';myShop();
+  notify('✅ Product add ho gaya!');
 }
 
 function delP(i){
   let my=S.find(s=>s.phone===U.phone);
   my.items.splice(i,1);sv();myShop();
+  notify('🗑️ Product hata diya gaya');
 }
 
 function payR(){
   let my=S.find(s=>s.phone===U.phone);
   let tid=$('tid').value.trim(),pm=$('pm').value;
-  if(!tid)return alert('Transaction ID likho!');
+  if(!tid)return notify('⚠️ Transaction ID likho!');
   P.push({id:Date.now(),shopId:my.id,shopName:my.name,tid:tid,method:pm,status:'Pending'});
-  sv();$('tid').value='';alert('Payment Request Admin ko bhej di gayi!');
+  sv();$('tid').value='';notify('💰 Payment Request Admin ko bhej di gayi!');
 }
 
 function admin(){
@@ -642,9 +691,9 @@ function admin(){
   $('s3').innerText=P.filter(p=>p.status==='Pending').length;
   let aq=($('aq').value||'').toLowerCase();
   $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>`
-    <div style="background:#f9fafb;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
       <div><b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span><div class="small">${esc(s.owner)} • ${esc(s.phone)}</div></div>
-      <div>
+      <div style="display:flex;gap:5px">
         <button style="width:auto;padding:6px 10px" class="g" onclick="setSub(${s.id},'PAID')">PAID</button>
         <button style="width:auto;padding:6px 10px" class="r" onclick="togShop(${s.id})">${s.on===false?'ON':'OFF'}</button>
       </div>
@@ -652,19 +701,19 @@ function admin(){
   `).join('')||'<p class="small">Koi dukaan nahi</p>';
 
   $('preq').innerHTML=P.map(p=>`
-    <div style="background:#fffbeb;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
+    <div style="background:#fffbeb;border:1px solid #fde68a;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
       <div><b>${esc(p.shopName)}</b> (${esc(p.method)})<div class="small">TID: ${esc(p.tid)} • <b>${p.status}</b></div></div>
-      ${p.status==='Pending'?`<button style="width:auto;padding:6px 10px" class="g" onclick="appPay(${p.id},${p.shopId})">Approve</button>`:'✅'}
+      ${p.status==='Pending'?`<button style="width:auto;padding:6px 11px" class="g" onclick="appPay(${p.id},${p.shopId})">Approve</button>`:'✅'}
     </div>
   `).join('')||'<p class="small">Koi payment request nahi</p>';
 }
 
-function setSub(id,st){let s=S.find(x=>x.id===id);if(s){s.sub=st;sv();admin()}}
-function togShop(id){let s=S.find(x=>x.id===id);if(s){s.on=(s.on===false);sv();admin()}}
+function setSub(id,st){let s=S.find(x=>x.id===id);if(s){s.sub=st;sv();admin();notify('✅ Status updated: '+st)}}
+function togShop(id){let s=S.find(x=>x.id===id);if(s){s.on=(s.on===false);sv();admin();notify(s.on?'🟢 Dukaan ON':'🔴 Dukaan OFF')}}
 function appPay(pid,sid){
   let p=P.find(x=>x.id===pid);if(p)p.status='Approved';
   let s=S.find(x=>x.id===sid);if(s){s.sub='PAID';s.on=true}
-  sv();admin();
+  sv();admin();notify('✅ Payment Approved!');
 }
 
 show();
