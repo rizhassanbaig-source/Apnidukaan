@@ -3,363 +3,337 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ApniDukaan - Ultra Animated</title>
+<title>ApniDukaan - Multi-Bank & Wallet Pro</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --primary:#6366f1;
+  --accent:#ec4899;
+  --card-bg:rgba(255,255,255,0.94);
+}
 
 body{
   margin:0;
   min-height:100vh;
-  color:#1e1b4b;
+  color:#0f172a;
   overflow-x:hidden;
-  background:linear-gradient(-45deg,#fef3c7,#fce7f3,#e0e7ff,#dcfce7);
-  background-size:400% 400%;
-  animation:bgShift 14s ease infinite;
-}
-@keyframes bgShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
+  background:#090d16;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99,102,241,0.35) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(236,72,153,0.32) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(16,185,129,0.22) 0px, transparent 60%);
 }
 
-/* Floating Animated Background Orbs & Icons */
-.bg-fx{
+.tech-grid{
   position:fixed;
   inset:0;
   pointer-events:none;
-  z-index:1;
-  overflow:hidden;
+  z-index:0;
+  background-size:36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+  animation:gridMove 20s linear infinite;
 }
-.orb{
-  position:absolute;
-  border-radius:50%;
-  filter:blur(45px);
-  opacity:0.55;
-  animation:floatOrb 12s ease-in-out infinite alternate;
-}
-.orb1{width:240px;height:240px;background:#c084fc;top:8%;left:-60px}
-.orb2{width:280px;height:280px;background:#f472b6;bottom:10%;right:-70px;animation-delay:-4s}
-.orb3{width:200px;height:200px;background:#fbbf24;top:48%;left:55%;animation-delay:-8s}
-
-@keyframes floatOrb{
-  0%{transform:translate(0,0) scale(1)}
-  100%{transform:translate(35px,-45px) scale(1.18)}
+@keyframes gridMove{
+  0%{background-position:0 0}
+  100%{background-position:36px 36px}
 }
 
-.floater{
-  position:absolute;
-  font-size:24px;
-  opacity:0.22;
-  animation:riseUp 16s linear infinite;
-  bottom:-40px;
-}
-@keyframes riseUp{
-  0%{transform:translateY(0) rotate(0deg);opacity:0}
-  15%{opacity:0.25}
-  85%{opacity:0.25}
-  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-
-/* Animated Sticky Header */
 header{
-  background:linear-gradient(135deg,#4f46e5,#9333ea,#db2777,#f59e0b);
-  background-size:300% 300%;
-  animation:grad 7s ease infinite;
+  background:rgba(15,23,42,0.85);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.12);
   color:#fff;
-  padding:16px 16px 14px;
-  border-radius:0 0 28px 28px;
+  padding:14px 16px;
   position:sticky;
   top:0;
   z-index:30;
-  box-shadow:0 10px 28px rgba(124,58,237,0.32);
-  backdrop-filter:blur(10px);
-}
-@keyframes grad{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
 }
 .head-inner{
-  max-width:520px;
+  max-width:540px;
   margin:auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
 }
-.brand-box{display:flex;align-items:center;gap:12px}
+.brand-box{display:flex;align-items:center;gap:11px}
 .brand-logo{
-  width:48px;height:48px;
-  background:rgba(255,255,255,0.2);
-  border:1.5px solid rgba(255,255,255,0.45);
-  border-radius:16px;
+  width:46px;height:46px;
+  background:linear-gradient(135deg,#6366f1,#ec4899);
+  border-radius:14px;
   display:flex;align-items:center;justify-content:center;
-  font-size:26px;
-  animation:logoBounce 2.6s ease-in-out infinite;
-  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+  font-size:24px;
+  box-shadow:0 0 20px rgba(99,102,241,0.55);
 }
-@keyframes logoBounce{
-  0%,100%{transform:translateY(0) rotate(0deg)}
-  50%{transform:translateY(-4px) rotate(-6deg)}
-}
-header h1{margin:0;font-size:21px;letter-spacing:0.3px;display:flex;align-items:center;gap:7px}
+header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:7px}
 .ver-pill{
   font-size:10px;
-  background:#fff;
-  color:#6d28d9;
-  padding:3px 9px;
+  background:linear-gradient(135deg,#38bdf8,#818cf8);
+  color:#0f172a;
+  padding:2px 8px;
   border-radius:20px;
-  font-weight:800;
-  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  font-weight:900;
 }
 .live-dot{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(0,0,0,0.22);
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(16,185,129,0.16);
+  border:1px solid rgba(16,185,129,0.4);
+  color:#6ee7b7;
   padding:5px 10px;border-radius:20px;
-  font-size:11px;font-weight:700;
+  font-size:11px;font-weight:800;
 }
 .pulse{
-  width:8px;height:8px;border-radius:50%;
-  background:#4ade80;
-  box-shadow:0 0 0 0 rgba(74,222,128,0.8);
+  width:7px;height:7px;border-radius:50%;
+  background:#10b981;
   animation:pulseRing 1.6s infinite;
 }
 @keyframes pulseRing{
-  0%{box-shadow:0 0 0 0 rgba(74,222,128,0.8)}
-  70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}
-  100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,0.8)}
+  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
 }
 
-/* Main Container & Glass Cards */
 .wrap{
-  max-width:520px;
+  max-width:540px;
   margin:auto;
-  padding:16px 14px 60px;
+  padding:16px 14px 75px;
   position:relative;
   z-index:10;
 }
-.card{
-  background:rgba(255,255,255,0.88);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1.5px solid rgba(255,255,255,0.9);
+
+.hero-banner{
+  background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(236,72,153,0.22));
+  border:1px solid rgba(255,255,255,0.16);
+  backdrop-filter:blur(12px);
   border-radius:22px;
   padding:18px;
-  margin:14px 0;
-  box-shadow:0 12px 32px rgba(79,70,229,0.10);
-  animation:cardEntrance 0.55s cubic-bezier(0.22,1,0.36,1) both;
+  color:#fff;
+  margin-bottom:14px;
+  animation:fadeUp 0.5s ease;
 }
-@keyframes cardEntrance{
-  from{opacity:0;transform:translateY(26px) scale(0.97)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:14px;
+}
+.h-stat{
+  background:rgba(15,23,42,0.55);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:14px;
+  padding:9px 6px;
+  text-align:center;
+}
+.h-stat b{display:block;font-size:15px;color:#38bdf8}
+.h-stat span{font-size:10.5px;color:#cbd5e1}
+
+.role-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  background:#f1f5f9;
+  padding:5px;
+  border-radius:14px;
+  margin:10px 0;
+}
+.r-tab{
+  text-align:center;
+  padding:10px 4px;
+  border-radius:11px;
+  font-size:12.5px;
+  font-weight:800;
+  color:#475569;
+  cursor:pointer;
+  transition:all 0.25s ease;
+  user-select:none;
+}
+.r-tab.active{
+  background:linear-gradient(135deg,#4f46e5,#db2777);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(79,70,229,0.3);
 }
 
-/* Inputs & Interactive Focus */
+.card{
+  background:var(--card-bg);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.85);
+  border-radius:22px;
+  padding:18px;
+  margin:12px 0;
+  box-shadow:0 16px 36px rgba(0,0,0,0.28);
+  animation:fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
 input,select{
   width:100%;
-  padding:13px 14px;
-  border:1.5px solid #e2e8f0;
-  border-radius:14px;
-  margin:7px 0;
-  font-size:15px;
-  background:rgba(255,255,255,0.95);
-  transition:all 0.25s ease;
+  padding:12.5px 14px;
+  border:1.5px solid #cbd5e1;
+  border-radius:13px;
+  margin:6px 0;
+  font-size:14.5px;
+  background:#fff;
+  transition:all 0.2s;
   outline:none;
 }
 input:focus,select:focus{
-  border-color:#8b5cf6;
-  box-shadow:0 0 0 4px rgba(139,92,246,0.16);
-  transform:translateY(-1px);
+  border-color:#6366f1;
+  box-shadow:0 0 0 4px rgba(99,102,241,0.16);
 }
 
-/* Shimmer Animated Buttons */
 button{
   width:100%;
-  padding:14px;
+  padding:13px;
   border:0;
-  border-radius:14px;
+  border-radius:13px;
   font-weight:700;
-  font-size:15px;
+  font-size:14.5px;
   cursor:pointer;
-  margin:7px 0;
+  margin:6px 0;
   color:#fff;
-  background:linear-gradient(135deg,#6d28d9,#db2777);
-  box-shadow:0 8px 20px rgba(219,39,119,0.28);
-  position:relative;
-  overflow:hidden;
-  transition:transform 0.18s ease, box-shadow 0.18s ease;
+  background:linear-gradient(135deg,#4f46e5,#db2777);
+  box-shadow:0 6px 18px rgba(79,70,229,0.28);
+  transition:transform 0.15s ease;
 }
-button::after{
-  content:'';
-  position:absolute;
-  top:0;left:-100%;
-  width:60%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
-  transform:skewX(-20deg);
-  animation:shimmer 3.2s infinite;
-}
-@keyframes shimmer{
-  0%{left:-100%}
-  45%,100%{left:150%}
-}
-button:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(109,40,217,0.34)}
-button:active{transform:scale(0.96)}
+button:active{transform:scale(0.97)}
+button.b{background:#1e293b;box-shadow:none}
+button.g{background:linear-gradient(135deg,#16a34a,#059669);box-shadow:0 6px 18px rgba(22,163,74,0.28)}
+button.o{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 18px rgba(245,158,11,0.28)}
+button.r{background:#ef4444;box-shadow:none}
+button.wa{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 6px 18px rgba(37,211,102,0.3)}
+button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
-button.b{background:linear-gradient(135deg,#1e293b,#0f172a);box-shadow:0 6px 16px rgba(15,23,42,0.22)}
-button.g{background:linear-gradient(135deg,#16a34a,#059669);box-shadow:0 8px 20px rgba(22,163,74,0.28)}
-button.o{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 8px 20px rgba(245,158,11,0.28)}
-button.r{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 16px rgba(239,68,68,0.25)}
+.row{display:flex;gap:8px}.row button{flex:1}
 
-.row{display:flex;gap:10px}.row button{flex:1}
-
-/* Animated Shop Cards */
 .shop{
   display:flex;gap:12px;align-items:center;
-  background:#fff;
-  padding:13px;
-  border-radius:18px;
-  margin:11px 0;
-  border:1.5px solid #f1f5f9;
-  box-shadow:0 6px 16px rgba(0,0,0,0.04);
-  transition:all 0.25s cubic-bezier(0.22,1,0.36,1);
-  animation:slideIn 0.45s ease both;
+  background:#f8fafc;padding:12px;border-radius:16px;
+  margin:10px 0;border:1.5px solid #e2e8f0;
 }
-.shop:hover{
-  transform:translateY(-3px) scale(1.01);
-  border-color:#ddd6fe;
-  box-shadow:0 12px 24px rgba(109,40,217,0.12);
-}
-@keyframes slideIn{
-  from{opacity:0;transform:translateX(-16px)}
-  to{opacity:1;transform:translateX(0)}
-}
-
 .logo{
-  width:54px;height:54px;
-  border-radius:16px;
-  background:linear-gradient(135deg,#f3e8ff,#fce7f3);
+  width:52px;height:52px;border-radius:15px;
+  background:linear-gradient(135deg,#e0e7ff,#fce7f3);
   display:flex;align-items:center;justify-content:center;
-  font-size:27px;
-  box-shadow:inset 0 2px 6px rgba(255,255,255,0.9), 0 4px 10px rgba(109,40,217,0.12);
+  font-size:26px;flex-shrink:0;
 }
-.small{font-size:12.5px;color:#64748b}
+.small{font-size:12px;color:#64748b}
 .badge{
-  display:inline-block;
-  padding:3px 10px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:800;
-  background:#dcfce7;
-  color:#15803d;
+  display:inline-block;padding:3px 9px;border-radius:20px;
+  font-size:10.5px;font-weight:800;background:#dcfce7;color:#15803d;
 }
 .badge.red{background:#fee2e2;color:#b91c1c}
 
-.prod{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:12px 4px;
-  border-bottom:1px solid #f1f5f9;
-  transition:background 0.2s;
+.prod-card{
+  display:flex;gap:12px;align-items:center;padding:11px;margin:9px 0;
+  background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;
+  transition:transform 0.2s, border-color 0.2s;
 }
-.prod:hover{background:#faf5ff;border-radius:10px}
+.prod-card:hover{border-color:#a5b4fc;transform:translateY(-2px)}
+.prod-img{
+  width:68px;height:68px;border-radius:13px;
+  object-fit:cover;background:#e2e8f0;border:1px solid #cbd5e1;flex-shrink:0;
+}
+.prod-placeholder{
+  width:68px;height:68px;border-radius:13px;
+  background:linear-gradient(135deg,#eef2ff,#fdf2f8);
+  display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;
+}
 .price{color:#db2777;font-weight:800;font-size:15px}
-.hidden{display:none !important}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 
-.pill{
-  flex:1;
-  text-align:center;
-  background:linear-gradient(135deg,#ffffff,#f8fafc);
-  border:1.5px solid #e2e8f0;
-  padding:10px 8px;
+.img-upload-box{
+  border:2px dashed #818cf8;background:#eef2ff;
+  border-radius:14px;padding:11px;margin:7px 0;
+  text-align:center;cursor:pointer;transition:background 0.2s;
+}
+.img-upload-box:hover{background:#e0e7ff}
+.preview-thumb{
+  width:76px;height:76px;border-radius:12px;
+  object-fit:cover;margin-top:8px;border:2px solid #4f46e5;
+}
+
+.share-box{
+  background:linear-gradient(135deg,#ecfdf5,#eff6ff);
+  border:1.5px solid #6ee7b7;border-radius:16px;padding:12px;margin:10px 0;
+}
+.link-text{
+  background:#fff;border:1px solid #cbd5e1;padding:8px 10px;
+  border-radius:10px;font-size:11.5px;color:#334155;
+  word-break:break-all;margin:6px 0;font-family:monospace;
+}
+
+/* Payment Method Cards & Info Box */
+.pay-box{
+  background:linear-gradient(135deg,#fffbeb,#fef2f2);
+  border:1.5px solid #f59e0b;
   border-radius:16px;
-  font-size:12.5px;
-  font-weight:800;
-  box-shadow:0 4px 12px rgba(0,0,0,0.04);
-  transition:transform 0.2s;
-}
-.pill:hover{transform:translateY(-2px)}
-
-.robot{
-  display:flex;gap:10px;align-items:center;
-  background:linear-gradient(135deg,#f8fafc,#f3e8ff);
-  border:1.5px solid #ddd6fe;
-  padding:12px;border-radius:14px;margin:8px 0;
-  transition:all 0.25s;
-}
-.robot input{width:22px;height:22px;margin:0;accent-color:#7c3aed;cursor:pointer}
-
-.wave{display:inline-block;animation:wave 1.6s infinite;transform-origin:70% 70%}
-@keyframes wave{
-  0%,100%{transform:rotate(0)}
-  20%{transform:rotate(22deg)}
-  40%{transform:rotate(-10deg)}
-  60%{transform:rotate(18deg)}
-}
-
-/* Cart Pop Animation */
-.cart-box{
-  background:linear-gradient(135deg,#fdf2f8,#f5f3ff);
-  border:1.5px dashed #f472b6;
   padding:13px;
-  border-radius:14px;
-  margin-top:12px;
-  transition:transform 0.25s ease;
+  margin:10px 0;
 }
-.cart-bump{animation:bump 0.35s ease}
-@keyframes bump{
-  0%{transform:scale(1)}
-  50%{transform:scale(1.03)}
-  100%{transform:scale(1)}
+.pay-item{
+  background:#fff;
+  border:1px solid #fde68a;
+  border-radius:12px;
+  padding:10px 12px;
+  margin:7px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.pay-detail-card{
+  background:linear-gradient(135deg,#eef2ff,#fdf2f8);
+  border:1.5px solid #818cf8;
+  border-radius:15px;
+  padding:12px;
+  margin:8px 0;
 }
 
-/* Toast Notification */
+.hidden{display:none !important}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:6px}
+.pill{
+  flex:1;text-align:center;background:#f8fafc;border:1.5px solid #e2e8f0;
+  padding:10px 6px;border-radius:14px;font-size:12px;font-weight:800;
+}
+.robot{
+  display:flex;gap:10px;align-items:center;background:#f8fafc;
+  border:1.5px solid #cbd5e1;padding:11px;border-radius:13px;margin:7px 0;
+}
+.robot input{width:20px;height:20px;margin:0;accent-color:#4f46e5}
+
+.cart-box{
+  background:linear-gradient(135deg,#fdf2f8,#eef2ff);
+  border:1.5px dashed #ec4899;padding:13px;border-radius:15px;margin-top:12px;
+}
+
 .toast{
-  position:fixed;
-  bottom:22px;left:50%;
+  position:fixed;bottom:20px;left:50%;
   transform:translateX(-50%) translateY(90px);
-  background:#1e1b4b;
-  color:#fff;
-  padding:11px 20px;
-  border-radius:30px;
-  font-size:13.5px;
-  font-weight:700;
-  box-shadow:0 10px 25px rgba(0,0,0,0.28);
-  z-index:99;
-  opacity:0;
-  transition:all 0.35s cubic-bezier(0.22,1,0.36,1);
-  pointer-events:none;
-  white-space:nowrap;
+  background:#1e293b;color:#fff;padding:11px 20px;border-radius:30px;
+  font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  z-index:99;opacity:0;transition:all 0.3s ease;pointer-events:none;white-space:nowrap;
 }
-.toast.show{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 
-<!-- Animated Floating Background -->
-<div class="bg-fx">
-  <div class="orb orb1"></div>
-  <div class="orb orb2"></div>
-  <div class="orb orb3"></div>
-  <span class="floater" style="left:10%;animation-duration:14s;animation-delay:0s">🛍️</span>
-  <span class="floater" style="left:28%;animation-duration:18s;animation-delay:3s">✨</span>
-  <span class="floater" style="left:52%;animation-duration:15s;animation-delay:6s">🚀</span>
-  <span class="floater" style="left:75%;animation-duration:19s;animation-delay:2s">💎</span>
-  <span class="floater" style="left:88%;animation-duration:13s;animation-delay:5s">📦</span>
-</div>
+<div class="tech-grid"></div>
+<div id="toast" class="toast">✨ Ready!</div>
 
-<!-- Floating Toast -->
-<div id="toast" class="toast">✨ Welcome to ApniDukaan!</div>
-
-<!-- Animated Header -->
 <header>
   <div class="head-inner">
     <div class="brand-box">
-      <div class="brand-logo">🏪</div>
+      <div class="brand-logo">🏦</div>
       <div>
-        <h1>ApniDukaan <span class="ver-pill">V10 ULTRA</span></h1>
-        <p style="margin:3px 0 0;opacity:.92;font-size:12.5px">Smart Digital Bazaar • Lahore ✨</p>
+        <h1>ApniDukaan <span class="ver-pill">V12 BANK PRO</span></h1>
+        <p style="margin:2px 0 0;color:#94a3b8;font-size:11.5px">JazzCash • Easypaisa • All PK Banks</p>
       </div>
     </div>
     <div class="live-dot"><span class="pulse"></span> LIVE</div>
@@ -367,84 +341,121 @@ button.r{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 16p
 </header>
 
 <div class="wrap">
-  <!-- LOGIN -->
-  <div id="login" class="card">
-    <h2 style="margin:0 0 4px"><span class="wave">👋</span> Khush Amdeed Bhai!</h2>
-    <p class="small" style="margin-top:0">Apni digital dukaan aur shopping ka naya andaaz!</p>
-    <input id="n" placeholder="Apna Naam - Rizwan">
-    <input id="p" placeholder="Mobile - 0321...">
-    <select id="r">
-      <option value="customer">🛒 Me Customer Hun</option>
-      <option value="dukandar">🏪 Me Dukandaar Hun</option>
-      <option value="admin">👑 Me ADMIN Hun</option>
-    </select>
-    <input id="pin" placeholder="PIN - Admin: 1234" type="password">
-    <div class="robot">
-      <input type="checkbox" id="robot">
-      <span>🛡️ <b>I'm not a robot - Security Verify</b></span>
-      <span id="rTick" style="margin-left:auto;font-size:20px"></span>
+  <!-- MAIN LOGIN PAGE -->
+  <div id="login">
+    <div class="hero-banner">
+      <span style="font-size:11px;background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:20px;font-weight:700">💳 MULTI-BANK WALLET SYSTEM</span>
+      <h2 style="margin:8px 0 4px;font-size:20px" id="heroTitle">Apni Dukaan, Apna Payment Account!</h2>
+      <p style="margin:0;font-size:12.5px;color:#cbd5e1" id="heroSub">Dukandaar apna JazzCash, Easypaisa ya Bank detail dein — customer ko wohi nazar aaye!</p>
+      <div class="hero-stats">
+        <div class="h-stat"><b id="statShops">0</b><span>Active Dukaanein</span></div>
+        <div class="h-stat"><b id="statProds">0</b><span>Total Products</span></div>
+        <div class="h-stat"><b>🏦 20+ Banks</b><span>& Wallets</span></div>
+      </div>
     </div>
-    <p class="small" id="capQ"></p>
-    <input id="capA" placeholder="Upar wala Jawab likho">
-    <button onclick="go()">✨ App Me Dakhil Ho Jao →</button>
-    <button class="b" onclick="reset()">🗑️ Sab Reset Karo</button>
+
+    <div id="refShopBanner" class="card hidden" style="background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border:2px solid #10b981;padding:13px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="font-size:28px">🎯</div>
+        <div>
+          <b style="color:#065f46;font-size:14px" id="refShopName">Special Dukaan Link!</b>
+          <div class="small" style="color:#047857">Apna Naam aur Mobile likhein, seedha isi dukaan mein dakhil honge!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="role-tabs" id="roleTabs">
+        <div class="r-tab active" onclick="setRole('customer',this)">🛒 Customer</div>
+        <div class="r-tab" onclick="setRole('dukandar',this)">🏪 Dukandaar</div>
+        <div class="r-tab" onclick="setRole('admin',this)">👑 Admin</div>
+      </div>
+      <input type="hidden" id="r" value="customer">
+
+      <input id="n" placeholder="👤 Apna Naam (e.g. Rizwan)">
+      <input id="p" placeholder="📱 Mobile Number (0321...)">
+      <input id="pin" class="hidden" placeholder="🔑 Admin PIN (Default: 1234)" type="password">
+
+      <div class="robot">
+        <input type="checkbox" id="robot">
+        <span>🛡️ <b>Security Verify — I'm not a robot</b></span>
+        <span id="rTick" style="margin-left:auto;font-size:18px"></span>
+      </div>
+      <p class="small" id="capQ" style="margin:4px 0"></p>
+      <input id="capA" placeholder="Upar wale hisaab ka jawab likhein">
+
+      <button onclick="go()">🚀 Dakhil Ho Jayein →</button>
+      <button class="b" style="font-size:12.5px;padding:10px" onclick="reset()">🗑️ App Reset Karein</button>
+    </div>
   </div>
 
-  <!-- CUSTOMER -->
+  <!-- CUSTOMER: ALL SHOPS -->
   <div id="cust" class="hidden">
     <div class="top">
-      <h2 style="margin:0;font-size:19px" id="cn"></h2>
-      <button style="width:auto;padding:8px 14px" class="b" onclick="out()">Logout</button>
+      <h2 style="margin:0;font-size:18px" id="cn"></h2>
+      <button style="width:auto;padding:7px 13px" class="b" onclick="out()">Logout</button>
     </div>
     <div class="card">
-      <input id="q" placeholder="🔍 Dukaan ya Area Dhoondo..." oninput="shops()">
+      <input id="q" placeholder="🔍 Dukaan ya Area search karein..." oninput="shops()">
       <div id="list"></div>
     </div>
   </div>
 
-  <!-- SHOP DETAIL -->
+  <!-- CUSTOMER: SINGLE SHOP & PAYMENT DETAILS -->
   <div id="detail" class="hidden">
-    <button class="b" onclick="back()">← Wapis Dukaano Pe</button>
+    <div class="top">
+      <button id="backBtn" style="width:auto;padding:8px 13px" class="b" onclick="back()">← Sab Dukaanein</button>
+      <button style="width:auto;padding:8px 13px" class="r" onclick="out()">Logout</button>
+    </div>
     <div class="card">
-      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0">
         <div class="logo" id="dl">🏪</div>
-        <div>
+        <div style="flex:1">
           <b id="dn" style="font-size:19px"></b>
           <div class="small" id="di"></div>
           <span class="badge" id="dp"></span>
         </div>
       </div>
+
+      <input id="prodSearch" placeholder="🔍 Is dukaan mein item dhoondein..." oninput="filterShopProds()">
       <div id="prods"></div>
+
       <div id="cart" class="cart-box">🛒 Cart khaali hai</div>
       <input id="addr" placeholder="📍 Ghar ka Mukammal Address">
-      <select id="pay" onchange="hint()">
-        <option value="COD">💵 Cash on Delivery</option>
-        <option value="JazzCash">📱 JazzCash</option>
-        <option value="Easypaisa">📱 Easypaisa</option>
+
+      <label class="small" style="font-weight:800;color:#0f172a;display:block;margin-top:8px">💳 Payment Method Chunein:</label>
+      <select id="pay" onchange="renderCustomerPayment()">
+        <option value="COD">💵 Cash on Delivery (COD)</option>
       </select>
-      <div id="hint" class="small" style="margin:4px 0"></div>
-      <button class="g" onclick="order()">📲 WhatsApp Pe Order Bhejo</button>
+
+      <!-- Dukandaar Ke Saved Payment Accounts Ki Live Detail -->
+      <div id="custPayDetails"></div>
+
+      <button class="wa" onclick="order()">📲 WhatsApp Pe Order Bhejein</button>
     </div>
   </div>
 
-  <!-- DUKANDAAR -->
+  <!-- DUKANDAAR PANEL -->
   <div id="duk" class="hidden">
     <div class="top">
-      <h2 style="margin:0;font-size:19px" id="dn2"></h2>
+      <h2 style="margin:0;font-size:18px" id="dn2"></h2>
       <div style="display:flex;gap:6px">
-        <button style="width:auto;padding:8px 11px" onclick="changePin()">🔑 PIN</button>
-        <button style="width:auto;padding:8px 11px" class="b" onclick="out()">Logout</button>
+        <button style="width:auto;padding:7px 10px" onclick="changePin()">🔑 PIN</button>
+        <button style="width:auto;padding:7px 10px" class="b" onclick="out()">Logout</button>
       </div>
     </div>
+
+    <!-- Create Shop -->
     <div id="create" class="card">
-      <h3 style="margin:0 0 6px">🏪 Nayi Dukaan Khollo 🚀</h3>
-      <input id="sn" placeholder="Dukaan ka Naam">
-      <input id="st" placeholder="Kis Cheez ki? (e.g. Grocery, Shoes)">
-      <input id="sa" placeholder="Area - Walton Road, DHA">
-      <input id="sw" placeholder="WhatsApp Number (923...)">
-      <input id="sj" placeholder="JazzCash / Easypaisa Number">
-      <button onclick="mk()">🚀 Dukaan Launch Karo!</button>
+      <h3 style="margin:0 0 6px">🏪 Apni Digital Dukaan Banayein 🚀</h3>
+      <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear)">
+      <input id="st" placeholder="Category (e.g. Shoes, Grocery, Bags)">
+      <input id="sa" placeholder="Area (e.g. Walton Road, Lahore)">
+      <input id="sw" placeholder="WhatsApp Number (923001234567)">
+      <button onclick="mk()">🚀 Dukaan Launch Karein!</button>
     </div>
+
+    <!-- Manage My Shop -->
     <div id="mine" class="card hidden">
       <div style="display:flex;gap:12px;align-items:center">
         <div class="logo" id="ml">🏪</div>
@@ -454,35 +465,105 @@ button.r{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 16p
           <span class="badge" id="ms"></span>
         </div>
       </div>
-      <p class="small" id="mj"></p>
-      <input id="pn" placeholder="Product ka Naam">
-      <input id="pp" placeholder="Price - 500" type="number">
-      <button onclick="addP()">➕ Product Add Karo</button>
+
+      <!-- DEDICATED CUSTOMER SHARE LINK -->
+      <div class="share-box">
+        <b style="font-size:13px;color:#065f46">🔗 Customers Ko Bhejne Wala Direct Link:</b>
+        <div class="small">Is link se customer ko sirf aap ki dukaan nazar aayegi!</div>
+        <div class="link-text" id="shopLinkBox"></div>
+        <div class="row">
+          <button style="padding:9px;font-size:12.5px" class="b" onclick="copyShopLink()">📋 Link Copy</button>
+          <button style="padding:9px;font-size:12.5px" class="wa" onclick="shareShopWA()">📲 WhatsApp Share</button>
+        </div>
+      </div>
+
+      <!-- DUKANDAAR PAYMENT ACCOUNTS MANAGER (JazzCash, Easypaisa & All PK Banks) -->
+      <div class="pay-box">
+        <h3 style="margin:0 0 4px;font-size:15px;color:#92400e">🏦 Apne Payment Accounts Add Karein</h3>
+        <div class="small" style="color:#78350f;margin-bottom:6px">Jo account aap yahan save karenge, wohi customer ko order karte waqt nazar aayega!</div>
+
+        <select id="payType" onchange="toggleBankSelect()">
+          <option value="JazzCash">📱 JazzCash</option>
+          <option value="Easypaisa">💚 Easypaisa</option>
+          <option value="Bank Account">🏦 Bank Account (All Pakistani Banks)</option>
+        </select>
+
+        <select id="bankName" class="hidden">
+          <option value="">-- Pakistani Bank Chunein --</option>
+          <option>Meezan Bank</option>
+          <option>HBL (Habib Bank Limited)</option>
+          <option>UBL (United Bank Limited)</option>
+          <option>MCB Bank</option>
+          <option>Allied Bank (ABL)</option>
+          <option>Bank Alfalah</option>
+          <option>Bank Al-Habib</option>
+          <option>Faysal Bank</option>
+          <option>Askari Bank</option>
+          <option>JS Bank</option>
+          <option>The Bank of Punjab (BOP)</option>
+          <option>National Bank of Pakistan (NBP)</option>
+          <option>Standard Chartered Bank</option>
+          <option>Soneri Bank</option>
+          <option>BankIslami</option>
+          <option>Dubai Islamic Bank</option>
+          <option>Al Baraka Bank</option>
+          <option>Samba Bank</option>
+          <option>First Women Bank</option>
+          <option>Zarai Taraqiati Bank (ZTBL)</option>
+          <option>SadaPay</option>
+          <option>NayaPay</option>
+        </select>
+
+        <input id="accTitle" placeholder="👤 Account Holder Name (e.g. Rizwan Ul Hassan)">
+        <input id="accNum" placeholder="🔢 Account Number / Mobile / IBAN">
+        <button class="o" onclick="addPayAccount()">➕ Payment Account Save Karein</button>
+
+        <div id="myPayList" style="margin-top:8px"></div>
+      </div>
+
+      <!-- ADD PRODUCT WITH PICTURE -->
+      <h3 style="margin:14px 0 6px">➕ Naya Product + Picture Add Karein</h3>
+      <input id="pn" placeholder="Product ka Naam (e.g. Fancy Khussa)">
+      <input id="pp" placeholder="Price Rs (e.g. 1500)" type="number">
+
+      <div class="img-upload-box" onclick="$('pimg').click()">
+        <div style="font-weight:700;color:#4f46e5;font-size:13.5px">📸 Product ki Tasveer Lagayein (Tap Karein)</div>
+        <div class="small">Gallery ya Camera se photo select karein</div>
+        <input type="file" id="pimg" accept="image/*" class="hidden" onchange="handleImg(this)">
+        <img id="imgPrev" class="preview-thumb hidden" alt="Preview">
+      </div>
+
+      <button onclick="addP()">✅ Product Save Karein</button>
+
+      <h3 style="margin:14px 0 6px">🛍️ Mere Products</h3>
       <div id="myP"></div>
-      <h3 style="margin-bottom:6px">📦 Aane Wale Orders</h3>
+
+      <h3 style="margin:14px 0 6px">📦 Customer Orders</h3>
       <div id="myO"></div>
-      <h3 style="margin-bottom:6px">💳 Subscription / Fee</h3>
+
+      <h3 style="margin:14px 0 6px">💳 Admin Subscription Payment</h3>
       <input id="tid" placeholder="Transaction ID (TID)">
       <select id="pm">
         <option>JazzCash</option>
         <option>Easypaisa</option>
+        <option>Bank Transfer</option>
       </select>
-      <button class="o" onclick="payR()">💰 Admin ko Payment Bhejo</button>
+      <button class="g" onclick="payR()">💰 Payment Request Bhejein</button>
     </div>
   </div>
 
-  <!-- ADMIN -->
+  <!-- ADMIN PANEL -->
   <div id="adm" class="hidden">
     <div class="top">
-      <h2 style="margin:0;font-size:19px">👑 Admin Control</h2>
+      <h2 style="margin:0;font-size:18px">👑 Admin Dashboard</h2>
       <div style="display:flex;gap:6px">
-        <button style="width:auto;padding:8px 11px" onclick="changePin()">🔑 PIN</button>
-        <button style="width:auto;padding:8px 11px" class="b" onclick="out()">Logout</button>
+        <button style="width:auto;padding:7px 10px" onclick="changePin()">🔑 PIN</button>
+        <button style="width:auto;padding:7px 10px" class="b" onclick="out()">Logout</button>
       </div>
     </div>
     <div class="card">
       <div class="row" style="margin-bottom:8px">
-        <div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#6d28d9">0</span></div>
+        <div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#4f46e5">0</span></div>
         <div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#16a34a">0</span></div>
         <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#d97706">0</span></div>
       </div>
@@ -498,11 +579,21 @@ button.r{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 16p
 let U=JSON.parse(localStorage.getItem('u')||'null'),
     S=JSON.parse(localStorage.getItem('s')||'[]'),
     P=JSON.parse(localStorage.getItem('pr')||'[]'),
-    cur=null,cart=[],capA=0,capB=0;
+    cur=null,cart=[],capA=0,capB=0,tempImg='';
 
 const $=i=>document.getElementById(i),
-      sv=()=>{localStorage.setItem('s',JSON.stringify(S));localStorage.setItem('pr',JSON.stringify(P))},
+      sv=()=>{
+        try{
+          localStorage.setItem('s',JSON.stringify(S));
+          localStorage.setItem('pr',JSON.stringify(P));
+        }catch(e){
+          alert('Storage full ho rahi hai! Purane products delete karein.');
+        }
+      },
       esc=s=>String(s||'').replace(/</g,'&lt;');
+
+const urlParams = new URLSearchParams(window.location.search);
+const lockedShopId = urlParams.get('shop') ? Number(urlParams.get('shop')) : null;
 
 function notify(msg){
   const t=$('toast');
@@ -512,10 +603,141 @@ function notify(msg){
   t._tm=setTimeout(()=>t.classList.remove('show'),2600);
 }
 
+function copyText(txt, label='Number'){
+  if(!txt) return;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>notify('📋 '+label+' copy ho gaya!'));
+  } else {
+    prompt('Copy kar lein:', txt);
+  }
+}
+
+function setRole(role, el){
+  $('r').value = role;
+  document.querySelectorAll('.r-tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(role==='admin') $('pin').classList.remove('hidden');
+  else $('pin').classList.add('hidden');
+}
+
+function updateHero(){
+  $('statShops').innerText = S.length;
+  let totalP = S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
+  $('statProds').innerText = totalP;
+
+  if(lockedShopId){
+    const target = S.find(x=>x.id===lockedShopId);
+    $('refShopBanner').classList.remove('hidden');
+    if(target){
+      $('refShopName').innerText = '🏪 ' + target.name + ' (' + target.area + ')';
+      $('heroTitle').innerText = target.name + ' mein Khush Amdeed!';
+      $('heroSub').innerText = 'Products dekhein aur dukandaar ke payment account mein order karein.';
+    } else {
+      $('refShopName').innerText = '🎯 Dedicated Dukaan Link';
+    }
+  }
+}
+
+function toggleBankSelect(){
+  const pt = $('payType').value;
+  if(pt === 'Bank Account'){
+    $('bankName').classList.remove('hidden');
+    $('accNum').placeholder = '🔢 Bank Account Number / IBAN';
+  } else {
+    $('bankName').classList.add('hidden');
+    $('accNum').placeholder = '📱 ' + pt + ' Mobile Number (03...)';
+  }
+}
+
+function addPayAccount(){
+  let my = S.find(s=>s.phone===U.phone);
+  if(!my) return;
+  if(!my.payAccounts) my.payAccounts = [];
+
+  const pt = $('payType').value;
+  const bn = pt === 'Bank Account' ? $('bankName').value.trim() : '';
+  const title = $('accTitle').value.trim();
+  const num = $('accNum').value.trim();
+
+  if(pt === 'Bank Account' && !bn) return notify('⚠️ Pehle Pakistani Bank chunein!');
+  if(!title || !num) return notify('⚠️ Account Holder Name aur Number/IBAN likhein!');
+
+  const label = pt === 'Bank Account' ? bn : pt;
+  my.payAccounts.push({
+    id: Date.now(),
+    type: pt,
+    provider: label,
+    title: title,
+    number: num
+  });
+
+  sv();
+  $('accTitle').value = '';
+  $('accNum').value = '';
+  renderMyPayAccounts(my);
+  notify('✅ ' + label + ' account save ho gaya!');
+}
+
+function delPayAccount(accId){
+  let my = S.find(s=>s.phone===U.phone);
+  if(!my || !my.payAccounts) return;
+  my.payAccounts = my.payAccounts.filter(a=>a.id!==accId);
+  sv();
+  renderMyPayAccounts(my);
+  notify('🗑️ Payment account hata diya gaya');
+}
+
+function renderMyPayAccounts(my){
+  const list = my.payAccounts || [];
+  if(!list.length){
+    $('myPayList').innerHTML = '<p class="small" style="margin:6px 0 0">Abhi koi payment account save nahi hua. COD ke ilawa online payment ke liye yahan add karein.</p>';
+    return;
+  }
+  $('myPayList').innerHTML = list.map(a=>`
+    <div class="pay-item">
+      <div>
+        <b style="font-size:13.5px;color:#0f172a">🏦 ${esc(a.provider)}</b>
+        <div class="small">Title: <b>${esc(a.title)}</b></div>
+        <div class="small">A/C: <b>${esc(a.number)}</b></div>
+      </div>
+      <button class="r sm" onclick="delPayAccount(${a.id})">X</button>
+    </div>
+  `).join('');
+}
+
+function handleImg(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const maxSize = 260;
+      let w = img.width, h = img.height;
+      if(w > h){
+        if(w > maxSize){ h *= maxSize/w; w = maxSize; }
+      } else {
+        if(h > maxSize){ w *= maxSize/h; h = maxSize; }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      tempImg = canvas.toDataURL('image/jpeg', 0.72);
+      $('imgPrev').src = tempImg;
+      $('imgPrev').classList.remove('hidden');
+      notify('📸 Tasveer select ho gayi!');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 function newCap(){
   capA=Math.floor(Math.random()*8)+2;
   capB=Math.floor(Math.random()*8)+2;
-  $('capQ').innerHTML='🔐 Security Sawal: <b>'+capA+' + '+capB+' = ?</b>';
+  $('capQ').innerHTML='🔐 Security Check: <b>'+capA+' + '+capB+' = ?</b>';
   $('capA').value='';
   $('robot').checked=false;
   $('rTick').innerText='';
@@ -524,7 +746,7 @@ function newCap(){
 $('robot').addEventListener('change',()=>{
   if($('robot').checked){
     $('rTick').innerText='✅';
-    notify('✅ Verified! Ab neeche sawal ka jawab likhein');
+    notify('✅ Verified! Ab neeche jawab likhein');
   } else {
     $('rTick').innerText='';
   }
@@ -532,8 +754,8 @@ $('robot').addEventListener('change',()=>{
 
 function go(){
   let n=$('n').value.trim(),p=$('p').value.trim(),r=$('r').value,pin=$('pin').value.trim();
-  if(!n||!p)return notify('⚠️ Naam aur Mobile Number likho!');
-  if(!$('robot').checked)return notify('⚠️ Pehle Security Tick pe click karo!');
+  if(!n||!p)return notify('⚠️ Naam aur Mobile Number likhein!');
+  if(!$('robot').checked)return notify('⚠️ Pehle Security Tick par click karein!');
   if($('capA').value.trim()===''|| +$('capA').value!==capA+capB)return notify('❌ Sawal ka jawab ghalat hai!');
   let adminPin=localStorage.getItem('adminPin')||'1234';
   if(r==='admin'&&pin!==adminPin)return notify('❌ Admin PIN ghalat hai! (Default: '+adminPin+')');
@@ -547,9 +769,9 @@ function out(){localStorage.removeItem('u');location.reload()}
 function reset(){if(confirm('Sab data delete karna hai?')){localStorage.clear();location.reload()}}
 
 function changePin(){
-  let np=prompt('Naya PIN likho (4 digits):');
+  let np=prompt('Naya PIN likhein (4 digits):');
   if(!np)return;
-  if(np.length<4)return notify('⚠️ Kam az kam 4 number ka PIN likho!');
+  if(np.length<4)return notify('⚠️ 4 number ka PIN likhein!');
   U.pin=np;
   localStorage.setItem('u',JSON.stringify(U));
   if(U.role==='admin'){localStorage.setItem('adminPin',np)}
@@ -558,8 +780,22 @@ function changePin(){
 
 function show(){
   ['login','cust','detail','duk','adm'].forEach(x=>$(x).classList.add('hidden'));
-  if(!U){$('login').classList.remove('hidden');newCap();return}
+  updateHero();
+  if(!U){
+    $('login').classList.remove('hidden');
+    newCap();
+    return;
+  }
   if(U.role==='customer'){
+    if(lockedShopId){
+      const targetShop = S.find(x=>x.id===lockedShopId && x.on!==false);
+      if(targetShop){
+        openShop(lockedShopId, true);
+        return;
+      } else {
+        notify('⚠️ Yeh dukaan abhi band hai ya link ghalat hai');
+      }
+    }
     $('cust').classList.remove('hidden');
     $('cn').innerText='Assalam-o-Alaikum, '+U.name+' 👋';
     shops();
@@ -575,77 +811,185 @@ function show(){
 
 function shops(){
   let q=($('q').value||'').toLowerCase(),h='';
-  S.filter(s=>s.on!==false).filter(s=>(s.name+s.type+s.area).toLowerCase().includes(q)).forEach((s,idx)=>{
-    h+=`<div class="shop" style="animation-delay:${idx*0.06}s">
+  S.filter(s=>s.on!==false).filter(s=>(s.name+s.type+s.area).toLowerCase().includes(q)).forEach(s=>{
+    h+=`<div class="shop">
       <div class="logo">${esc(s.logo||'🏪')}</div>
       <div style="flex:1">
-        <b style="font-size:16px">${esc(s.name)}</b>
+        <b style="font-size:15.5px">${esc(s.name)}</b>
         <div class="small">${esc(s.type)} • ${esc(s.area)}</div>
         <div class="small" style="margin-top:3px">${s.items.length} Products • <span class="badge">${esc(s.sub||'FREE')}</span></div>
       </div>
-      <button style="width:auto;padding:10px 15px" onclick="openShop(${s.id})">Khollo →</button>
+      <button style="width:auto;padding:9px 14px" onclick="openShop(${s.id}, false)">Khollo →</button>
     </div>`;
   });
-  $('list').innerHTML=h||'<p class="small" style="text-align:center;padding:14px">Koi Dukaan nahi mili. Pehle Dukandaar ban ke Dukaan kholo! 🏪</p>';
+  $('list').innerHTML=h||'<p class="small" style="text-align:center;padding:12px">Koi Dukaan nahi mili.</p>';
 }
 
-function openShop(id){
+function openShop(id, isLocked){
   cur=id;cart=[];
   let s=S.find(x=>x.id===id);
   $('cust').classList.add('hidden');
   $('detail').classList.remove('hidden');
+
+  if(isLocked || lockedShopId){
+    $('backBtn').classList.add('hidden');
+  } else {
+    $('backBtn').classList.remove('hidden');
+  }
+
   $('dn').innerText=s.name;
   $('di').innerText=s.type+' • '+s.area;
   $('dp').innerText=s.sub||'FREE';
   $('dl').innerText=s.logo||'🏪';
-  $('prods').innerHTML=s.items.map((p,i)=>`<div class="prod"><span><b>${esc(p.n)}</b></span><span><b class="price">Rs ${p.pr}</b> <button style="width:auto;padding:7px 13px;display:inline;margin-left:6px" onclick="add(${i})">+ Add</button></span></div>`).join('')||'<p class="small">Abhi koi product add nahi hua</p>';
-  rc();hint();
+  $('prodSearch').value='';
+  renderShopProds(s.items);
+
+  // Populate Payment Select with COD + Dukandaar's saved payment methods
+  const paySel = $('pay');
+  const accs = s.payAccounts || [];
+  let opts = `<option value="COD">💵 Cash on Delivery (COD)</option>`;
+  accs.forEach((a, idx)=>{
+    opts += `<option value="ACC_${idx}">💳 ${esc(a.provider)} (${esc(a.number)})</option>`;
+  });
+  paySel.innerHTML = opts;
+
+  rc();
+  renderCustomerPayment();
+}
+
+function filterShopProds(){
+  let s=S.find(x=>x.id===cur);
+  if(!s) return;
+  let q=($('prodSearch').value||'').toLowerCase();
+  renderShopProds(s.items, q);
+}
+
+function renderShopProds(items, q=''){
+  let html = '';
+  items.forEach((p, idx)=>{
+    if(q && !p.n.toLowerCase().includes(q)) return;
+    let media = p.img
+      ? `<img src="${p.img}" class="prod-img" alt="${esc(p.n)}">`
+      : `<div class="prod-placeholder">🛍️</div>`;
+    html += `<div class="prod-card">
+      ${media}
+      <div style="flex:1">
+        <b style="font-size:15px;display:block">${esc(p.n)}</b>
+        <span class="price">Rs ${p.pr}</span>
+      </div>
+      <button style="width:auto;padding:8px 13px;margin:0" onclick="add(${idx})">+ Add</button>
+    </div>`;
+  });
+  $('prods').innerHTML = html || '<p class="small" style="text-align:center;padding:10px">Koi product nahi mila</p>';
 }
 
 function add(i){
   let s=S.find(x=>x.id===cur);
   cart.push(s.items[i]);
   rc();
-  const cb=$('cart');
-  cb.classList.remove('cart-bump');
-  void cb.offsetWidth;
-  cb.classList.add('cart-bump');
-  notify('🛒 '+s.items[i].n+' cart mein shamil!');
+  renderCustomerPayment();
+  notify('🛒 '+s.items[i].n+' cart mein add ho gaya!');
 }
 
 function rc(){
   if(!cart.length){$('cart').innerHTML='🛒 Cart khaali hai';return}
   let t=cart.reduce((a,b)=>a+ +b.pr,0);
-  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #f472b6;margin:8px 0"><b style="color:#6d28d9;font-size:16px">Total: Rs ${t}</b>`;
+  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #ec4899;margin:8px 0"><b style="color:#4f46e5;font-size:16px">Total: Rs ${t}</b>`;
 }
 
-function hint(){
-  let s=S.find(x=>x.id===cur);
-  if(!s)return;
-  let m=$('pay').value,t=cart.reduce((a,b)=>a+ +b.pr,0);
-  $('hint').innerHTML=m==='COD'?'💵 Delivery ke waqt cash ada karein.':m+': Rs '+t+' is number pe bhejein: <b>'+esc(s.jazz||'')+'</b>';
+function getSelectedPayInfo(){
+  const s = S.find(x=>x.id===cur);
+  const val = $('pay').value;
+  const total = cart.reduce((a,b)=>a+ +b.pr,0);
+  if(!s || val === 'COD'){
+    return { mode: 'Cash on Delivery (COD)', detailsText: '💵 Ghar pe parcel milne par cash ada karein.', raw: 'COD' };
+  }
+  const idx = Number(val.replace('ACC_',''));
+  const acc = (s.payAccounts || [])[idx];
+  if(!acc) return { mode: 'Online Payment', detailsText: '', raw: 'Online' };
+  return {
+    mode: acc.provider,
+    acc: acc,
+    total: total,
+    raw: `${acc.provider} (${acc.number})`
+  };
+}
+
+function renderCustomerPayment(){
+  const info = getSelectedPayInfo();
+  const box = $('custPayDetails');
+  if(!info.acc){
+    box.innerHTML = `<div class="small" style="margin:6px 0">💵 Delivery ke waqt cash ada karein.</div>`;
+    return;
+  }
+  const a = info.acc;
+  box.innerHTML = `
+    <div class="pay-detail-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="color:#3730a3;font-size:14px">🏦 ${esc(a.provider)} Details</b>
+        <button class="b sm" onclick="copyText('${esc(a.number)}','Account Number')">📋 Copy A/C</button>
+      </div>
+      <div class="small" style="color:#1e293b;margin-top:5px">Account Title: <b>${esc(a.title)}</b></div>
+      <div class="small" style="color:#1e293b">Account / Number: <b>${esc(a.number)}</b></div>
+      <div class="small" style="color:#be185d;margin-top:4px;font-weight:700">Bhejne Ki Raqam: Rs ${info.total}</div>
+    </div>
+  `;
 }
 
 function order(){
   let s=S.find(x=>x.id===cur),a=$('addr').value.trim()||'Address nahi diya';
-  if(!cart.length)return notify('⚠️ Pehle koi Product Add karo!');
-  let t=cart.reduce((a,b)=>a+ +b.pr,0),m=$('pay').value,
-      msg=`NEW ORDER%0ADukaan: ${s.name}%0ACustomer: ${U.name}%0AAddress: ${a}%0A%0A`+cart.map(c=>`• ${c.n} - Rs ${c.pr}`).join('%0A')+`%0A%0ATotal: Rs ${t}%0APayment: ${m}`;
+  if(!cart.length)return notify('⚠️ Pehle Product Add karein!');
+  let t=cart.reduce((x,y)=>x+ +y.pr,0);
+  let pInfo = getSelectedPayInfo();
+  let payLine = pInfo.acc
+    ? `${pInfo.acc.provider} | Title: ${pInfo.acc.title} | A/C: ${pInfo.acc.number}`
+    : 'Cash on Delivery';
+
+  let msg=`NEW ORDER%0ADukaan: ${s.name}%0ACustomer: ${U.name} (${U.phone})%0AAddress: ${a}%0A%0A`
+      +cart.map(c=>`• ${c.n} - Rs ${c.pr}`).join('%0A')
+      +`%0A%0ATotal: Rs ${t}%0APayment: ${payLine}`;
+
   let o=JSON.parse(localStorage.getItem('o'+s.id)||'[]');
-  o.push({c:U.name,t:t,p:m});
+  o.push({c:U.name,t:t,p:pInfo.raw});
   localStorage.setItem('o'+s.id,JSON.stringify(o));
   window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
-  cart=[];rc();
-  notify('🚀 Order WhatsApp pe bhej diya gaya!');
+  cart=[];rc();renderCustomerPayment();
+  notify('🚀 Order WhatsApp par bhej diya gaya!');
 }
 
-function back(){$('detail').classList.add('hidden');$('cust').classList.remove('hidden');shops()}
+function back(){
+  if(lockedShopId) return;
+  $('detail').classList.add('hidden');
+  $('cust').classList.remove('hidden');
+  shops();
+}
+
+function getShopUrl(shopId){
+  const base = window.location.origin + window.location.pathname;
+  return `${base}?shop=${shopId}`;
+}
+
+function copyShopLink(){
+  copyText($('shopLinkBox').innerText, 'Dukaan Link');
+}
+
+function shareShopWA(){
+  const my = S.find(s=>s.phone===U.phone);
+  if(!my) return;
+  const link = getShopUrl(my.id);
+  const text = `Assalam-o-Alaikum! *${my.name}* se online order karne ke liye hamari digital dukaan kholein:%0A${encodeURIComponent(link)}`;
+  window.open(`https://wa.me/?text=${text}`,'_blank');
+}
 
 function mk(){
-  let n=$('sn').value.trim(),w=$('sw').value.trim(),j=$('sj').value.trim();
+  let n=$('sn').value.trim(),w=$('sw').value.trim();
   if(!n||!w)return notify('⚠️ Dukaan ka naam aur WhatsApp zaroori hai!');
   if(S.find(s=>s.phone===U.phone))return notify('⚠️ Aap ki dukaan pehle se maujood hai!');
-  S.push({id:Date.now(),owner:U.name,phone:U.phone,name:n,type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',whats:w,jazz:j,logo:'🏪',on:true,sub:'FREE TRIAL',items:[]});
+  S.push({
+    id:Date.now(),owner:U.name,phone:U.phone,name:n,
+    type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',
+    whats:w,payAccounts:[],logo:'🏪',on:true,sub:'FREE TRIAL',items:[]
+  });
   sv();notify('🎉 Mubarak Ho! Dukaan launch ho gayi!');myShop();
 }
 
@@ -656,8 +1000,22 @@ function myShop(){
   $('mn').innerText=my.name;$('md').innerText=my.type+' • '+my.area;
   $('ms').innerText=my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
   $('ms').className='badge '+(my.on===false?'red':'');
-  $('mj').innerText='💳 Account: '+my.jazz;
-  $('myP').innerHTML=my.items.map((p,i)=>`<div class="prod"><span>${esc(p.n)}</span><span class="price">Rs ${p.pr} <button style="width:auto;padding:5px 10px;display:inline;margin-left:6px" class="r" onclick="delP(${i})">X</button></span></div>`).join('')||'<p class="small">Abhi koi product nahi</p>';
+  $('shopLinkBox').innerText = getShopUrl(my.id);
+
+  toggleBankSelect();
+  renderMyPayAccounts(my);
+
+  $('myP').innerHTML=my.items.map((p,i)=>{
+    let thumb = p.img
+      ? `<img src="${p.img}" style="width:46px;height:46px;border-radius:10px;object-fit:cover">`
+      : `<div style="width:46px;height:46px;border-radius:10px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:20px">🛍️</div>`;
+    return `<div class="prod-card" style="padding:8px">
+      ${thumb}
+      <div style="flex:1"><b>${esc(p.n)}</b><div class="price">Rs ${p.pr}</div></div>
+      <button class="r sm" onclick="delP(${i})">X</button>
+    </div>`;
+  }).join('')||'<p class="small">Abhi koi product nahi</p>';
+
   let o=JSON.parse(localStorage.getItem('o'+my.id)||'[]');
   $('myO').innerHTML=o.map(x=>`<div style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.c)}</b> — Rs ${x.t} <span class="badge">${esc(x.p)}</span></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
 }
@@ -665,22 +1023,25 @@ function myShop(){
 function addP(){
   let my=S.find(s=>s.phone===U.phone);
   let pn=$('pn').value.trim(),pp=$('pp').value.trim();
-  if(!pn||!pp)return notify('⚠️ Product naam aur price likho!');
-  my.items.push({n:pn,pr:pp});
-  sv();$('pn').value='';$('pp').value='';myShop();
-  notify('✅ Product add ho gaya!');
+  if(!pn||!pp)return notify('⚠️ Product naam aur price likhein!');
+  my.items.push({n:pn,pr:pp,img:tempImg||''});
+  sv();
+  $('pn').value='';$('pp').value='';$('pimg').value='';
+  tempImg='';$('imgPrev').classList.add('hidden');
+  myShop();
+  notify('✅ Product tasveer ke saath save ho gaya!');
 }
 
 function delP(i){
   let my=S.find(s=>s.phone===U.phone);
   my.items.splice(i,1);sv();myShop();
-  notify('🗑️ Product hata diya gaya');
+  notify('🗑️ Product delete ho gaya');
 }
 
 function payR(){
   let my=S.find(s=>s.phone===U.phone);
   let tid=$('tid').value.trim(),pm=$('pm').value;
-  if(!tid)return notify('⚠️ Transaction ID likho!');
+  if(!tid)return notify('⚠️ Transaction ID likhein!');
   P.push({id:Date.now(),shopId:my.id,shopName:my.name,tid:tid,method:pm,status:'Pending'});
   sv();$('tid').value='';notify('💰 Payment Request Admin ko bhej di gayi!');
 }
@@ -694,8 +1055,8 @@ function admin(){
     <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
       <div><b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span><div class="small">${esc(s.owner)} • ${esc(s.phone)}</div></div>
       <div style="display:flex;gap:5px">
-        <button style="width:auto;padding:6px 10px" class="g" onclick="setSub(${s.id},'PAID')">PAID</button>
-        <button style="width:auto;padding:6px 10px" class="r" onclick="togShop(${s.id})">${s.on===false?'ON':'OFF'}</button>
+        <button class="g sm" onclick="setSub(${s.id},'PAID')">PAID</button>
+        <button class="r sm" onclick="togShop(${s.id})">${s.on===false?'ON':'OFF'}</button>
       </div>
     </div>
   `).join('')||'<p class="small">Koi dukaan nahi</p>';
@@ -703,7 +1064,7 @@ function admin(){
   $('preq').innerHTML=P.map(p=>`
     <div style="background:#fffbeb;border:1px solid #fde68a;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
       <div><b>${esc(p.shopName)}</b> (${esc(p.method)})<div class="small">TID: ${esc(p.tid)} • <b>${p.status}</b></div></div>
-      ${p.status==='Pending'?`<button style="width:auto;padding:6px 11px" class="g" onclick="appPay(${p.id},${p.shopId})">Approve</button>`:'✅'}
+      ${p.status==='Pending'?`<button class="g sm" onclick="appPay(${p.id},${p.shopId})">Approve</button>`:'✅'}
     </div>
   `).join('')||'<p class="small">Koi payment request nahi</p>';
 }
