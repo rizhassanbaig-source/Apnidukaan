@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ApniDukaan - Multi-Bank & Wallet Pro</title>
+<title>ApniDukaan - QR Shop & WhatsApp Order</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 
@@ -258,41 +258,31 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   object-fit:cover;margin-top:8px;border:2px solid #4f46e5;
 }
 
+/* QR Code & Shop Share Box */
 .share-box{
   background:linear-gradient(135deg,#ecfdf5,#eff6ff);
-  border:1.5px solid #6ee7b7;border-radius:16px;padding:12px;margin:10px 0;
+  border:1.5px solid #6ee7b7;border-radius:18px;padding:14px;margin:12px 0;
+}
+.qr-wrap{
+  background:#fff;
+  border:1.5px solid #cbd5e1;
+  border-radius:16px;
+  padding:14px;
+  margin:10px 0;
+  text-align:center;
+}
+.qr-img{
+  width:190px;
+  height:190px;
+  border-radius:12px;
+  border:2px solid #0f172a;
+  padding:6px;
+  background:#fff;
 }
 .link-text{
   background:#fff;border:1px solid #cbd5e1;padding:8px 10px;
   border-radius:10px;font-size:11.5px;color:#334155;
   word-break:break-all;margin:6px 0;font-family:monospace;
-}
-
-/* Payment Method Cards & Info Box */
-.pay-box{
-  background:linear-gradient(135deg,#fffbeb,#fef2f2);
-  border:1.5px solid #f59e0b;
-  border-radius:16px;
-  padding:13px;
-  margin:10px 0;
-}
-.pay-item{
-  background:#fff;
-  border:1px solid #fde68a;
-  border-radius:12px;
-  padding:10px 12px;
-  margin:7px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-}
-.pay-detail-card{
-  background:linear-gradient(135deg,#eef2ff,#fdf2f8);
-  border:1.5px solid #818cf8;
-  border-radius:15px;
-  padding:12px;
-  margin:8px 0;
 }
 
 .hidden{display:none !important}
@@ -320,6 +310,13 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   z-index:99;opacity:0;transition:all 0.3s ease;pointer-events:none;white-space:nowrap;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  body{background:#fff !important}
+  .tech-grid,header,.no-print{display:none !important}
+  .wrap{padding:0 !important;max-width:100% !important}
+  .card,.share-box,.qr-wrap{box-shadow:none !important;border:1px solid #000 !important}
+}
 </style>
 </head>
 <body>
@@ -330,10 +327,10 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 <header>
   <div class="head-inner">
     <div class="brand-box">
-      <div class="brand-logo">🏦</div>
+      <div class="brand-logo">📲</div>
       <div>
-        <h1>ApniDukaan <span class="ver-pill">V12 BANK PRO</span></h1>
-        <p style="margin:2px 0 0;color:#94a3b8;font-size:11.5px">JazzCash • Easypaisa • All PK Banks</p>
+        <h1>ApniDukaan <span class="ver-pill">V13 QR PRO</span></h1>
+        <p style="margin:2px 0 0;color:#94a3b8;font-size:11.5px">Scan QR • Save Page • Direct WhatsApp Order</p>
       </div>
     </div>
     <div class="live-dot"><span class="pulse"></span> LIVE</div>
@@ -344,13 +341,13 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <!-- MAIN LOGIN PAGE -->
   <div id="login">
     <div class="hero-banner">
-      <span style="font-size:11px;background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:20px;font-weight:700">💳 MULTI-BANK WALLET SYSTEM</span>
-      <h2 style="margin:8px 0 4px;font-size:20px" id="heroTitle">Apni Dukaan, Apna Payment Account!</h2>
-      <p style="margin:0;font-size:12.5px;color:#cbd5e1" id="heroSub">Dukandaar apna JazzCash, Easypaisa ya Bank detail dein — customer ko wohi nazar aaye!</p>
+      <span style="font-size:11px;background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:20px;font-weight:700">⚡ QR STOREFRONT & WHATSAPP ORDERS</span>
+      <h2 style="margin:8px 0 4px;font-size:20px" id="heroTitle">Apni Dukaan Ka QR Lagayein!</h2>
+      <p style="margin:0;font-size:12.5px;color:#cbd5e1" id="heroSub">Customer QR scan karke page save karein aur ghar baithe WhatsApp order dein.</p>
       <div class="hero-stats">
         <div class="h-stat"><b id="statShops">0</b><span>Active Dukaanein</span></div>
         <div class="h-stat"><b id="statProds">0</b><span>Total Products</span></div>
-        <div class="h-stat"><b>🏦 20+ Banks</b><span>& Wallets</span></div>
+        <div class="h-stat"><b>📲 Instant</b><span>WA Order ID</span></div>
       </div>
     </div>
 
@@ -358,8 +355,8 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <div style="display:flex;align-items:center;gap:10px">
         <div style="font-size:28px">🎯</div>
         <div>
-          <b style="color:#065f46;font-size:14px" id="refShopName">Special Dukaan Link!</b>
-          <div class="small" style="color:#047857">Apna Naam aur Mobile likhein, seedha isi dukaan mein dakhil honge!</div>
+          <b style="color:#065f46;font-size:14px" id="refShopName">Dukaan Page Link!</b>
+          <div class="small" style="color:#047857">Apna Naam aur Phone Number likhein — browser mein Bookmark/Save kar lein taake baad mein aasani se order de sakein!</div>
         </div>
       </div>
     </div>
@@ -373,7 +370,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <input type="hidden" id="r" value="customer">
 
       <input id="n" placeholder="👤 Apna Naam (e.g. Rizwan)">
-      <input id="p" placeholder="📱 Mobile Number (0321...)">
+      <input id="p" placeholder="📞 Phone Number (0321...)">
       <input id="pin" class="hidden" placeholder="🔑 Admin PIN (Default: 1234)" type="password">
 
       <div class="robot">
@@ -401,7 +398,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     </div>
   </div>
 
-  <!-- CUSTOMER: SINGLE SHOP & PAYMENT DETAILS -->
+  <!-- CUSTOMER: SINGLE SHOP ORDER PAGE -->
   <div id="detail" class="hidden">
     <div class="top">
       <button id="backBtn" style="width:auto;padding:8px 13px" class="b" onclick="back()">← Sab Dukaanein</button>
@@ -417,19 +414,25 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
+      <div class="small" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:8px 11px;border-radius:11px;margin-bottom:8px">
+        🔖 <b>Tip:</b> Is page ko browser mein <b>Save / Bookmark</b> kar lein taake ghar baithe jab bhi zaroorat ho yahan se order de sakein!
+      </div>
+
       <input id="prodSearch" placeholder="🔍 Is dukaan mein item dhoondein..." oninput="filterShopProds()">
       <div id="prods"></div>
 
       <div id="cart" class="cart-box">🛒 Cart khaali hai</div>
+
+      <input id="cPhoneOrder" placeholder="📞 Aap ka Phone Number (Order confirmation ke liye)">
       <input id="addr" placeholder="📍 Ghar ka Mukammal Address">
 
-      <label class="small" style="font-weight:800;color:#0f172a;display:block;margin-top:8px">💳 Payment Method Chunein:</label>
-      <select id="pay" onchange="renderCustomerPayment()">
-        <option value="COD">💵 Cash on Delivery (COD)</option>
+      <label class="small" style="font-weight:800;color:#0f172a;display:block;margin-top:8px">💳 Payment Status / Method:</label>
+      <select id="pay" onchange="togglePayNote()">
+        <option value="Cash on Delivery">💵 Cash on Delivery (COD)</option>
+        <option value="Payment Confirmed (Online Paid)">✅ Payment Confirmed / Online Paid</option>
       </select>
 
-      <!-- Dukandaar Ke Saved Payment Accounts Ki Live Detail -->
-      <div id="custPayDetails"></div>
+      <input id="payRef" class="hidden" placeholder="📝 Payment Confirmation / TID Note (Optional)">
 
       <button class="wa" onclick="order()">📲 WhatsApp Pe Order Bhejein</button>
     </div>
@@ -450,7 +453,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <h3 style="margin:0 0 6px">🏪 Apni Digital Dukaan Banayein 🚀</h3>
       <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear)">
       <input id="st" placeholder="Category (e.g. Shoes, Grocery, Bags)">
-      <input id="sa" placeholder="Area (e.g. Walton Road, Lahore)">
+      <input id="sa" placeholder="Area / Real Dukaan Address (e.g. Walton Road, Lahore)">
       <input id="sw" placeholder="WhatsApp Number (923001234567)">
       <button onclick="mk()">🚀 Dukaan Launch Karein!</button>
     </div>
@@ -466,59 +469,23 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
-      <!-- DEDICATED CUSTOMER SHARE LINK -->
+      <!-- DUKANDAAR QR CODE & LINK FOR REAL SHOP -->
       <div class="share-box">
-        <b style="font-size:13px;color:#065f46">🔗 Customers Ko Bhejne Wala Direct Link:</b>
-        <div class="small">Is link se customer ko sirf aap ki dukaan nazar aayegi!</div>
-        <div class="link-text" id="shopLinkBox"></div>
-        <div class="row">
-          <button style="padding:9px;font-size:12.5px" class="b" onclick="copyShopLink()">📋 Link Copy</button>
-          <button style="padding:9px;font-size:12.5px" class="wa" onclick="shareShopWA()">📲 WhatsApp Share</button>
+        <b style="font-size:14px;color:#065f46">📱 Real Dukaan Ka QR Code & Link:</b>
+        <div class="small" style="color:#047857">Is QR code ko dukaan par lagayein — customer scan karke page save karega aur ghar se order dega!</div>
+
+        <div class="qr-wrap">
+          <img id="qrImg" class="qr-img" src="" alt="Dukaan QR Code">
+          <div style="font-weight:800;font-size:14px;color:#0f172a;margin-top:6px" id="qrShopTitle"></div>
+          <div class="small">Scan karke page save karein</div>
         </div>
-      </div>
 
-      <!-- DUKANDAAR PAYMENT ACCOUNTS MANAGER (JazzCash, Easypaisa & All PK Banks) -->
-      <div class="pay-box">
-        <h3 style="margin:0 0 4px;font-size:15px;color:#92400e">🏦 Apne Payment Accounts Add Karein</h3>
-        <div class="small" style="color:#78350f;margin-bottom:6px">Jo account aap yahan save karenge, wohi customer ko order karte waqt nazar aayega!</div>
-
-        <select id="payType" onchange="toggleBankSelect()">
-          <option value="JazzCash">📱 JazzCash</option>
-          <option value="Easypaisa">💚 Easypaisa</option>
-          <option value="Bank Account">🏦 Bank Account (All Pakistani Banks)</option>
-        </select>
-
-        <select id="bankName" class="hidden">
-          <option value="">-- Pakistani Bank Chunein --</option>
-          <option>Meezan Bank</option>
-          <option>HBL (Habib Bank Limited)</option>
-          <option>UBL (United Bank Limited)</option>
-          <option>MCB Bank</option>
-          <option>Allied Bank (ABL)</option>
-          <option>Bank Alfalah</option>
-          <option>Bank Al-Habib</option>
-          <option>Faysal Bank</option>
-          <option>Askari Bank</option>
-          <option>JS Bank</option>
-          <option>The Bank of Punjab (BOP)</option>
-          <option>National Bank of Pakistan (NBP)</option>
-          <option>Standard Chartered Bank</option>
-          <option>Soneri Bank</option>
-          <option>BankIslami</option>
-          <option>Dubai Islamic Bank</option>
-          <option>Al Baraka Bank</option>
-          <option>Samba Bank</option>
-          <option>First Women Bank</option>
-          <option>Zarai Taraqiati Bank (ZTBL)</option>
-          <option>SadaPay</option>
-          <option>NayaPay</option>
-        </select>
-
-        <input id="accTitle" placeholder="👤 Account Holder Name (e.g. Rizwan Ul Hassan)">
-        <input id="accNum" placeholder="🔢 Account Number / Mobile / IBAN">
-        <button class="o" onclick="addPayAccount()">➕ Payment Account Save Karein</button>
-
-        <div id="myPayList" style="margin-top:8px"></div>
+        <div class="link-text" id="shopLinkBox"></div>
+        <div class="row no-print">
+          <button style="padding:9px;font-size:12px" class="b" onclick="copyShopLink()">📋 Link Copy</button>
+          <button style="padding:9px;font-size:12px" class="o" onclick="window.print()">🖨️ Print QR</button>
+          <button style="padding:9px;font-size:12px" class="wa" onclick="shareShopWA()">📲 WA Share</button>
+        </div>
       </div>
 
       <!-- ADD PRODUCT WITH PICTURE -->
@@ -538,7 +505,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <h3 style="margin:14px 0 6px">🛍️ Mere Products</h3>
       <div id="myP"></div>
 
-      <h3 style="margin:14px 0 6px">📦 Customer Orders</h3>
+      <h3 style="margin:14px 0 6px">📦 Aaye Hue Orders</h3>
       <div id="myO"></div>
 
       <h3 style="margin:14px 0 6px">💳 Admin Subscription Payment</h3>
@@ -603,7 +570,7 @@ function notify(msg){
   t._tm=setTimeout(()=>t.classList.remove('show'),2600);
 }
 
-function copyText(txt, label='Number'){
+function copyText(txt, label='Link'){
   if(!txt) return;
   if(navigator.clipboard){
     navigator.clipboard.writeText(txt).then(()=>notify('📋 '+label+' copy ho gaya!'));
@@ -631,78 +598,11 @@ function updateHero(){
     if(target){
       $('refShopName').innerText = '🏪 ' + target.name + ' (' + target.area + ')';
       $('heroTitle').innerText = target.name + ' mein Khush Amdeed!';
-      $('heroSub').innerText = 'Products dekhein aur dukandaar ke payment account mein order karein.';
+      $('heroSub').innerText = 'Is page ko save kar lein aur ghar baithe WhatsApp par order dein.';
     } else {
-      $('refShopName').innerText = '🎯 Dedicated Dukaan Link';
+      $('refShopName').innerText = '🎯 QR Dukaan Page';
     }
   }
-}
-
-function toggleBankSelect(){
-  const pt = $('payType').value;
-  if(pt === 'Bank Account'){
-    $('bankName').classList.remove('hidden');
-    $('accNum').placeholder = '🔢 Bank Account Number / IBAN';
-  } else {
-    $('bankName').classList.add('hidden');
-    $('accNum').placeholder = '📱 ' + pt + ' Mobile Number (03...)';
-  }
-}
-
-function addPayAccount(){
-  let my = S.find(s=>s.phone===U.phone);
-  if(!my) return;
-  if(!my.payAccounts) my.payAccounts = [];
-
-  const pt = $('payType').value;
-  const bn = pt === 'Bank Account' ? $('bankName').value.trim() : '';
-  const title = $('accTitle').value.trim();
-  const num = $('accNum').value.trim();
-
-  if(pt === 'Bank Account' && !bn) return notify('⚠️ Pehle Pakistani Bank chunein!');
-  if(!title || !num) return notify('⚠️ Account Holder Name aur Number/IBAN likhein!');
-
-  const label = pt === 'Bank Account' ? bn : pt;
-  my.payAccounts.push({
-    id: Date.now(),
-    type: pt,
-    provider: label,
-    title: title,
-    number: num
-  });
-
-  sv();
-  $('accTitle').value = '';
-  $('accNum').value = '';
-  renderMyPayAccounts(my);
-  notify('✅ ' + label + ' account save ho gaya!');
-}
-
-function delPayAccount(accId){
-  let my = S.find(s=>s.phone===U.phone);
-  if(!my || !my.payAccounts) return;
-  my.payAccounts = my.payAccounts.filter(a=>a.id!==accId);
-  sv();
-  renderMyPayAccounts(my);
-  notify('🗑️ Payment account hata diya gaya');
-}
-
-function renderMyPayAccounts(my){
-  const list = my.payAccounts || [];
-  if(!list.length){
-    $('myPayList').innerHTML = '<p class="small" style="margin:6px 0 0">Abhi koi payment account save nahi hua. COD ke ilawa online payment ke liye yahan add karein.</p>';
-    return;
-  }
-  $('myPayList').innerHTML = list.map(a=>`
-    <div class="pay-item">
-      <div>
-        <b style="font-size:13.5px;color:#0f172a">🏦 ${esc(a.provider)}</b>
-        <div class="small">Title: <b>${esc(a.title)}</b></div>
-        <div class="small">A/C: <b>${esc(a.number)}</b></div>
-      </div>
-      <button class="r sm" onclick="delPayAccount(${a.id})">X</button>
-    </div>
-  `).join('');
 }
 
 function handleImg(input){
@@ -754,7 +654,7 @@ $('robot').addEventListener('change',()=>{
 
 function go(){
   let n=$('n').value.trim(),p=$('p').value.trim(),r=$('r').value,pin=$('pin').value.trim();
-  if(!n||!p)return notify('⚠️ Naam aur Mobile Number likhein!');
+  if(!n||!p)return notify('⚠️ Naam aur Phone Number likhein!');
   if(!$('robot').checked)return notify('⚠️ Pehle Security Tick par click karein!');
   if($('capA').value.trim()===''|| +$('capA').value!==capA+capB)return notify('❌ Sawal ka jawab ghalat hai!');
   let adminPin=localStorage.getItem('adminPin')||'1234';
@@ -842,19 +742,20 @@ function openShop(id, isLocked){
   $('dp').innerText=s.sub||'FREE';
   $('dl').innerText=s.logo||'🏪';
   $('prodSearch').value='';
+  if(U && U.phone && !$('cPhoneOrder').value) $('cPhoneOrder').value = U.phone;
   renderShopProds(s.items);
-
-  // Populate Payment Select with COD + Dukandaar's saved payment methods
-  const paySel = $('pay');
-  const accs = s.payAccounts || [];
-  let opts = `<option value="COD">💵 Cash on Delivery (COD)</option>`;
-  accs.forEach((a, idx)=>{
-    opts += `<option value="ACC_${idx}">💳 ${esc(a.provider)} (${esc(a.number)})</option>`;
-  });
-  paySel.innerHTML = opts;
-
   rc();
-  renderCustomerPayment();
+  togglePayNote();
+}
+
+function togglePayNote(){
+  const val = $('pay').value;
+  if(val.includes('Confirmed')){
+    $('payRef').classList.remove('hidden');
+  } else {
+    $('payRef').classList.add('hidden');
+    $('payRef').value = '';
+  }
 }
 
 function filterShopProds(){
@@ -887,7 +788,6 @@ function add(i){
   let s=S.find(x=>x.id===cur);
   cart.push(s.items[i]);
   rc();
-  renderCustomerPayment();
   notify('🛒 '+s.items[i].n+' cart mein add ho gaya!');
 }
 
@@ -897,64 +797,37 @@ function rc(){
   $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #ec4899;margin:8px 0"><b style="color:#4f46e5;font-size:16px">Total: Rs ${t}</b>`;
 }
 
-function getSelectedPayInfo(){
-  const s = S.find(x=>x.id===cur);
-  const val = $('pay').value;
-  const total = cart.reduce((a,b)=>a+ +b.pr,0);
-  if(!s || val === 'COD'){
-    return { mode: 'Cash on Delivery (COD)', detailsText: '💵 Ghar pe parcel milne par cash ada karein.', raw: 'COD' };
-  }
-  const idx = Number(val.replace('ACC_',''));
-  const acc = (s.payAccounts || [])[idx];
-  if(!acc) return { mode: 'Online Payment', detailsText: '', raw: 'Online' };
-  return {
-    mode: acc.provider,
-    acc: acc,
-    total: total,
-    raw: `${acc.provider} (${acc.number})`
-  };
-}
-
-function renderCustomerPayment(){
-  const info = getSelectedPayInfo();
-  const box = $('custPayDetails');
-  if(!info.acc){
-    box.innerHTML = `<div class="small" style="margin:6px 0">💵 Delivery ke waqt cash ada karein.</div>`;
-    return;
-  }
-  const a = info.acc;
-  box.innerHTML = `
-    <div class="pay-detail-card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <b style="color:#3730a3;font-size:14px">🏦 ${esc(a.provider)} Details</b>
-        <button class="b sm" onclick="copyText('${esc(a.number)}','Account Number')">📋 Copy A/C</button>
-      </div>
-      <div class="small" style="color:#1e293b;margin-top:5px">Account Title: <b>${esc(a.title)}</b></div>
-      <div class="small" style="color:#1e293b">Account / Number: <b>${esc(a.number)}</b></div>
-      <div class="small" style="color:#be185d;margin-top:4px;font-weight:700">Bhejne Ki Raqam: Rs ${info.total}</div>
-    </div>
-  `;
-}
-
 function order(){
-  let s=S.find(x=>x.id===cur),a=$('addr').value.trim()||'Address nahi diya';
+  let s=S.find(x=>x.id===cur);
+  let custPhone = ($('cPhoneOrder').value || (U && U.phone) || '').trim();
+  let a=$('addr').value.trim();
   if(!cart.length)return notify('⚠️ Pehle Product Add karein!');
-  let t=cart.reduce((x,y)=>x+ +y.pr,0);
-  let pInfo = getSelectedPayInfo();
-  let payLine = pInfo.acc
-    ? `${pInfo.acc.provider} | Title: ${pInfo.acc.title} | A/C: ${pInfo.acc.number}`
-    : 'Cash on Delivery';
+  if(!custPhone)return notify('⚠️ Apna Phone Number likhein!');
+  if(!a)return notify('⚠️ Ghar ka Address likhein!');
 
-  let msg=`NEW ORDER%0ADukaan: ${s.name}%0ACustomer: ${U.name} (${U.phone})%0AAddress: ${a}%0A%0A`
-      +cart.map(c=>`• ${c.n} - Rs ${c.pr}`).join('%0A')
-      +`%0A%0ATotal: Rs ${t}%0APayment: ${payLine}`;
+  let orderNo = 'ORD-' + Date.now().toString().slice(-6);
+  let t=cart.reduce((x,y)=>x+ +y.pr,0);
+  let payStatus=$('pay').value;
+  let payNote=$('payRef').value.trim();
+  let payLine = payNote ? `${payStatus} (${payNote})` : payStatus;
+
+  let msg=`*NEW ORDER - ${s.name}*%0A`
+      +`Order No: *${orderNo}*%0A`
+      +`Customer: ${U ? U.name : 'Customer'}%0A`
+      +`Phone: ${custPhone}%0A`
+      +`Address: ${a}%0A%0A`
+      +`*Products Detail:*%0A`
+      +cart.map(c=>`• ${c.n} — Rs ${c.pr}`).join('%0A')
+      +`%0A%0A*Total Amount: Rs ${t}*%0A`
+      +`Payment Status: *${payLine}*`;
 
   let o=JSON.parse(localStorage.getItem('o'+s.id)||'[]');
-  o.push({c:U.name,t:t,p:pInfo.raw});
+  o.push({no:orderNo,c:U?U.name:'Customer',ph:custPhone,addr:a,t:t,p:payLine});
   localStorage.setItem('o'+s.id,JSON.stringify(o));
+
   window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
-  cart=[];rc();renderCustomerPayment();
-  notify('🚀 Order WhatsApp par bhej diya gaya!');
+  cart=[];rc();$('payRef').value='';
+  notify('🚀 Order ' + orderNo + ' WhatsApp par bhej diya gaya!');
 }
 
 function back(){
@@ -970,14 +843,14 @@ function getShopUrl(shopId){
 }
 
 function copyShopLink(){
-  copyText($('shopLinkBox').innerText, 'Dukaan Link');
+  copyText($('shopLinkBox').innerText, 'Dukaan QR Link');
 }
 
 function shareShopWA(){
   const my = S.find(s=>s.phone===U.phone);
   if(!my) return;
   const link = getShopUrl(my.id);
-  const text = `Assalam-o-Alaikum! *${my.name}* se online order karne ke liye hamari digital dukaan kholein:%0A${encodeURIComponent(link)}`;
+  const text = `Assalam-o-Alaikum! *${my.name}* ka online page save kar lein aur jab bhi zaroorat ho yahan se order dein:%0A${encodeURIComponent(link)}`;
   window.open(`https://wa.me/?text=${text}`,'_blank');
 }
 
@@ -988,9 +861,9 @@ function mk(){
   S.push({
     id:Date.now(),owner:U.name,phone:U.phone,name:n,
     type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',
-    whats:w,payAccounts:[],logo:'🏪',on:true,sub:'FREE TRIAL',items:[]
+    whats:w,logo:'🏪',on:true,sub:'FREE TRIAL',items:[]
   });
-  sv();notify('🎉 Mubarak Ho! Dukaan launch ho gayi!');myShop();
+  sv();notify('🎉 Mubarak Ho! Dukaan aur QR Code ready!');myShop();
 }
 
 function myShop(){
@@ -1000,10 +873,11 @@ function myShop(){
   $('mn').innerText=my.name;$('md').innerText=my.type+' • '+my.area;
   $('ms').innerText=my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
   $('ms').className='badge '+(my.on===false?'red':'');
-  $('shopLinkBox').innerText = getShopUrl(my.id);
 
-  toggleBankSelect();
-  renderMyPayAccounts(my);
+  const shopLink = getShopUrl(my.id);
+  $('shopLinkBox').innerText = shopLink;
+  $('qrShopTitle').innerText = my.name;
+  $('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shopLink)}`;
 
   $('myP').innerHTML=my.items.map((p,i)=>{
     let thumb = p.img
@@ -1017,7 +891,7 @@ function myShop(){
   }).join('')||'<p class="small">Abhi koi product nahi</p>';
 
   let o=JSON.parse(localStorage.getItem('o'+my.id)||'[]');
-  $('myO').innerHTML=o.map(x=>`<div style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.c)}</b> — Rs ${x.t} <span class="badge">${esc(x.p)}</span></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
+  $('myO').innerHTML=o.map(x=>`<div style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.no||'ORDER')}</b> • <b>${esc(x.c)}</b> (${esc(x.ph||'')}) — Rs ${x.t} <span class="badge">${esc(x.p)}</span><div class="small">${esc(x.addr||'')}</div></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
 }
 
 function addP(){
