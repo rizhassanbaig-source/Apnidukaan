@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ApniDukaan - QR Shop & WhatsApp Order</title>
+<title>ApniDukaan - Cloud QR Shop & WhatsApp Order</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 
 :root{
   --primary:#6366f1;
   --accent:#ec4899;
-  --card-bg:rgba(255,255,255,0.94);
+  --card-bg:rgba(255,255,255,0.95);
 }
 
 body{
@@ -41,8 +41,63 @@ body{
   100%{background-position:36px 36px}
 }
 
+/* STYLISH BACKGROUND LOGO WATERMARK */
+.bg-logo-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  user-select:none;
+}
+.bg-logo-emblem{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transform:rotate(-14deg);
+  opacity:0.11;
+  filter:drop-shadow(0 0 28px rgba(99,102,241,0.45));
+}
+.bg-monogram{
+  width:150px;
+  height:150px;
+  border-radius:42px;
+  border:3px solid rgba(255,255,255,0.55);
+  background:linear-gradient(135deg,rgba(99,102,241,0.35),rgba(236,72,153,0.35));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:62px;
+  font-weight:900;
+  letter-spacing:-3px;
+  color:#fff;
+  box-shadow:inset 0 0 30px rgba(255,255,255,0.12);
+}
+.bg-brand-word{
+  margin-top:12px;
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  background:linear-gradient(90deg,#a5b4fc,#f9a8d4,#6ee7b7);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.bg-brand-sub{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:5px;
+  color:#cbd5e1;
+  text-transform:uppercase;
+  margin-top:3px;
+}
+
 header{
-  background:rgba(15,23,42,0.85);
+  background:rgba(15,23,42,0.88);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(255,255,255,0.12);
@@ -66,7 +121,7 @@ header{
   background:linear-gradient(135deg,#6366f1,#ec4899);
   border-radius:14px;
   display:flex;align-items:center;justify-content:center;
-  font-size:24px;
+  font-size:20px;font-weight:900;
   box-shadow:0 0 20px rgba(99,102,241,0.55);
 }
 header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:7px}
@@ -131,7 +186,6 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 .h-stat b{display:block;font-size:15px;color:#38bdf8}
 .h-stat span{font-size:10.5px;color:#cbd5e1}
 
-/* 2-Column Role Tabs: Dukandaar & Admin only */
 .role-tabs{
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -175,7 +229,7 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 
 input,select{
   width:100%;
-  padding:12.5px 14px;
+  padding:12px 13px;
   border:1.5px solid #cbd5e1;
   border-radius:13px;
   margin:6px 0;
@@ -211,7 +265,7 @@ button.r{background:#ef4444;box-shadow:none}
 button.wa{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 6px 18px rgba(37,211,102,0.3)}
 button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
-.row{display:flex;gap:8px}.row button{flex:1}
+.row{display:flex;gap:8px}.row button,.row input,.row select{flex:1}
 
 .logo{
   width:52px;height:52px;border-radius:15px;
@@ -225,6 +279,10 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   font-size:10.5px;font-weight:800;background:#dcfce7;color:#15803d;
 }
 .badge.red{background:#fee2e2;color:#b91c1c}
+.unit-tag{
+  display:inline-block;padding:2px 8px;border-radius:8px;
+  font-size:11px;font-weight:700;background:#e0e7ff;color:#3730a3;margin-top:2px;
+}
 
 .prod-card{
   display:flex;gap:12px;align-items:center;padding:11px;margin:9px 0;
@@ -241,7 +299,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   background:linear-gradient(135deg,#eef2ff,#fdf2f8);
   display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;
 }
-.price{color:#db2777;font-weight:800;font-size:15px}
+.price{color:#db2777;font-weight:800;font-size:15px;display:block;margin-top:2px}
 
 .img-upload-box{
   border:2px dashed #818cf8;background:#eef2ff;
@@ -272,6 +330,20 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   word-break:break-all;margin:6px 0;font-family:monospace;
 }
 
+.scanner-box{
+  background:#0f172a;color:#fff;border-radius:16px;padding:12px;margin:10px 0;text-align:center;
+}
+#scanVideo{
+  width:100%;max-height:240px;border-radius:12px;background:#000;object-fit:cover;
+}
+
+.admin-pay-box{
+  background:#fffbeb;border:1.5px solid #f59e0b;border-radius:15px;padding:12px;margin:10px 0;
+}
+.fee-calc-box{
+  background:#eef2ff;border:1px solid #a5b4fc;border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#1e1b4b;
+}
+
 .hidden{display:none !important}
 .top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:6px}
 .pill{
@@ -300,7 +372,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
 @media print{
   body{background:#fff !important}
-  .tech-grid,header,.no-print{display:none !important}
+  .tech-grid,.bg-logo-layer,header,.no-print{display:none !important}
   .wrap{padding:0 !important;max-width:100% !important}
   .card,.share-box,.qr-wrap{box-shadow:none !important;border:1px solid #000 !important}
 }
@@ -309,14 +381,24 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 <body>
 
 <div class="tech-grid"></div>
+
+<!-- STYLISH BACKGROUND LOGO -->
+<div class="bg-logo-layer" aria-hidden="true">
+  <div class="bg-logo-emblem">
+    <div class="bg-monogram">AD</div>
+    <div class="bg-brand-word">ApniDukaan</div>
+    <div class="bg-brand-sub">QR • STORE • WHATSAPP</div>
+  </div>
+</div>
+
 <div id="toast" class="toast">✨ Ready!</div>
 
 <header>
   <div class="head-inner">
     <div class="brand-box">
-      <div class="brand-logo">📲</div>
+      <div class="brand-logo">AD</div>
       <div>
-        <h1>ApniDukaan <span class="ver-pill">V14 QR</span></h1>
+        <h1>ApniDukaan <span class="ver-pill">V16 PRO</span></h1>
         <p style="margin:2px 0 0;color:#94a3b8;font-size:11.5px">Scan QR • Save Page • Direct WhatsApp Order</p>
       </div>
     </div>
@@ -325,19 +407,42 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 </header>
 
 <div class="wrap">
-  <!-- MAIN PORTAL (DUKANDAAR & ADMIN ONLY) -->
+  <!-- MAIN PORTAL (QR SCANNER + DUKANDAAR & ADMIN LOGIN) -->
   <div id="login">
     <div class="hero-banner">
-      <span style="font-size:11px;background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:20px;font-weight:700">⚡ QR STOREFRONT & WHATSAPP ORDERS</span>
+      <span style="font-size:11px;background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:20px;font-weight:700">⚡ CLOUD QR STOREFRONT & WHATSAPP ORDERS</span>
       <h2 style="margin:8px 0 4px;font-size:20px">Apni Dukaan Ka QR Lagayein!</h2>
-      <p style="margin:0;font-size:12.5px;color:#cbd5e1">Dukandaar apna QR code dukaan par lagayein — customer scan karke page save karein aur ghar se order dein.</p>
+      <p style="margin:0;font-size:12.5px;color:#cbd5e1">Customer QR scan karke page save karein aur ghar baithe WhatsApp par order dein.</p>
       <div class="hero-stats">
         <div class="h-stat"><b id="statShops">0</b><span>Active Dukaanein</span></div>
         <div class="h-stat"><b id="statProds">0</b><span>Total Products</span></div>
-        <div class="h-stat"><b>📲 Instant</b><span>WA Order ID</span></div>
+        <div class="h-stat"><b>Rs 500+</b><span>Tiered Plan</span></div>
       </div>
     </div>
 
+    <!-- MAIN PAGE QR SCANNER FOR CUSTOMERS -->
+    <div class="card" style="background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1.5px solid #6ee7b7">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div>
+          <b style="font-size:15px;color:#065f46">📷 Customer Hain? Dukaan QR Scan Karein</b>
+          <div class="small" style="color:#047857">Dukaan par laga QR code scan karein ya dukaan link/ID paste karein</div>
+        </div>
+        <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
+      </div>
+
+      <div id="scannerArea" class="scanner-box hidden">
+        <video id="scanVideo" playsinline></video>
+        <div class="small" style="color:#94a3b8;margin-top:6px" id="scanStatus">Camera ko QR code ke samne rakhein...</div>
+        <button class="r sm" style="margin-top:8px" onclick="stopScanner()">✖ Camera Band Karein</button>
+      </div>
+
+      <div class="row" style="margin-top:8px">
+        <input id="manualShopInput" placeholder="🔗 Ya Dukaan Link / ID paste karein" style="margin:0;font-size:13px">
+        <button class="b sm" onclick="openManualShop()">Khollo →</button>
+      </div>
+    </div>
+
+    <!-- DUKANDAAR & ADMIN LOGIN CARD -->
     <div class="card">
       <div class="role-tabs" id="roleTabs">
         <div class="r-tab active" onclick="setRole('dukandar',this)">🏪 Dukandaar</div>
@@ -358,12 +463,16 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <input id="capA" placeholder="Upar wale hisaab ka jawab likhein">
 
       <button onclick="go()">🚀 Panel Mein Dakhil Ho Jayein →</button>
-      <button class="b" style="font-size:12.5px;padding:10px" onclick="reset()">🗑️ App Reset Karein</button>
+      <button class="b" style="font-size:12.5px;padding:10px" onclick="reset()">🗑️ Local Cache Reset Karein</button>
     </div>
   </div>
 
   <!-- CUSTOMER DIRECT SHOP PAGE (Via QR / ?shop=ID) -->
   <div id="detail" class="hidden">
+    <div class="top">
+      <button style="width:auto;padding:7px 12px" class="b" onclick="goHome()">🏠 Home / Scan</button>
+      <span class="badge" style="font-size:11px">📲 Direct WhatsApp Order</span>
+    </div>
     <div class="card">
       <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0">
         <div class="logo" id="dl">🏪</div>
@@ -411,8 +520,8 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
     <div id="create" class="card">
       <h3 style="margin:0 0 6px">🏪 Apni Digital Dukaan Banayein 🚀</h3>
-      <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear)">
-      <input id="st" placeholder="Category (e.g. Shoes, Grocery, Bags)">
+      <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear / City Pharmacy)">
+      <input id="st" placeholder="Category (e.g. Pharmacy, Grocery, Shoes)">
       <input id="sa" placeholder="Area / Real Dukaan Address (e.g. Walton Road, Lahore)">
       <input id="sw" placeholder="WhatsApp Number (923001234567)">
       <button onclick="mk()">🚀 Dukaan Launch Karein!</button>
@@ -447,10 +556,24 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
-      <!-- ADD PRODUCT WITH PICTURE -->
-      <h3 style="margin:14px 0 6px">➕ Naya Product + Picture Add Karein</h3>
-      <input id="pn" placeholder="Product ka Naam (e.g. Fancy Khussa)">
-      <input id="pp" placeholder="Price Rs (e.g. 1500)" type="number">
+      <!-- ADD PRODUCT WITH UNIT/DETAIL & PICTURE -->
+      <h3 style="margin:14px 0 6px">➕ Naya Product Add Karein</h3>
+      <input id="pn" placeholder="Product ka Naam (e.g. Panadol / Basmati Rice)">
+      <div class="row">
+        <input id="pu" placeholder="Detail / Unit (e.g. 500mg, 100ml, 1kg, 250g)">
+        <select id="puPreset" onchange="if(this.value) $('pu').value=this.value">
+          <option value="">⚡ Quick Unit</option>
+          <option value="mg">mg (Medicine)</option>
+          <option value="ml">ml (Liquid/Syrup)</option>
+          <option value="1 kg">1 kg</option>
+          <option value="500 gram">500 gram</option>
+          <option value="250 gram">250 gram</option>
+          <option value="1 Liter">1 Liter</option>
+          <option value="1 Piece">1 Piece</option>
+          <option value="1 Pack / Box">1 Pack / Box</option>
+        </select>
+      </div>
+      <input id="pp" placeholder="Price Rs (e.g. 350)" type="number">
 
       <div class="img-upload-box" onclick="$('pimg').click()">
         <div style="font-weight:700;color:#4f46e5;font-size:13.5px">📸 Product ki Tasveer Lagayein (Tap Karein)</div>
@@ -467,14 +590,19 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <h3 style="margin:14px 0 6px">📦 Aaye Hue Orders</h3>
       <div id="myO"></div>
 
-      <h3 style="margin:14px 0 6px">💳 Admin Subscription Payment</h3>
-      <input id="tid" placeholder="Transaction ID (TID)">
+      <!-- AUTHENTIC SUBSCRIPTION & JAMA SECTION -->
+      <h3 style="margin:14px 0 6px">💳 Subscription Jama Karwayein (Rs 500 + Har 50 Products Par +Rs 200)</h3>
+      <div id="adminPayDisplay" class="admin-pay-box">
+        <div class="small">Admin account details load ho rahi hain...</div>
+      </div>
+      <input id="tid" placeholder="Payment jama karwane ke baad Transaction ID (TID) likhein">
       <select id="pm">
         <option>JazzCash</option>
         <option>Easypaisa</option>
         <option>Bank Transfer</option>
       </select>
-      <button class="g" onclick="payR()">💰 Payment Request Bhejein</button>
+      <button class="g" onclick="payR()">💰 Raqam Jama Karwa Di (TID Bhejein)</button>
+      <div id="myPayHistory" style="margin-top:8px"></div>
     </div>
   </div>
 
@@ -493,30 +621,131 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         <div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#16a34a">0</span></div>
         <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#d97706">0</span></div>
       </div>
+
+      <!-- ONE-TIME ADMIN ACCOUNT SETUP -->
+      <div class="admin-pay-box">
+        <b style="font-size:14px;color:#92400e">🏦 Admin Payment Account (Ek Dafa Save Karein)</b>
+        <div class="small" style="color:#78350f;margin-bottom:6px">Base Fee Rs 500 + har 50 products par Rs 200 ke saath dukandaaron ko yeh account dikhega:</div>
+        <input id="admBank" placeholder="Bank / Wallet (e.g. JazzCash / Easypaisa / Meezan Bank)">
+        <input id="admTitle" placeholder="Account Title (e.g. Rizwan Ul Hassan)">
+        <input id="admAccNo" placeholder="Account / Mobile / IBAN Number">
+        <input id="admFee" placeholder="Extra Note (e.g. Base Rs 500 + Rs 200 / 50 Products)">
+        <button class="o" onclick="saveAdminAccount()">💾 Admin Account Save Karein</button>
+      </div>
+
       <input id="aq" placeholder="🔍 Search Dukaan..." oninput="admin()">
       <div id="alist"></div>
-      <h3>💰 Payment Requests</h3>
+      <h3>💰 Jama Shuda Payments (Confirm / Approve)</h3>
       <div id="preq"></div>
     </div>
   </div>
 </div>
 
 <script>
-let U=JSON.parse(localStorage.getItem('u')||'null'),
-    S=JSON.parse(localStorage.getItem('s')||'[]'),
-    P=JSON.parse(localStorage.getItem('pr')||'[]'),
-    cur=null,cart=[],capA=0,capB=0,tempImg='';
+const FIREBASE_DB_URL = 'https://apnidukan-ba200-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-const $=i=>document.getElementById(i),
-      sv=()=>{
-        try{
-          localStorage.setItem('s',JSON.stringify(S));
-          localStorage.setItem('pr',JSON.stringify(P));
-        }catch(e){
-          alert('Storage full ho rahi hai! Purane products delete karein.');
-        }
-      },
-      esc=s=>String(s||'').replace(/</g,'&lt;');
+let U = JSON.parse(localStorage.getItem('u')||'null'),
+    S = JSON.parse(localStorage.getItem('s')||'[]'),
+    P = JSON.parse(localStorage.getItem('pr')||'[]'),
+    ADM_ACC = JSON.parse(localStorage.getItem('adm_acc')||'null'),
+    cur = null, cart = [], capA = 0, capB = 0, tempImg = '', scanStream = null, scanTimer = null;
+
+const $ = i => document.getElementById(i),
+      esc = s => String(s||'').replace(/</g,'&lt;');
+
+/* Tiered Fee: Base Rs 500 + every 50 products (51-100 => +200, 101-150 => +400, etc.) */
+function calcSubscriptionFee(productCount){
+  const cnt = Number(productCount || 0);
+  const base = 500;
+  const extraBlocks = cnt > 50 ? Math.floor((cnt - 1) / 50) : 0;
+  const addon = extraBlocks * 200;
+  return {
+    count: cnt,
+    base: base,
+    extraBlocks: extraBlocks,
+    addon: addon,
+    total: base + addon
+  };
+}
+
+function svLocal(){
+  try{
+    localStorage.setItem('s', JSON.stringify(S));
+    localStorage.setItem('pr', JSON.stringify(P));
+    if(ADM_ACC) localStorage.setItem('adm_acc', JSON.stringify(ADM_ACC));
+  }catch(e){
+    alert('Local storage full ho rahi hai!');
+  }
+}
+
+async function fbPut(path, data){
+  try{
+    await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+      method: 'PUT',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    });
+  }catch(e){
+    console.warn('Firebase write error:', e);
+  }
+}
+
+async function fbGet(path){
+  try{
+    const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
+    if(!res.ok) return null;
+    return await res.json();
+  }catch(e){
+    console.warn('Firebase read error:', e);
+    return null;
+  }
+}
+
+async function syncShopToCloud(shopObj){
+  svLocal();
+  if(!shopObj || !shopObj.id) return;
+  await fbPut(`shops/${shopObj.id}`, shopObj);
+}
+
+async function syncPayReqToCloud(reqObj){
+  svLocal();
+  if(!reqObj || !reqObj.id) return;
+  await fbPut(`payRequests/${reqObj.id}`, reqObj);
+}
+
+async function loadCloudData(targetShopId){
+  if(targetShopId){
+    const single = await fbGet(`shops/${targetShopId}`);
+    if(single){
+      single.items = Array.isArray(single.items) ? single.items : [];
+      const idx = S.findIndex(x=>Number(x.id)===Number(targetShopId));
+      if(idx >= 0) S[idx] = single;
+      else S.push(single);
+      svLocal();
+    }
+    return;
+  }
+
+  const [shopsData, reqsData, accData] = await Promise.all([
+    fbGet('shops'),
+    fbGet('payRequests'),
+    fbGet('adminAccount')
+  ]);
+
+  if(shopsData && typeof shopsData === 'object'){
+    S = Object.values(shopsData).filter(Boolean).map(x=>({
+      ...x,
+      items: Array.isArray(x.items) ? x.items : []
+    }));
+  }
+  if(reqsData && typeof reqsData === 'object'){
+    P = Object.values(reqsData).filter(Boolean);
+  }
+  if(accData && typeof accData === 'object'){
+    ADM_ACC = accData;
+  }
+  svLocal();
+}
 
 const urlParams = new URLSearchParams(window.location.search);
 const lockedShopId = urlParams.get('shop') ? Number(urlParams.get('shop')) : null;
@@ -552,6 +781,94 @@ function updateHero(){
   $('statProds').innerText = totalP;
 }
 
+/* QR SCANNER ON MAIN PAGE */
+async function toggleScanner(){
+  if(!$('scannerArea').classList.contains('hidden')){
+    stopScanner();
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    return notify('⚠️ Is browser mein camera support nahi — neeche link/ID paste karein');
+  }
+  try{
+    $('scannerArea').classList.remove('hidden');
+    $('scanStatus').innerText = 'Camera khul raha hai...';
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const vid = $('scanVideo');
+    vid.srcObject = scanStream;
+    await vid.play();
+
+    if('BarcodeDetector' in window){
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      $('scanStatus').innerText = '📷 Camera ko dukaan ke QR code par rakhein...';
+      scanTimer = setInterval(async ()=>{
+        try{
+          const codes = await detector.detect(vid);
+          if(codes && codes.length){
+            const raw = codes[0].rawValue || '';
+            stopScanner();
+            handleScannedValue(raw);
+          }
+        }catch(e){}
+      }, 450);
+    } else {
+      $('scanStatus').innerText = '⚠️ Auto QR scan is browser mein nahi hai — mobile ke Google Lens / Camera se scan karein ya neeche link paste karein';
+    }
+  }catch(e){
+    stopScanner();
+    notify('⚠️ Camera permission nahi mili — neeche link/ID paste karein');
+  }
+}
+
+function stopScanner(){
+  if(scanTimer){ clearInterval(scanTimer); scanTimer = null; }
+  if(scanStream){
+    scanStream.getTracks().forEach(t=>t.stop());
+    scanStream = null;
+  }
+  $('scannerArea').classList.add('hidden');
+}
+
+async function handleScannedValue(raw){
+  let id = null;
+  if(raw.includes('shop=')){
+    try{
+      const u = new URL(raw);
+      id = Number(u.searchParams.get('shop'));
+    }catch(e){
+      const m = raw.match(/shop=(\d+)/);
+      if(m) id = Number(m[1]);
+    }
+  } else if(/^\d+$/.test(raw.trim())){
+    id = Number(raw.trim());
+  }
+
+  if(!id) return notify('❌ Yeh ApniDukaan ka valid QR nahi hai');
+  notify('🔍 Dukaan load ho rahi hai...');
+  await loadCloudData(id);
+  const target = S.find(x=>Number(x.id)===id && x.on!==false);
+  if(target){
+    openShop(id);
+  } else {
+    notify('⚠️ Dukaan nahi mili ya band hai');
+  }
+}
+
+function openManualShop(){
+  const val = ($('manualShopInput').value||'').trim();
+  if(!val) return notify('⚠️ Dukaan ka link ya ID likhein');
+  handleScannedValue(val);
+}
+
+function goHome(){
+  stopScanner();
+  if(window.location.search.includes('shop=')){
+    window.location.href = window.location.origin + window.location.pathname;
+  } else {
+    show();
+  }
+}
+
 function handleImg(input){
   const file = input.files[0];
   if(!file) return;
@@ -560,7 +877,7 @@ function handleImg(input){
     const img = new Image();
     img.onload = function(){
       const canvas = document.createElement('canvas');
-      const maxSize = 260;
+      const maxSize = 220;
       let w = img.width, h = img.height;
       if(w > h){
         if(w > maxSize){ h *= maxSize/w; w = maxSize; }
@@ -571,7 +888,7 @@ function handleImg(input){
       canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
-      tempImg = canvas.toDataURL('image/jpeg', 0.72);
+      tempImg = canvas.toDataURL('image/jpeg', 0.65);
       $('imgPrev').src = tempImg;
       $('imgPrev').classList.remove('hidden');
       notify('📸 Tasveer select ho gayi!');
@@ -608,12 +925,13 @@ function go(){
   if(r==='admin'&&pin!==adminPin)return notify('❌ Admin PIN ghalat hai! (Default: '+adminPin+')');
   U={name:n,phone:p,role:r,pin:pin||'1234'};
   localStorage.setItem('u',JSON.stringify(U));
+  stopScanner();
   notify('🎉 Khush Amdeed, '+n+'!');
   show();
 }
 
 function out(){localStorage.removeItem('u');location.reload()}
-function reset(){if(confirm('Sab data delete karna hai?')){localStorage.clear();location.reload()}}
+function reset(){if(confirm('Local cache reset karna hai?')){localStorage.clear();location.reload()}}
 
 function changePin(){
   let np=prompt('Naya PIN likhein (4 digits):');
@@ -625,13 +943,13 @@ function changePin(){
   notify('✅ PIN tabdeel ho gaya: '+np);
 }
 
-function show(){
+async function show(){
   ['login','detail','duk','adm'].forEach(x=>$(x).classList.add('hidden'));
   updateHero();
 
-  // Agar link mein ?shop=ID aaya hai to customer ko seedha dukaan ka page dikhao
   if(lockedShopId){
-    const targetShop = S.find(x=>x.id===lockedShopId && x.on!==false);
+    await loadCloudData(lockedShopId);
+    const targetShop = S.find(x=>Number(x.id)===lockedShopId && x.on!==false);
     if(targetShop){
       openShop(lockedShopId);
       return;
@@ -642,6 +960,9 @@ function show(){
       return;
     }
   }
+
+  await loadCloudData();
+  updateHero();
 
   if(!U){
     $('login').classList.remove('hidden');
@@ -661,7 +982,7 @@ function show(){
 
 function openShop(id){
   cur=id;cart=[];
-  let s=S.find(x=>x.id===id);
+  let s=S.find(x=>Number(x.id)===Number(id));
   if(!s) return;
   $('login').classList.add('hidden');
   $('detail').classList.remove('hidden');
@@ -671,7 +992,7 @@ function openShop(id){
   $('dp').innerText=s.sub||'FREE';
   $('dl').innerText=s.logo||'🏪';
   $('prodSearch').value='';
-  renderShopProds(s.items);
+  renderShopProds(s.items||[]);
   rc();
   togglePayNote();
 }
@@ -687,23 +1008,26 @@ function togglePayNote(){
 }
 
 function filterShopProds(){
-  let s=S.find(x=>x.id===cur);
+  let s=S.find(x=>Number(x.id)===Number(cur));
   if(!s) return;
   let q=($('prodSearch').value||'').toLowerCase();
-  renderShopProds(s.items, q);
+  renderShopProds(s.items||[], q);
 }
 
 function renderShopProds(items, q=''){
   let html = '';
   items.forEach((p, idx)=>{
-    if(q && !p.n.toLowerCase().includes(q)) return;
+    const searchStr = (p.n + ' ' + (p.u||'')).toLowerCase();
+    if(q && !searchStr.includes(q)) return;
     let media = p.img
       ? `<img src="${p.img}" class="prod-img" alt="${esc(p.n)}">`
       : `<div class="prod-placeholder">🛍️</div>`;
+    let unitHtml = p.u ? `<span class="unit-tag">${esc(p.u)}</span>` : '';
     html += `<div class="prod-card">
       ${media}
       <div style="flex:1">
         <b style="font-size:15px;display:block">${esc(p.n)}</b>
+        ${unitHtml}
         <span class="price">Rs ${p.pr}</span>
       </div>
       <button style="width:auto;padding:8px 13px;margin:0" onclick="add(${idx})">+ Add</button>
@@ -713,7 +1037,7 @@ function renderShopProds(items, q=''){
 }
 
 function add(i){
-  let s=S.find(x=>x.id===cur);
+  let s=S.find(x=>Number(x.id)===Number(cur));
   cart.push(s.items[i]);
   rc();
   notify('🛒 '+s.items[i].n+' cart mein add ho gaya!');
@@ -722,11 +1046,11 @@ function add(i){
 function rc(){
   if(!cart.length){$('cart').innerHTML='🛒 Cart khaali hai';return}
   let t=cart.reduce((a,b)=>a+ +b.pr,0);
-  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #ec4899;margin:8px 0"><b style="color:#4f46e5;font-size:16px">Total: Rs ${t}</b>`;
+  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)}${c.u?' ('+esc(c.u)+')':''} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #ec4899;margin:8px 0"><b style="color:#4f46e5;font-size:16px">Total: Rs ${t}</b>`;
 }
 
-function order(){
-  let s=S.find(x=>x.id===cur);
+async function order(){
+  let s=S.find(x=>Number(x.id)===Number(cur));
   let custName = ($('cNameOrder').value || '').trim();
   let custPhone = ($('cPhoneOrder').value || '').trim();
   let a=$('addr').value.trim();
@@ -747,13 +1071,15 @@ function order(){
       +`Phone: ${custPhone}%0A`
       +`Address: ${a}%0A%0A`
       +`*Products Detail:*%0A`
-      +cart.map(c=>`• ${c.n} — Rs ${c.pr}`).join('%0A')
+      +cart.map(c=>`• ${c.n}${c.u?' ['+c.u+']':''} — Rs ${c.pr}`).join('%0A')
       +`%0A%0A*Total Amount: Rs ${t}*%0A`
       +`Payment Status: *${payLine}*`;
 
+  const ordObj = {no:orderNo,c:custName,ph:custPhone,addr:a,t:t,p:payLine,time:new Date().toLocaleString()};
   let o=JSON.parse(localStorage.getItem('o'+s.id)||'[]');
-  o.push({no:orderNo,c:custName,ph:custPhone,addr:a,t:t,p:payLine});
+  o.push(ordObj);
   localStorage.setItem('o'+s.id,JSON.stringify(o));
+  await fbPut(`orders/${s.id}/${orderNo}`, ordObj);
 
   window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
   cart=[];rc();$('payRef').value='';
@@ -777,19 +1103,22 @@ function shareShopWA(){
   window.open(`https://wa.me/?text=${text}`,'_blank');
 }
 
-function mk(){
+async function mk(){
   let n=$('sn').value.trim(),w=$('sw').value.trim();
   if(!n||!w)return notify('⚠️ Dukaan ka naam aur WhatsApp zaroori hai!');
   if(S.find(s=>s.phone===U.phone))return notify('⚠️ Aap ki dukaan pehle se maujood hai!');
-  S.push({
+  const newShop = {
     id:Date.now(),owner:U.name,phone:U.phone,name:n,
     type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',
     whats:w,logo:'🏪',on:true,sub:'FREE TRIAL',items:[]
-  });
-  sv();notify('🎉 Mubarak Ho! Dukaan aur QR Code ready!');myShop();
+  };
+  S.push(newShop);
+  await syncShopToCloud(newShop);
+  notify('🎉 Mubarak Ho! Dukaan Cloud par live ho gayi!');
+  myShop();
 }
 
-function myShop(){
+async function myShop(){
   let my=S.find(s=>s.phone===U.phone);
   if(!my){$('create').classList.remove('hidden');$('mine').classList.add('hidden');return}
   $('create').classList.add('hidden');$('mine').classList.remove('hidden');
@@ -802,76 +1131,151 @@ function myShop(){
   $('qrShopTitle').innerText = my.name;
   $('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shopLink)}`;
 
-  $('myP').innerHTML=my.items.map((p,i)=>{
+  const feeInfo = calcSubscriptionFee((my.items||[]).length);
+  let accHtml = `<div class="fee-calc-box">
+    <b>📊 Aap Ki Jama Karwane Wali Raqam: Rs ${feeInfo.total}</b><br>
+    <span>Products: <b>${feeInfo.count}</b> | Base Charge: <b>Rs ${feeInfo.base}</b> | Extra (50+ slabs): <b>Rs ${feeInfo.addon}</b></span>
+    ${ADM_ACC && (ADM_ACC.bank || ADM_ACC.accNo) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #818cf8;color:#0f172a">
+      <b>🏦 Admin Account (${esc(ADM_ACC.bank)}):</b><br>
+      • <b>Title:</b> ${esc(ADM_ACC.title)}<br>
+      • <b>Account / No:</b> <b>${esc(ADM_ACC.accNo)}</b>
+      ${ADM_ACC.fee ? `<div class="small" style="margin-top:3px">${esc(ADM_ACC.fee)}</div>` : ''}
+    </div>` : `<div class="small" style="color:#b45309;margin-top:6px">Admin account details abhi save nahi huin.</div>`}
+  </div>`;
+  $('adminPayDisplay').innerHTML = accHtml;
+
+  $('myP').innerHTML=(my.items||[]).map((p,i)=>{
     let thumb = p.img
       ? `<img src="${p.img}" style="width:46px;height:46px;border-radius:10px;object-fit:cover">`
       : `<div style="width:46px;height:46px;border-radius:10px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:20px">🛍️</div>`;
+    let unitHtml = p.u ? `<span class="unit-tag">${esc(p.u)}</span>` : '';
     return `<div class="prod-card" style="padding:8px">
       ${thumb}
-      <div style="flex:1"><b>${esc(p.n)}</b><div class="price">Rs ${p.pr}</div></div>
+      <div style="flex:1"><b>${esc(p.n)}</b> ${unitHtml}<div class="price">Rs ${p.pr}</div></div>
       <button class="r sm" onclick="delP(${i})">X</button>
     </div>`;
   }).join('')||'<p class="small">Abhi koi product nahi</p>';
 
-  let o=JSON.parse(localStorage.getItem('o'+my.id)||'[]');
+  const cloudOrders = await fbGet(`orders/${my.id}`);
+  let o = cloudOrders && typeof cloudOrders === 'object'
+    ? Object.values(cloudOrders)
+    : JSON.parse(localStorage.getItem('o'+my.id)||'[]');
+
   $('myO').innerHTML=o.map(x=>`<div style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.no||'ORDER')}</b> • <b>${esc(x.c)}</b> (${esc(x.ph||'')}) — Rs ${x.t} <span class="badge">${esc(x.p)}</span><div class="small">${esc(x.addr||'')}</div></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
+
+  const mineReqs = P.filter(x=>Number(x.shopId)===Number(my.id));
+  $('myPayHistory').innerHTML = mineReqs.map(x=>`
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:8px 10px;border-radius:11px;margin:5px 0;font-size:12px">
+      <b>Rs ${esc(x.amount||feeInfo.total)}</b> • ${esc(x.method)} • TID: <b>${esc(x.tid)}</b> — <span class="badge">${esc(x.status)}</span>
+    </div>
+  `).join('');
 }
 
-function addP(){
+async function addP(){
   let my=S.find(s=>s.phone===U.phone);
-  let pn=$('pn').value.trim(),pp=$('pp').value.trim();
+  let pn=$('pn').value.trim(),pu=$('pu').value.trim(),pp=$('pp').value.trim();
   if(!pn||!pp)return notify('⚠️ Product naam aur price likhein!');
-  my.items.push({n:pn,pr:pp,img:tempImg||''});
-  sv();
-  $('pn').value='';$('pp').value='';$('pimg').value='';
+  my.items = my.items || [];
+  my.items.push({n:pn,u:pu,pr:pp,img:tempImg||''});
+  await syncShopToCloud(my);
+  $('pn').value='';$('pu').value='';$('puPreset').value='';$('pp').value='';$('pimg').value='';
   tempImg='';$('imgPrev').classList.add('hidden');
   myShop();
-  notify('✅ Product tasveer ke saath save ho gaya!');
+  notify('✅ Product cloud par save ho gaya!');
 }
 
-function delP(i){
+async function delP(i){
   let my=S.find(s=>s.phone===U.phone);
-  my.items.splice(i,1);sv();myShop();
+  my.items.splice(i,1);
+  await syncShopToCloud(my);
+  myShop();
   notify('🗑️ Product delete ho gaya');
 }
 
-function payR(){
+async function payR(){
   let my=S.find(s=>s.phone===U.phone);
   let tid=$('tid').value.trim(),pm=$('pm').value;
-  if(!tid)return notify('⚠️ Transaction ID likhein!');
-  P.push({id:Date.now(),shopId:my.id,shopName:my.name,tid:tid,method:pm,status:'Pending'});
-  sv();$('tid').value='';notify('💰 Payment Request Admin ko bhej di gayi!');
+  if(!tid)return notify('⚠️ Transaction ID (TID) likhein!');
+  const feeInfo = calcSubscriptionFee((my.items||[]).length);
+  const reqObj = {
+    id:Date.now(),
+    shopId:my.id,
+    shopName:my.name,
+    prodCount:feeInfo.count,
+    amount:feeInfo.total,
+    tid:tid,
+    method:pm,
+    status:'Pending',
+    date:new Date().toLocaleString()
+  };
+  P.push(reqObj);
+  await syncPayReqToCloud(reqObj);
+  $('tid').value='';
+  myShop();
+  notify('💰 Rs '+feeInfo.total+' Jama Request Admin ko bhej di gayi!');
+}
+
+async function saveAdminAccount(){
+  ADM_ACC = {
+    bank: $('admBank').value.trim(),
+    title: $('admTitle').value.trim(),
+    accNo: $('admAccNo').value.trim(),
+    fee: $('admFee').value.trim()
+  };
+  if(!ADM_ACC.bank || !ADM_ACC.accNo) return notify('⚠️ Bank/Wallet aur Account Number likhein!');
+  svLocal();
+  await fbPut('adminAccount', ADM_ACC);
+  notify('✅ Admin Account Details save ho gayin!');
 }
 
 function admin(){
   $('s1').innerText=S.length;
   $('s2').innerText=S.filter(s=>s.sub==='PAID').length;
   $('s3').innerText=P.filter(p=>p.status==='Pending').length;
+
+  if(ADM_ACC){
+    $('admBank').value = ADM_ACC.bank || '';
+    $('admTitle').value = ADM_ACC.title || '';
+    $('admAccNo').value = ADM_ACC.accNo || '';
+    $('admFee').value = ADM_ACC.fee || '';
+  }
+
   let aq=($('aq').value||'').toLowerCase();
-  $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>`
+  $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>{
+    const f = calcSubscriptionFee((s.items||[]).length);
+    return `
     <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
-      <div><b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span><div class="small">${esc(s.owner)} • ${esc(s.phone)}</div></div>
+      <div>
+        <b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span>
+        <div class="small">${esc(s.owner)} • ${esc(s.phone)} • ${f.count} Prods (Due: <b>Rs ${f.total}</b>)</div>
+      </div>
       <div style="display:flex;gap:5px">
         <button class="g sm" onclick="setSub(${s.id},'PAID')">PAID</button>
         <button class="r sm" onclick="togShop(${s.id})">${s.on===false?'ON':'OFF'}</button>
       </div>
-    </div>
-  `).join('')||'<p class="small">Koi dukaan nahi</p>';
+    </div>`;
+  }).join('')||'<p class="small">Koi dukaan nahi</p>';
 
   $('preq').innerHTML=P.map(p=>`
-    <div style="background:#fffbeb;border:1px solid #fde68a;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center">
-      <div><b>${esc(p.shopName)}</b> (${esc(p.method)})<div class="small">TID: ${esc(p.tid)} • <b>${p.status}</b></div></div>
-      ${p.status==='Pending'?`<button class="g sm" onclick="appPay(${p.id},${p.shopId})">Approve</button>`:'✅'}
+    <div style="background:#fffbeb;border:1px solid #fde68a;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <b>${esc(p.shopName)}</b> — <span class="badge">Rs ${esc(p.amount||'500')}</span> (${esc(p.method)})
+        <div class="small">TID: <b>${esc(p.tid)}</b> • Prods: ${esc(p.prodCount||0)} • <b>${p.status}</b></div>
+      </div>
+      ${p.status==='Pending'?`<button class="g sm" onclick="appPay(${p.id},${p.shopId})">Confirm</button>`:'✅'}
     </div>
   `).join('')||'<p class="small">Koi payment request nahi</p>';
 }
 
-function setSub(id,st){let s=S.find(x=>x.id===id);if(s){s.sub=st;sv();admin();notify('✅ Status updated: '+st)}}
-function togShop(id){let s=S.find(x=>x.id===id);if(s){s.on=(s.on===false);sv();admin();notify(s.on?'🟢 Dukaan ON':'🔴 Dukaan OFF')}}
-function appPay(pid,sid){
-  let p=P.find(x=>x.id===pid);if(p)p.status='Approved';
-  let s=S.find(x=>x.id===sid);if(s){s.sub='PAID';s.on=true}
-  sv();admin();notify('✅ Payment Approved!');
+async function setSub(id,st){let s=S.find(x=>Number(x.id)===Number(id));if(s){s.sub=st;await syncShopToCloud(s);admin();notify('✅ Status updated: '+st)}}
+async function togShop(id){let s=S.find(x=>Number(x.id)===Number(id));if(s){s.on=(s.on===false);await syncShopToCloud(s);admin();notify(s.on?'🟢 Dukaan ON':'🔴 Dukaan OFF')}}
+async function appPay(pid,sid){
+  let p=P.find(x=>Number(x.id)===Number(pid));
+  if(p){ p.status='Approved'; await syncPayReqToCloud(p); }
+  let s=S.find(x=>Number(x.id)===Number(sid));
+  if(s){ s.sub='PAID'; s.on=true; await syncShopToCloud(s); }
+  admin();
+  notify('✅ Payment Confirm aur Dukaan PAID ho gayi!');
 }
 
 show();
