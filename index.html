@@ -131,10 +131,11 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 .h-stat b{display:block;font-size:15px;color:#38bdf8}
 .h-stat span{font-size:10.5px;color:#cbd5e1}
 
+/* 2-Column Role Tabs: Dukandaar & Admin only */
 .role-tabs{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
   background:#f1f5f9;
   padding:5px;
   border-radius:14px;
@@ -142,9 +143,9 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 }
 .r-tab{
   text-align:center;
-  padding:10px 4px;
+  padding:11px 6px;
   border-radius:11px;
-  font-size:12.5px;
+  font-size:13px;
   font-weight:800;
   color:#475569;
   cursor:pointer;
@@ -212,11 +213,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
 .row{display:flex;gap:8px}.row button{flex:1}
 
-.shop{
-  display:flex;gap:12px;align-items:center;
-  background:#f8fafc;padding:12px;border-radius:16px;
-  margin:10px 0;border:1.5px solid #e2e8f0;
-}
 .logo{
   width:52px;height:52px;border-radius:15px;
   background:linear-gradient(135deg,#e0e7ff,#fce7f3);
@@ -258,26 +254,17 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   object-fit:cover;margin-top:8px;border:2px solid #4f46e5;
 }
 
-/* QR Code & Shop Share Box */
 .share-box{
   background:linear-gradient(135deg,#ecfdf5,#eff6ff);
   border:1.5px solid #6ee7b7;border-radius:18px;padding:14px;margin:12px 0;
 }
 .qr-wrap{
-  background:#fff;
-  border:1.5px solid #cbd5e1;
-  border-radius:16px;
-  padding:14px;
-  margin:10px 0;
-  text-align:center;
+  background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;
+  padding:14px;margin:10px 0;text-align:center;
 }
 .qr-img{
-  width:190px;
-  height:190px;
-  border-radius:12px;
-  border:2px solid #0f172a;
-  padding:6px;
-  background:#fff;
+  width:190px;height:190px;border-radius:12px;
+  border:2px solid #0f172a;padding:6px;background:#fff;
 }
 .link-text{
   background:#fff;border:1px solid #cbd5e1;padding:8px 10px;
@@ -329,7 +316,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     <div class="brand-box">
       <div class="brand-logo">📲</div>
       <div>
-        <h1>ApniDukaan <span class="ver-pill">V13 QR PRO</span></h1>
+        <h1>ApniDukaan <span class="ver-pill">V14 QR</span></h1>
         <p style="margin:2px 0 0;color:#94a3b8;font-size:11.5px">Scan QR • Save Page • Direct WhatsApp Order</p>
       </div>
     </div>
@@ -338,12 +325,12 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 </header>
 
 <div class="wrap">
-  <!-- MAIN LOGIN PAGE -->
+  <!-- MAIN PORTAL (DUKANDAAR & ADMIN ONLY) -->
   <div id="login">
     <div class="hero-banner">
       <span style="font-size:11px;background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:20px;font-weight:700">⚡ QR STOREFRONT & WHATSAPP ORDERS</span>
-      <h2 style="margin:8px 0 4px;font-size:20px" id="heroTitle">Apni Dukaan Ka QR Lagayein!</h2>
-      <p style="margin:0;font-size:12.5px;color:#cbd5e1" id="heroSub">Customer QR scan karke page save karein aur ghar baithe WhatsApp order dein.</p>
+      <h2 style="margin:8px 0 4px;font-size:20px">Apni Dukaan Ka QR Lagayein!</h2>
+      <p style="margin:0;font-size:12.5px;color:#cbd5e1">Dukandaar apna QR code dukaan par lagayein — customer scan karke page save karein aur ghar se order dein.</p>
       <div class="hero-stats">
         <div class="h-stat"><b id="statShops">0</b><span>Active Dukaanein</span></div>
         <div class="h-stat"><b id="statProds">0</b><span>Total Products</span></div>
@@ -351,26 +338,15 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <div id="refShopBanner" class="card hidden" style="background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border:2px solid #10b981;padding:13px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div style="font-size:28px">🎯</div>
-        <div>
-          <b style="color:#065f46;font-size:14px" id="refShopName">Dukaan Page Link!</b>
-          <div class="small" style="color:#047857">Apna Naam aur Phone Number likhein — browser mein Bookmark/Save kar lein taake baad mein aasani se order de sakein!</div>
-        </div>
-      </div>
-    </div>
-
     <div class="card">
       <div class="role-tabs" id="roleTabs">
-        <div class="r-tab active" onclick="setRole('customer',this)">🛒 Customer</div>
-        <div class="r-tab" onclick="setRole('dukandar',this)">🏪 Dukandaar</div>
+        <div class="r-tab active" onclick="setRole('dukandar',this)">🏪 Dukandaar</div>
         <div class="r-tab" onclick="setRole('admin',this)">👑 Admin</div>
       </div>
-      <input type="hidden" id="r" value="customer">
+      <input type="hidden" id="r" value="dukandar">
 
       <input id="n" placeholder="👤 Apna Naam (e.g. Rizwan)">
-      <input id="p" placeholder="📞 Phone Number (0321...)">
+      <input id="p" placeholder="📞 Phone / WhatsApp Number (0321...)">
       <input id="pin" class="hidden" placeholder="🔑 Admin PIN (Default: 1234)" type="password">
 
       <div class="robot">
@@ -381,29 +357,13 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <p class="small" id="capQ" style="margin:4px 0"></p>
       <input id="capA" placeholder="Upar wale hisaab ka jawab likhein">
 
-      <button onclick="go()">🚀 Dakhil Ho Jayein →</button>
+      <button onclick="go()">🚀 Panel Mein Dakhil Ho Jayein →</button>
       <button class="b" style="font-size:12.5px;padding:10px" onclick="reset()">🗑️ App Reset Karein</button>
     </div>
   </div>
 
-  <!-- CUSTOMER: ALL SHOPS -->
-  <div id="cust" class="hidden">
-    <div class="top">
-      <h2 style="margin:0;font-size:18px" id="cn"></h2>
-      <button style="width:auto;padding:7px 13px" class="b" onclick="out()">Logout</button>
-    </div>
-    <div class="card">
-      <input id="q" placeholder="🔍 Dukaan ya Area search karein..." oninput="shops()">
-      <div id="list"></div>
-    </div>
-  </div>
-
-  <!-- CUSTOMER: SINGLE SHOP ORDER PAGE -->
+  <!-- CUSTOMER DIRECT SHOP PAGE (Via QR / ?shop=ID) -->
   <div id="detail" class="hidden">
-    <div class="top">
-      <button id="backBtn" style="width:auto;padding:8px 13px" class="b" onclick="back()">← Sab Dukaanein</button>
-      <button style="width:auto;padding:8px 13px" class="r" onclick="out()">Logout</button>
-    </div>
     <div class="card">
       <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0">
         <div class="logo" id="dl">🏪</div>
@@ -415,7 +375,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
 
       <div class="small" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:8px 11px;border-radius:11px;margin-bottom:8px">
-        🔖 <b>Tip:</b> Is page ko browser mein <b>Save / Bookmark</b> kar lein taake ghar baithe jab bhi zaroorat ho yahan se order de sakein!
+        🔖 <b>Page Save Karein:</b> Is page ko browser mein Bookmark / Save kar lein taake ghar baithe jab bhi zaroorat ho order de sakein!
       </div>
 
       <input id="prodSearch" placeholder="🔍 Is dukaan mein item dhoondein..." oninput="filterShopProds()">
@@ -423,10 +383,11 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
       <div id="cart" class="cart-box">🛒 Cart khaali hai</div>
 
-      <input id="cPhoneOrder" placeholder="📞 Aap ka Phone Number (Order confirmation ke liye)">
+      <input id="cNameOrder" placeholder="👤 Aap ka Naam">
+      <input id="cPhoneOrder" placeholder="📞 Aap ka Phone Number">
       <input id="addr" placeholder="📍 Ghar ka Mukammal Address">
 
-      <label class="small" style="font-weight:800;color:#0f172a;display:block;margin-top:8px">💳 Payment Status / Method:</label>
+      <label class="small" style="font-weight:800;color:#0f172a;display:block;margin-top:8px">💳 Payment Status:</label>
       <select id="pay" onchange="togglePayNote()">
         <option value="Cash on Delivery">💵 Cash on Delivery (COD)</option>
         <option value="Payment Confirmed (Online Paid)">✅ Payment Confirmed / Online Paid</option>
@@ -448,7 +409,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- Create Shop -->
     <div id="create" class="card">
       <h3 style="margin:0 0 6px">🏪 Apni Digital Dukaan Banayein 🚀</h3>
       <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear)">
@@ -458,7 +418,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <button onclick="mk()">🚀 Dukaan Launch Karein!</button>
     </div>
 
-    <!-- Manage My Shop -->
     <div id="mine" class="card hidden">
       <div style="display:flex;gap:12px;align-items:center">
         <div class="logo" id="ml">🏪</div>
@@ -469,7 +428,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
-      <!-- DUKANDAAR QR CODE & LINK FOR REAL SHOP -->
+      <!-- DUKANDAAR QR CODE & LINK -->
       <div class="share-box">
         <b style="font-size:14px;color:#065f46">📱 Real Dukaan Ka QR Code & Link:</b>
         <div class="small" style="color:#047857">Is QR code ko dukaan par lagayein — customer scan karke page save karega aur ghar se order dega!</div>
@@ -591,18 +550,6 @@ function updateHero(){
   $('statShops').innerText = S.length;
   let totalP = S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
   $('statProds').innerText = totalP;
-
-  if(lockedShopId){
-    const target = S.find(x=>x.id===lockedShopId);
-    $('refShopBanner').classList.remove('hidden');
-    if(target){
-      $('refShopName').innerText = '🏪 ' + target.name + ' (' + target.area + ')';
-      $('heroTitle').innerText = target.name + ' mein Khush Amdeed!';
-      $('heroSub').innerText = 'Is page ko save kar lein aur ghar baithe WhatsApp par order dein.';
-    } else {
-      $('refShopName').innerText = '🎯 QR Dukaan Page';
-    }
-  }
 }
 
 function handleImg(input){
@@ -679,27 +626,30 @@ function changePin(){
 }
 
 function show(){
-  ['login','cust','detail','duk','adm'].forEach(x=>$(x).classList.add('hidden'));
+  ['login','detail','duk','adm'].forEach(x=>$(x).classList.add('hidden'));
   updateHero();
+
+  // Agar link mein ?shop=ID aaya hai to customer ko seedha dukaan ka page dikhao
+  if(lockedShopId){
+    const targetShop = S.find(x=>x.id===lockedShopId && x.on!==false);
+    if(targetShop){
+      openShop(lockedShopId);
+      return;
+    } else {
+      $('login').classList.remove('hidden');
+      newCap();
+      notify('⚠️ Dukaan ka link inactive ya ghalat hai');
+      return;
+    }
+  }
+
   if(!U){
     $('login').classList.remove('hidden');
     newCap();
     return;
   }
-  if(U.role==='customer'){
-    if(lockedShopId){
-      const targetShop = S.find(x=>x.id===lockedShopId && x.on!==false);
-      if(targetShop){
-        openShop(lockedShopId, true);
-        return;
-      } else {
-        notify('⚠️ Yeh dukaan abhi band hai ya link ghalat hai');
-      }
-    }
-    $('cust').classList.remove('hidden');
-    $('cn').innerText='Assalam-o-Alaikum, '+U.name+' 👋';
-    shops();
-  } else if(U.role==='dukandar'){
+
+  if(U.role==='dukandar'){
     $('duk').classList.remove('hidden');
     $('dn2').innerText=U.name+' (Dukandaar)';
     myShop();
@@ -709,40 +659,18 @@ function show(){
   }
 }
 
-function shops(){
-  let q=($('q').value||'').toLowerCase(),h='';
-  S.filter(s=>s.on!==false).filter(s=>(s.name+s.type+s.area).toLowerCase().includes(q)).forEach(s=>{
-    h+=`<div class="shop">
-      <div class="logo">${esc(s.logo||'🏪')}</div>
-      <div style="flex:1">
-        <b style="font-size:15.5px">${esc(s.name)}</b>
-        <div class="small">${esc(s.type)} • ${esc(s.area)}</div>
-        <div class="small" style="margin-top:3px">${s.items.length} Products • <span class="badge">${esc(s.sub||'FREE')}</span></div>
-      </div>
-      <button style="width:auto;padding:9px 14px" onclick="openShop(${s.id}, false)">Khollo →</button>
-    </div>`;
-  });
-  $('list').innerHTML=h||'<p class="small" style="text-align:center;padding:12px">Koi Dukaan nahi mili.</p>';
-}
-
-function openShop(id, isLocked){
+function openShop(id){
   cur=id;cart=[];
   let s=S.find(x=>x.id===id);
-  $('cust').classList.add('hidden');
+  if(!s) return;
+  $('login').classList.add('hidden');
   $('detail').classList.remove('hidden');
-
-  if(isLocked || lockedShopId){
-    $('backBtn').classList.add('hidden');
-  } else {
-    $('backBtn').classList.remove('hidden');
-  }
 
   $('dn').innerText=s.name;
   $('di').innerText=s.type+' • '+s.area;
   $('dp').innerText=s.sub||'FREE';
   $('dl').innerText=s.logo||'🏪';
   $('prodSearch').value='';
-  if(U && U.phone && !$('cPhoneOrder').value) $('cPhoneOrder').value = U.phone;
   renderShopProds(s.items);
   rc();
   togglePayNote();
@@ -799,9 +727,11 @@ function rc(){
 
 function order(){
   let s=S.find(x=>x.id===cur);
-  let custPhone = ($('cPhoneOrder').value || (U && U.phone) || '').trim();
+  let custName = ($('cNameOrder').value || '').trim();
+  let custPhone = ($('cPhoneOrder').value || '').trim();
   let a=$('addr').value.trim();
   if(!cart.length)return notify('⚠️ Pehle Product Add karein!');
+  if(!custName)return notify('⚠️ Apna Naam likhein!');
   if(!custPhone)return notify('⚠️ Apna Phone Number likhein!');
   if(!a)return notify('⚠️ Ghar ka Address likhein!');
 
@@ -813,7 +743,7 @@ function order(){
 
   let msg=`*NEW ORDER - ${s.name}*%0A`
       +`Order No: *${orderNo}*%0A`
-      +`Customer: ${U ? U.name : 'Customer'}%0A`
+      +`Customer: ${custName}%0A`
       +`Phone: ${custPhone}%0A`
       +`Address: ${a}%0A%0A`
       +`*Products Detail:*%0A`
@@ -822,19 +752,12 @@ function order(){
       +`Payment Status: *${payLine}*`;
 
   let o=JSON.parse(localStorage.getItem('o'+s.id)||'[]');
-  o.push({no:orderNo,c:U?U.name:'Customer',ph:custPhone,addr:a,t:t,p:payLine});
+  o.push({no:orderNo,c:custName,ph:custPhone,addr:a,t:t,p:payLine});
   localStorage.setItem('o'+s.id,JSON.stringify(o));
 
   window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
   cart=[];rc();$('payRef').value='';
   notify('🚀 Order ' + orderNo + ' WhatsApp par bhej diya gaya!');
-}
-
-function back(){
-  if(lockedShopId) return;
-  $('detail').classList.add('hidden');
-  $('cust').classList.remove('hidden');
-  shops();
 }
 
 function getShopUrl(shopId){
