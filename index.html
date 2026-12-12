@@ -283,6 +283,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   font-size:10.5px;font-weight:800;background:#d1fae5;color:#065f46;
 }
 .badge.red{background:#fee2e2;color:#b91c1c}
+.badge.warn{background:#fef3c7;color:#92400e}
 .unit-tag{
   display:inline-block;padding:2px 8px;border-radius:8px;
   font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;margin-top:2px;
@@ -346,6 +347,22 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 }
 .fee-calc-box{
   background:#d1fae5;border:1px solid #34d399;border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#064e3b;
+}
+
+/* VISITOR LOGS STYLES */
+.vis-box{
+  background:#ecfdf5;border:1.5px solid #10b981;border-radius:15px;padding:12px;margin:12px 0;
+}
+.vis-mini-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;
+}
+.vis-mini{
+  background:#fff;border:1px solid #a7f3d0;border-radius:11px;padding:8px 6px;text-align:center;
+}
+.vis-mini b{display:block;font-size:14px;color:#059669}
+.vis-mini span{font-size:10.5px;color:#065f46;font-weight:700}
+.vis-card{
+  background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px;
 }
 
 .hidden{display:none !important}
@@ -636,6 +653,26 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         <button class="o" onclick="saveAdminAccount()">💾 Admin Account Save Karein</button>
       </div>
 
+      <!-- LIVE VISITOR LOGS IN ADMIN -->
+      <div class="vis-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <b style="font-size:14px;color:#065f46">👀 Website Visitor Logs (Kahan Se Aaya?)</b>
+            <div class="small" style="color:#047857">Anonymous visitor ka naam/number browser nahi deta; waqt, shehar, source, device aur page show hotay hain.</div>
+          </div>
+          <button class="r sm" onclick="clearVisitorLogs()">🗑️ Clear Logs</button>
+        </div>
+
+        <div class="vis-mini-grid">
+          <div class="vis-mini"><b id="vTotal">0</b><span>Total Visits</span></div>
+          <div class="vis-mini"><b id="vUnique">0</b><span>Unique Devices</span></div>
+          <div class="vis-mini"><b id="vReturn">0</b><span>Returning</span></div>
+        </div>
+
+        <input id="vq" placeholder="🔍 Filter city, source (WhatsApp/Direct), device, ya page..." oninput="renderVisitorLogs()" style="margin:4px 0 6px;font-size:13px;padding:9px 11px">
+        <div id="vlist"></div>
+      </div>
+
       <input id="aq" placeholder="🔍 Search Dukaan..." oninput="admin()">
       <div id="alist"></div>
       <h3>💰 Jama Shuda Payments (Confirm / Approve)</h3>
@@ -651,7 +688,11 @@ let U = JSON.parse(localStorage.getItem('u')||'null'),
     S = JSON.parse(localStorage.getItem('s')||'[]'),
     P = JSON.parse(localStorage.getItem('pr')||'[]'),
     ADM_ACC = JSON.parse(localStorage.getItem('adm_acc')||'null'),
+    VISITOR_LOGS = [],
     cur = null, cart = [], tempImg = '', scanStream = null, scanTimer = null;
+
+let currentGeo = { city: 'Unknown', region: '', country: 'Unknown' };
+let activeVisitKey = null;
 
 const $ = i => document.getElementById(i),
       esc = s => String(s||'').replace(/</g,'&lt;'),
@@ -693,6 +734,14 @@ async function fbPut(path, data){
   }
 }
 
+async function fbDelete(path){
+  try{
+    await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: 'DELETE' });
+  }catch(e){
+    console.warn('Firebase delete error:', e);
+  }
+}
+
 async function fbGet(path){
   try{
     const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
@@ -702,6 +751,172 @@ async function fbGet(path){
     console.warn('Firebase read error:', e);
     return null;
   }
+}
+
+/* =========================================================================
+   VISITOR TRACKER (WHO / WHERE / SOURCE / DEVICE / PAGE)
+   ========================================================================= */
+function getVisitorIdentity(){
+  let vid = localStorage.getItem('ad_vid');
+  let vcount = parseInt(localStorage.getItem('ad_vcount') || '0', 10);
+  const isReturning = Boolean(vid) && vcount > 0;
+
+  if(!vid){
+    vid = 'V-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    localStorage.setItem('ad_vid', vid);
+  }
+
+  let sid = sessionStorage.getItem('ad_sid');
+  if(!sid){
+    vcount += 1;
+    localStorage.setItem('ad_vcount', String(vcount));
+    sid = 'S-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 5).toUpperCase();
+    sessionStorage.setItem('ad_sid', sid);
+  }
+
+  return {
+    visitorId: vid,
+    sessionId: sid,
+    visitCount: vcount,
+    visitorType: isReturning ? 'RETURNING' : 'NEW'
+  };
+}
+
+function detectVisitSource(){
+  const sp = new URLSearchParams(window.location.search);
+  const tag = sp.get('utm_source') || sp.get('ref') || sp.get('src');
+  if(tag) return tag;
+
+  const ref = document.referrer || '';
+  if(!ref) return sp.get('shop') ? 'QR / Shop Link' : 'Direct / Link';
+  try{
+    const host = new URL(ref).hostname.replace(/^www\./, '');
+    if(host.includes('whatsapp')) return 'WhatsApp';
+    if(host.includes('facebook') || host.includes('fb.com')) return 'Facebook';
+    if(host.includes('instagram')) return 'Instagram';
+    if(host.includes('google')) return 'Google';
+    return host;
+  }catch(e){
+    return ref.slice(0, 35);
+  }
+}
+
+function detectDeviceSummary(){
+  const ua = navigator.userAgent || '';
+  let os = 'Other';
+  if(/android/i.test(ua)) os = 'Android';
+  else if(/iphone|ipad|ipod/i.test(ua)) os = 'iPhone/iOS';
+  else if(/windows/i.test(ua)) os = 'Windows';
+  else if(/macintosh|mac os x/i.test(ua)) os = 'Mac';
+
+  let br = 'Browser';
+  if(/edg/i.test(ua)) br = 'Edge';
+  else if(/opr|opera/i.test(ua)) br = 'Opera';
+  else if(/chrome|crios/i.test(ua)) br = 'Chrome';
+  else if(/firefox|fxios/i.test(ua)) br = 'Firefox';
+  else if(/safari/i.test(ua)) br = 'Safari';
+
+  const kind = /mobile|android|iphone/i.test(ua) ? 'Mobile' : (/tablet|ipad/i.test(ua) ? 'Tablet' : 'Desktop');
+  return `${kind} • ${os} • ${br}`;
+}
+
+async function resolveGeoOnce(){
+  if(currentGeo.city !== 'Unknown') return currentGeo;
+  try{
+    const ctrl = new AbortController();
+    const tm = setTimeout(()=>ctrl.abort(), 3000);
+    const res = await fetch('https://ipapi.co/json/', { signal: ctrl.signal });
+    clearTimeout(tm);
+    if(res.ok){
+      const d = await res.json();
+      currentGeo = {
+        city: d.city || 'Unknown',
+        region: d.region || '',
+        country: d.country_name || 'Unknown'
+      };
+    }
+  }catch(e){}
+  return currentGeo;
+}
+
+async function trackVisit(pageLabel){
+  const idInfo = getVisitorIdentity();
+  const geo = await resolveGeoOnce();
+  const locStr = [geo.city, geo.region, geo.country].filter(x=>x && x !== 'Unknown').join(', ') || 'Unknown';
+
+  if(!activeVisitKey){
+    activeVisitKey = `${idInfo.sessionId}_${Date.now()}`;
+    const entry = {
+      key: activeVisitKey,
+      ts: Date.now(),
+      time: new Date().toLocaleString(),
+      visitorId: idInfo.visitorId,
+      visitorType: idInfo.visitorType,
+      visitCount: idInfo.visitCount,
+      location: locStr,
+      source: detectVisitSource(),
+      device: detectDeviceSummary(),
+      page: pageLabel || 'Home Portal'
+    };
+    await fbPut(`visitorLogs/${activeVisitKey}`, entry);
+  } else {
+    await fbPut(`visitorLogs/${activeVisitKey}/page`, pageLabel || 'Home Portal');
+    await fbPut(`visitorLogs/${activeVisitKey}/location`, locStr);
+    await fbPut(`visitorLogs/${activeVisitKey}/lastSeen`, new Date().toLocaleString());
+  }
+}
+
+async function loadVisitorLogs(){
+  const data = await fbGet('visitorLogs');
+  if(!data || typeof data !== 'object'){
+    VISITOR_LOGS = [];
+  } else {
+    VISITOR_LOGS = Object.values(data).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  }
+  renderVisitorLogs();
+}
+
+function renderVisitorLogs(){
+  const vTotalEl = $('vTotal');
+  const vUniqueEl = $('vUnique');
+  const vReturnEl = $('vReturn');
+  const vListEl = $('vlist');
+  if(!vListEl) return;
+
+  if(vTotalEl) vTotalEl.innerText = VISITOR_LOGS.length;
+  if(vUniqueEl) vUniqueEl.innerText = new Set(VISITOR_LOGS.map(x=>x.visitorId).filter(Boolean)).size;
+  if(vReturnEl) vReturnEl.innerText = VISITOR_LOGS.filter(x=>x.visitorType==='RETURNING').length;
+
+  const q = (($('vq') && $('vq').value) || '').toLowerCase().trim();
+  const rows = VISITOR_LOGS.filter(x=>{
+    if(!q) return true;
+    const blob = `${x.location||''} ${x.source||''} ${x.device||''} ${x.page||''} ${x.visitorId||''} ${x.visitorType||''}`.toLowerCase();
+    return blob.includes(q);
+  }).slice(0, 40);
+
+  vListEl.innerHTML = rows.map(x=>{
+    const ret = x.visitorType === 'RETURNING';
+    return `<div class="vis-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <b>📍 ${esc(x.location || 'Unknown')}</b>
+        <span class="badge ${ret?'warn':''}">${ret ? 'Returning #'+(x.visitCount||2) : 'New'}</span>
+      </div>
+      <div class="small" style="margin-top:3px">
+        🌐 <b>Source:</b> ${esc(x.source||'Direct')} • 📄 <b>Page:</b> ${esc(x.page||'Home')}
+      </div>
+      <div class="small" style="color:#64748b;margin-top:2px">
+        📱 ${esc(x.device||'')} • 🕒 ${esc(x.time||'')} • <span style="font-family:monospace">${esc(x.visitorId||'')}</span>
+      </div>
+    </div>`;
+  }).join('') || '<p class="small" style="margin:6px 0 0">Abhi koi visitor log nahi mila.</p>';
+}
+
+async function clearVisitorLogs(){
+  if(!confirm('Tamaam visitor logs delete karne hain?')) return;
+  await fbDelete('visitorLogs');
+  VISITOR_LOGS = [];
+  renderVisitorLogs();
+  notify('🗑️ Visitor logs clear ho gaye');
 }
 
 async function syncShopToCloud(shopObj){
@@ -985,6 +1200,7 @@ async function show(){
       return;
     } else {
       $('login').classList.remove('hidden');
+      trackVisit('Home Portal (Invalid Shop Link)');
       notify('⚠️ Dukaan ka link inactive ya ghalat hai');
       return;
     }
@@ -995,6 +1211,7 @@ async function show(){
 
   if(!U){
     $('login').classList.remove('hidden');
+    trackVisit('Home Portal');
     return;
   }
 
@@ -1005,14 +1222,17 @@ async function show(){
       localStorage.removeItem('u');
       U = null;
       $('login').classList.remove('hidden');
+      trackVisit('Home Portal (Expired Session)');
       notify('🔒 Session expire ho gaya — dobara sahi password ke sath login karein');
       return;
     }
     $('duk').classList.remove('hidden');
     $('dn2').innerText=U.name+' (Dukandaar)';
+    trackVisit('Dukandaar Panel');
     myShop();
   } else {
     $('adm').classList.remove('hidden');
+    trackVisit('Admin Dashboard');
     admin();
   }
 }
@@ -1032,6 +1252,7 @@ function openShop(id){
   renderShopProds(s.items||[]);
   rc();
   togglePayNote();
+  trackVisit('Shop: ' + s.name);
 }
 
 function togglePayNote(){
@@ -1277,6 +1498,8 @@ function admin(){
     $('admAccNo').value = ADM_ACC.accNo || '';
     $('admFee').value = ADM_ACC.fee || '';
   }
+
+  loadVisitorLogs();
 
   let aq=($('aq').value||'').toLowerCase();
   $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>{
