@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ApniDukaan - Cloud QR Shop & WhatsApp Order</title>
+<meta name="description" content="Scan QR, save shop page, and place direct WhatsApp orders with ApniDukaan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApniDukaan">
+<meta property="og:title" content="ApniDukaan — Cloud QR Shop & Direct WhatsApp Order">
+<meta property="og:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
+<meta property="og:url" content="https://apnidukanpk-omega.vercel.app/">
+<meta property="og:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ApniDukaan — Cloud QR Shop & Direct WhatsApp Order">
+<meta name="twitter:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
+<meta name="twitter:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#059669">
 <style>
@@ -820,22 +831,63 @@ function detectDeviceSummary(){
   return `${kind} • ${os} • ${br}`;
 }
 
+async function fetchJsonWithTimeout(url, ms = 3200){
+  const ctrl = new AbortController();
+  const tm = setTimeout(()=>ctrl.abort(), ms);
+  try{
+    const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    clearTimeout(tm);
+    if(!res.ok) return null;
+    return await res.json();
+  }catch(e){
+    clearTimeout(tm);
+    return null;
+  }
+}
+
+function timezoneFallbackGeo(){
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if(tz === 'Asia/Karachi') return { city: 'Pakistan (PKT)', region: '', country: 'Pakistan' };
+    if(tz) return { city: tz, region: '', country: 'Unknown' };
+  }catch(e){}
+  return { city: 'Unknown', region: '', country: 'Unknown' };
+}
+
 async function resolveGeoOnce(){
   if(currentGeo.city !== 'Unknown') return currentGeo;
-  try{
-    const ctrl = new AbortController();
-    const tm = setTimeout(()=>ctrl.abort(), 3000);
-    const res = await fetch('https://ipapi.co/json/', { signal: ctrl.signal });
-    clearTimeout(tm);
-    if(res.ok){
-      const d = await res.json();
-      currentGeo = {
-        city: d.city || 'Unknown',
-        region: d.region || '',
-        country: d.country_name || 'Unknown'
-      };
-    }
-  }catch(e){}
+
+  const d1 = await fetchJsonWithTimeout('https://ipwho.is/');
+  if(d1 && d1.success !== false && (d1.city || d1.country)){
+    currentGeo = {
+      city: d1.city || 'Unknown',
+      region: d1.region || '',
+      country: d1.country || 'Unknown'
+    };
+    return currentGeo;
+  }
+
+  const d2 = await fetchJsonWithTimeout('https://freeipapi.com/api/json');
+  if(d2 && (d2.cityName || d2.countryName)){
+    currentGeo = {
+      city: d2.cityName || 'Unknown',
+      region: d2.regionName || '',
+      country: d2.countryName || 'Unknown'
+    };
+    return currentGeo;
+  }
+
+  const d3 = await fetchJsonWithTimeout('https://ipapi.co/json/');
+  if(d3 && (d3.city || d3.country_name)){
+    currentGeo = {
+      city: d3.city || 'Unknown',
+      region: d3.region || '',
+      country: d3.country_name || 'Unknown'
+    };
+    return currentGeo;
+  }
+
+  currentGeo = timezoneFallbackGeo();
   return currentGeo;
 }
 
@@ -1357,7 +1409,14 @@ function shareShopWA(){
   const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
   if(!my) return;
   const link = getShopUrl(my.id);
-  const text = `Assalam-o-Alaikum! *${my.name}* ka online page save kar lein aur jab bhi zaroorat ho yahan se order dein:%0A${encodeURIComponent(link)}`;
+  const text = `━━━━━━━━━━━━━━━━━━━━%0A`
+      +`🏪 *${my.name}* — *ApniDukaan Card*%0A`
+      +`📂 Category: ${my.type || 'General'}%0A`
+      +`📍 Location: ${my.area || 'Pakistan'}%0A`
+      +`📲 Direct WhatsApp Order & QR Store%0A`
+      +`━━━━━━━━━━━━━━━━━━━━%0A`
+      +`🔖 Page save karein aur yahan se order dein:%0A`
+      +`${encodeURIComponent(link)}`;
   window.open(`https://wa.me/?text=${text}`,'_blank');
 }
 
