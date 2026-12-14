@@ -18,12 +18,12 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#059669">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:rgba(16,185,129,0.22)}
 
 :root{
   --primary:#059669;
   --accent:#10b981;
-  --card-bg:rgba(255,255,255,0.96);
+  --card-bg:#ffffff;
 }
 
 body{
@@ -59,7 +59,7 @@ body{
   position:fixed;
   inset:0;
   pointer-events:none;
-  z-index:1;
+  z-index:0;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -72,7 +72,7 @@ body{
   align-items:center;
   justify-content:center;
   transform:rotate(-14deg);
-  opacity:0.12;
+  opacity:0.11;
   filter:drop-shadow(0 0 28px rgba(16,185,129,0.45));
 }
 .bg-monogram{
@@ -110,10 +110,8 @@ body{
 }
 
 header{
-  background:rgba(6,24,18,0.9);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(52,211,153,0.18);
+  background:#061812;
+  border-bottom:1px solid rgba(52,211,153,0.22);
   color:#fff;
   padding:14px 16px;
   position:sticky;
@@ -170,13 +168,12 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   margin:auto;
   padding:12px 10px 92px;
   position:relative;
-  z-index:10;
+  z-index:20;
 }
 
 .hero-banner{
-  background:linear-gradient(135deg,rgba(5,150,105,0.28),rgba(13,148,136,0.24));
-  border:1px solid rgba(52,211,153,0.24);
-  backdrop-filter:blur(12px);
+  background:linear-gradient(135deg,#063b2b,#084c3a);
+  border:1px solid rgba(52,211,153,0.32);
   border-radius:22px;
   padding:18px;
   color:#fff;
@@ -190,8 +187,8 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   margin-top:14px;
 }
 .h-stat{
-  background:rgba(6,24,18,0.62);
-  border:1px solid rgba(52,211,153,0.2);
+  background:rgba(6,24,18,0.72);
+  border:1px solid rgba(52,211,153,0.22);
   border-radius:14px;
   padding:9px 6px;
   text-align:center;
@@ -208,17 +205,20 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   padding:5px;
   border-radius:14px;
   margin:10px 0;
+  position:relative;
+  z-index:25;
 }
 .r-tab{
   text-align:center;
-  padding:11px 6px;
+  padding:12px 8px;
   border-radius:11px;
-  font-size:13px;
+  font-size:13.5px;
   font-weight:800;
   color:#065f46;
   cursor:pointer;
-  transition:all 0.25s ease;
+  transition:all 0.2s ease;
   user-select:none;
+  touch-action:manipulation;
 }
 .r-tab.active{
   background:linear-gradient(135deg,#059669,#10b981);
@@ -228,13 +228,14 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 
 .card{
   background:var(--card-bg);
-  backdrop-filter:blur(16px);
-  border:1px solid rgba(167,243,208,0.85);
+  border:1px solid #a7f3d0;
   border-radius:22px;
   padding:18px;
   margin:12px 0;
   box-shadow:0 16px 36px rgba(0,0,0,0.32);
   animation:fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+  position:relative;
+  z-index:20;
 }
 @keyframes fadeUp{
   from{opacity:0;transform:translateY(22px)}
@@ -271,6 +272,7 @@ button{
   background:linear-gradient(135deg,#059669,#10b981);
   box-shadow:0 6px 18px rgba(5,150,105,0.3);
   transition:transform 0.15s ease;
+  touch-action:manipulation;
 }
 button:active{transform:scale(0.97)}
 button.b{background:#064e3b;box-shadow:none}
@@ -576,8 +578,8 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     <!-- DUKANDAAR & ADMIN LOGIN CARD -->
     <div class="card">
       <div class="role-tabs" id="roleTabs">
-        <div class="r-tab active" onclick="setRole('dukandar',this)">🏪 Dukandaar</div>
-        <div class="r-tab" onclick="setRole('admin',this)">👑 Admin</div>
+        <div class="r-tab active" data-role="dukandar" onclick="setRole('dukandar',this)">🏪 Dukandaar</div>
+        <div class="r-tab" data-role="admin" onclick="setRole('admin',this)">👑 Admin</div>
       </div>
       <input type="hidden" id="r" value="dukandar">
 
@@ -1099,4 +1101,790 @@ function getCurrentChatMode(){
   return null;
 }
 
-function
+function syncChatWidget(){
+  const mode = getCurrentChatMode();
+  const fab = $('chatFab');
+  const panel = $('chatPanel');
+  if(!mode){
+    fab.classList.add('hidden');
+    panel.classList.add('hidden');
+    activeChatMode = null;
+    return;
+  }
+  fab.classList.remove('hidden');
+
+  if(mode !== activeChatMode){
+    activeChatMode = mode;
+    $('chatBody').innerHTML = '';
+    if(mode === 'dukandar'){
+      $('chatTitle').innerText = '🏪 Dukandaar Guide';
+      $('chatModeTag').innerText = 'Shop Setup • QR • Fee';
+      $('chatChips').innerHTML = `
+        <button class="chip-btn" onclick="quickChat('Product kaise add karun?')">➕ Product</button>
+        <button class="chip-btn" onclick="quickChat('QR aur share kaise karun?')">📱 QR / Share</button>
+        <button class="chip-btn" onclick="quickChat('Fee kitni hai?')">💳 Fee & TID</button>
+        <button class="chip-btn" onclick="quickChat('Password lock kaise kaam karta hai?')">🔒 Password</button>
+      `;
+      appendChatMsg('bot', 'Assalam-o-Alaikum Dukandaar bhai! Main aapki dukaan ke QR, products, orders aur fee ke mutabiq madad kar sakta hoon. Kya poochna hai?');
+    } else {
+      const sh = S.find(x=>Number(x.id)===Number(cur));
+      const sName = sh ? sh.name : 'Is Dukaan';
+      $('chatTitle').innerText = '🛍️ ' + sName + ' Guide';
+      $('chatModeTag').innerText = 'Products • Prices • Order';
+      $('chatChips').innerHTML = `
+        <button class="chip-btn" onclick="quickChat('Available products aur price bataein')">📋 Items & Price</button>
+        <button class="chip-btn" onclick="quickChat('Order kaise dena hai?')">🛒 Order Process</button>
+        <button class="chip-btn" onclick="quickChat('Payment ke kya options hain?')">💳 Payment</button>
+        <button class="chip-btn" onclick="quickChat('Dukaan kahan hai?')">📍 Location</button>
+      `;
+      appendChatMsg('bot', `Assalam-o-Alaikum! *${sName}* mein khush amdeed. Main aapko yahan ke items, prices, aur WhatsApp order karne ka tareeqa bata sakta hoon.`);
+    }
+  }
+}
+
+function toggleChatBox(){
+  if(!getCurrentChatMode()) return;
+  $('chatPanel').classList.toggle('hidden');
+  if(!$('chatPanel').classList.contains('hidden')){
+    $('chatInput').focus();
+  }
+}
+
+function appendChatMsg(sender, text){
+  const div = document.createElement('div');
+  div.className = sender === 'user' ? 'msg-u' : 'msg-b';
+  div.innerText = text;
+  $('chatBody').appendChild(div);
+  $('chatBody').scrollTop = $('chatBody').scrollHeight;
+}
+
+function quickChat(q){
+  if($('chatPanel').classList.contains('hidden')) $('chatPanel').classList.remove('hidden');
+  $('chatInput').value = q;
+  sendChatMsg();
+}
+
+function replyDukandarMode(q){
+  const my = U ? S.find(s=>normPhone(s.phone)===normPhone(U.phone)) : null;
+  const pCount = my && Array.isArray(my.items) ? my.items.length : 0;
+  const fee = calcSubscriptionFee(pCount);
+
+  if(/product|item|add|photo|tasveer|unit/.test(q)){
+    return '➕ Product Add Karne Ka Tareeqa:\n1. "Naya Product Add Karein" mein naam, unit/detail (ya Quick Unit), aur price Rs likhein.\n2. Tasveer ke liye upload box tap karein.\n3. "Product Save Karein" dabayein—product cloud par save ho jayega.';
+  }
+  if(/qr|link|share|print|save/.test(q)){
+    return '📱 QR & Share:\n• Dukaan ka QR box dukaan par lagayein ya "Print QR" karein.\n• "Link Copy" se link copy karein ya "WA Share" se card-style message bhejein.\n• Customer scan karke page save karega aur ghar se order dega.';
+  }
+  if(/fee|jama|tid|payment|bill|rs|500|200/.test(q)){
+    return `💳 Subscription Hisaab:\n• Base fee Rs 500 hai, aur 50 products ke baad har 50 products ke slab par +Rs 200 add hotay hain.\n• Aapki dukaan (${pCount} products) ke mutabiq abhi Rs ${fee.total} banta hai.\n• Payment bhej kar Transaction ID (TID) aur method (JazzCash/Easypaisa/Bank Transfer) submit karein.`;
+  }
+  if(/pass|password|pin|lock|login/.test(q)){
+    return '🔒 Password Lock:\n• Aapka phone + password aapki dukaan ko protect karta hai.\n• Upar "🔒 Password" button se aap password badal sakte hain.';
+  }
+  return '🏪 Dukandaar Guide:\nAap mujh se *product add karne*, *QR/link share karne*, *fee & TID*, ya *password* ke baray mein pooch sakte hain.';
+}
+
+function replyCustomerMode(q){
+  const sh = S.find(x=>Number(x.id)===Number(cur));
+  if(!sh) return 'Is dukaan ki detail abhi load nahi hui.';
+  const items = Array.isArray(sh.items) ? sh.items : [];
+
+  if(/order|cart|kaise|whatsapp|book|save/.test(q)){
+    return `🛒 Order Ka Tareeqa (${sh.name}):\n1. Search bar ya list se item ke samne "+ Add" dabayein.\n2. Neeche apna naam, phone number, aur ghar ka mukammal address likhein.\n3. Payment status chunein aur "📲 WhatsApp Pe Order Bhejein" dabayein.\n• Behtar hai is page ko bookmark/save kar lein.`;
+  }
+  if(/pay|payment|cod|cash|online/.test(q)){
+    return '💳 Payment Options:\n• Aap "Cash on Delivery (COD)" ya "Payment Confirmed / Online Paid" select kar sakte hain.\n• Online paid ki soorat mein payment/TID note bhi likh sakte hain.';
+  }
+  if(/kahan|location|address|area|timing|category/.test(q)){
+    return `📍 Dukaan Ki Maloomat:\n• Naam: ${sh.name}\n• Category: ${sh.type || 'General'}\n• Area: ${sh.area || 'Pakistan'}\n• Status: ${sh.sub || 'FREE'}`;
+  }
+
+  const words = q.replace(/[^\w\s]/g,' ').split(/\s+/).filter(w=>w.length >= 2);
+  const matched = items.filter(it=>{
+    const hay = `${it.n||''} ${it.u||''}`.toLowerCase();
+    return words.some(w=>hay.includes(w));
+  });
+
+  if(matched.length){
+    const listStr = matched.slice(0, 6).map(it=>`• ${it.n}${it.u?' ('+it.u+')':''} — Rs ${it.pr}`).join('\n');
+    return `🛍️ Milte Julte Items (${sh.name}):\n${listStr}\n\nUpar list mein "+ Add" kar ke aap order bana sakte hain.`;
+  }
+
+  if(/product|item|price|rate|menu|list|kya hai|available/.test(q)){
+    if(!items.length) return `Is waqt ${sh.name} mein koi product list nahi hai.`;
+    const topStr = items.slice(0, 6).map(it=>`• ${it.n}${it.u?' ('+it.u+')':''} — Rs ${it.pr}`).join('\n');
+    return `📋 ${sh.name} Ke Items:\n${topStr}${items.length>6?`\n...aur ${items.length-6} mazeed items list mein hain.`:''}`;
+  }
+
+  return `🛍️ *${sh.name}* Guide:\nAap kisi khas item ka naam/price, order ka tareeqa, payment option, ya dukaan ka address pooch sakte hain.`;
+}
+
+function sendChatMsg(){
+  const raw = ($('chatInput').value || '').trim();
+  if(!raw) return;
+  const mode = getCurrentChatMode();
+  if(!mode) return;
+
+  appendChatMsg('user', raw);
+  $('chatInput').value = '';
+
+  const q = raw.toLowerCase();
+  const ans = mode === 'dukandar' ? replyDukandarMode(q) : replyCustomerMode(q);
+  setTimeout(()=>appendChatMsg('bot', ans), 140);
+}
+
+async function syncShopToCloud(shopObj){
+  svLocal();
+  if(!shopObj || !shopObj.id) return;
+  await fbPut(`shops/${shopObj.id}`, shopObj);
+}
+
+async function syncPayReqToCloud(reqObj){
+  svLocal();
+  if(!reqObj || !reqObj.id) return;
+  await fbPut(`payRequests/${reqObj.id}`, reqObj);
+}
+
+async function loadCloudData(targetShopId){
+  if(targetShopId){
+    const single = await fbGet(`shops/${targetShopId}`);
+    if(single){
+      single.items = Array.isArray(single.items) ? single.items : [];
+      const idx = S.findIndex(x=>Number(x.id)===Number(targetShopId));
+      if(idx >= 0) S[idx] = single;
+      else S.push(single);
+      svLocal();
+    }
+    return;
+  }
+
+  const [shopsData, reqsData, accData] = await Promise.all([
+    fbGet('shops'),
+    fbGet('payRequests'),
+    fbGet('adminAccount')
+  ]);
+
+  if(shopsData && typeof shopsData === 'object'){
+    S = Object.values(shopsData).filter(Boolean).map(x=>({
+      ...x,
+      items: Array.isArray(x.items) ? x.items : []
+    }));
+  }
+  if(reqsData && typeof reqsData === 'object'){
+    P = Object.values(reqsData).filter(Boolean);
+  }
+  if(accData && typeof accData === 'object'){
+    ADM_ACC = accData;
+  }
+  svLocal();
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+const lockedShopId = urlParams.get('shop') ? Number(urlParams.get('shop')) : null;
+
+function notify(msg){
+  const t=$('toast');
+  t.innerText=msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+function copyText(txt, label='Link'){
+  if(!txt) return;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>notify('📋 '+label+' copy ho gaya!'));
+  } else {
+    prompt('Copy kar lein:', txt);
+  }
+}
+
+function setRole(role, el){
+  $('r').value = role;
+  document.querySelectorAll('.r-tab').forEach(t=>{
+    t.classList.toggle('active', t.getAttribute('data-role') === role);
+  });
+  if(role==='admin'){
+    $('pin').classList.remove('hidden');
+    $('dukPass').classList.add('hidden');
+  } else {
+    $('pin').classList.add('hidden');
+    $('dukPass').classList.remove('hidden');
+  }
+}
+
+function updateHero(){
+  $('statShops').innerText = S.length;
+  let totalP = S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
+  $('statProds').innerText = totalP;
+}
+
+/* QR SCANNER ON MAIN PAGE */
+async function toggleScanner(){
+  if(!$('scannerArea').classList.contains('hidden')){
+    stopScanner();
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    return notify('⚠️ Is browser mein camera support nahi — neeche link/ID paste karein');
+  }
+  try{
+    $('scannerArea').classList.remove('hidden');
+    $('scanStatus').innerText = 'Camera khul raha hai...';
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const vid = $('scanVideo');
+    vid.srcObject = scanStream;
+    await vid.play();
+
+    if('BarcodeDetector' in window){
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      $('scanStatus').innerText = '📷 Camera ko dukaan ke QR code par rakhein...';
+      scanTimer = setInterval(async ()=>{
+        try{
+          const codes = await detector.detect(vid);
+          if(codes && codes.length){
+            const raw = codes[0].rawValue || '';
+            stopScanner();
+            handleScannedValue(raw);
+          }
+        }catch(e){}
+      }, 450);
+    } else {
+      $('scanStatus').innerText = '⚠️ Auto QR scan is browser mein nahi hai — mobile ke Google Lens / Camera se scan karein ya neeche link paste karein';
+    }
+  }catch(e){
+    stopScanner();
+    notify('⚠️ Camera permission nahi mili — neeche link/ID paste karein');
+  }
+}
+
+function stopScanner(){
+  if(scanTimer){ clearInterval(scanTimer); scanTimer = null; }
+  if(scanStream){
+    scanStream.getTracks().forEach(t=>t.stop());
+    scanStream = null;
+  }
+  $('scannerArea').classList.add('hidden');
+}
+
+async function handleScannedValue(raw){
+  let id = null;
+  if(raw.includes('shop=')){
+    try{
+      const u = new URL(raw);
+      id = Number(u.searchParams.get('shop'));
+    }catch(e){
+      const m = raw.match(/shop=(\d+)/);
+      if(m) id = Number(m[1]);
+    }
+  } else if(/^\d+$/.test(raw.trim())){
+    id = Number(raw.trim());
+  }
+
+  if(!id) return notify('❌ Yeh ApniDukaan ka valid QR nahi hai');
+  notify('🔍 Dukaan load ho rahi hai...');
+  await loadCloudData(id);
+  const target = S.find(x=>Number(x.id)===id && x.on!==false);
+  if(target){
+    openShop(id);
+  } else {
+    notify('⚠️ Dukaan nahi mili ya band hai');
+  }
+}
+
+function openManualShop(){
+  const val = ($('manualShopInput').value||'').trim();
+  if(!val) return notify('⚠️ Dukaan ka link ya ID likhein');
+  handleScannedValue(val);
+}
+
+function goHome(){
+  stopScanner();
+  if(window.location.search.includes('shop=')){
+    window.location.href = window.location.origin + window.location.pathname;
+  } else {
+    show();
+  }
+}
+
+function handleImg(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const maxSize = 220;
+      let w = img.width, h = img.height;
+      if(w > h){
+        if(w > maxSize){ h *= maxSize/w; w = maxSize; }
+      } else {
+        if(h > maxSize){ w *= maxSize/h; h = maxSize; }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      tempImg = canvas.toDataURL('image/jpeg', 0.65);
+      $('imgPrev').src = tempImg;
+      $('imgPrev').classList.remove('hidden');
+      notify('📸 Tasveer select ho gayi!');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+$('robot').addEventListener('change',()=>{
+  if($('robot').checked){
+    $('rTick').innerText='✅';
+    notify('✅ Security verified!');
+  } else {
+    $('rTick').innerText='';
+  }
+});
+
+async function go(){
+  let n=$('n').value.trim(),p=$('p').value.trim(),r=$('r').value,pin=$('pin').value.trim(),dPass=$('dukPass').value.trim();
+  if(!n||!p)return notify('⚠️ Naam aur Phone Number likhein!');
+  if(!$('robot').checked)return notify('⚠️ Pehle Security Verify tick karein!');
+
+  if(r==='admin'){
+    let adminPin=localStorage.getItem('adminPin')||'1234';
+    if(pin!==adminPin)return notify('❌ Admin PIN ghalat hai! (Default: '+adminPin+')');
+    U={name:n,phone:p,role:'admin',pin:pin||'1234'};
+  } else {
+    if(!dPass || dPass.length < 4)return notify('⚠️ Dukandaar Password / PIN kam az kam 4 characters ka likhein!');
+    await loadCloudData();
+    const cleanP = normPhone(p);
+    const existingShop = S.find(s=>normPhone(s.phone)===cleanP);
+    if(existingShop && existingShop.pass && existingShop.pass !== dPass){
+      return notify('🔒 Is dukaan ka password ghalat hai! Sirf asli dukandaar dakhil ho sakta hai.');
+    }
+    if(existingShop && !existingShop.pass){
+      existingShop.pass = dPass;
+      await syncShopToCloud(existingShop);
+    }
+    U={name:n,phone:p,role:'dukandar',pass:dPass};
+  }
+
+  localStorage.setItem('u',JSON.stringify(U));
+  stopScanner();
+  notify('🎉 Khush Amdeed, '+n+'!');
+  show();
+}
+
+function out(){localStorage.removeItem('u');location.reload()}
+function reset(){if(confirm('Local cache reset karna hai?')){localStorage.clear();location.reload()}}
+
+async function changeDukPass(){
+  const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  let np = prompt('Naya Dukandaar Password / PIN likhein (kam az kam 4 characters):');
+  if(!np) return;
+  np = np.trim();
+  if(np.length < 4) return notify('⚠️ Password kam az kam 4 characters ka hona chahiye!');
+  U.pass = np;
+  localStorage.setItem('u', JSON.stringify(U));
+  if(my){
+    my.pass = np;
+    await syncShopToCloud(my);
+  }
+  notify('🔒 Dukandaar password save aur cloud sync ho gaya!');
+}
+
+function changePin(){
+  let np=prompt('Naya PIN likhein (4 digits):');
+  if(!np)return;
+  if(np.length<4)return notify('⚠️ 4 number ka PIN likhein!');
+  U.pin=np;
+  localStorage.setItem('u',JSON.stringify(U));
+  if(U.role==='admin'){localStorage.setItem('adminPin',np)}
+  notify('✅ PIN tabdeel ho gaya: '+np);
+}
+
+async function show(){
+  ['login','detail','duk','adm'].forEach(x=>$(x).classList.add('hidden'));
+  updateHero();
+
+  if(lockedShopId){
+    await loadCloudData(lockedShopId);
+    const targetShop = S.find(x=>Number(x.id)===lockedShopId && x.on!==false);
+    if(targetShop){
+      openShop(lockedShopId);
+      return;
+    } else {
+      $('login').classList.remove('hidden');
+      syncChatWidget();
+      trackVisit('Home Portal (Invalid Shop Link)');
+      notify('⚠️ Dukaan ka link inactive ya ghalat hai');
+      return;
+    }
+  }
+
+  await loadCloudData();
+  updateHero();
+
+  if(!U){
+    $('login').classList.remove('hidden');
+    syncChatWidget();
+    trackVisit('Home Portal');
+    return;
+  }
+
+  if(U.role==='dukandar'){
+    const cleanP = normPhone(U.phone);
+    const my = S.find(s=>normPhone(s.phone)===cleanP);
+    if(my && my.pass && U.pass !== my.pass){
+      localStorage.removeItem('u');
+      U = null;
+      $('login').classList.remove('hidden');
+      syncChatWidget();
+      trackVisit('Home Portal (Expired Session)');
+      notify('🔒 Session expire ho gaya — dobara sahi password ke sath login karein');
+      return;
+    }
+    $('duk').classList.remove('hidden');
+    $('dn2').innerText=U.name+' (Dukandaar)';
+    syncChatWidget();
+    trackVisit('Dukandaar Panel');
+    myShop();
+  } else {
+    $('adm').classList.remove('hidden');
+    syncChatWidget();
+    trackVisit('Admin Dashboard');
+    admin();
+  }
+}
+
+function openShop(id){
+  cur=id;cart=[];
+  let s=S.find(x=>Number(x.id)===Number(id));
+  if(!s) return;
+  $('login').classList.add('hidden');
+  $('detail').classList.remove('hidden');
+
+  $('dn').innerText=s.name;
+  $('di').innerText=s.type+' • '+s.area;
+  $('dp').innerText=s.sub||'FREE';
+  $('dl').innerText=s.logo||'🏪';
+  $('prodSearch').value='';
+  renderShopProds(s.items||[]);
+  rc();
+  togglePayNote();
+  syncChatWidget();
+  trackVisit('Shop: ' + s.name);
+}
+
+function togglePayNote(){
+  const val = $('pay').value;
+  if(val.includes('Confirmed')){
+    $('payRef').classList.remove('hidden');
+  } else {
+    $('payRef').classList.add('hidden');
+    $('payRef').value = '';
+  }
+}
+
+function filterShopProds(){
+  let s=S.find(x=>Number(x.id)===Number(cur));
+  if(!s) return;
+  let q=($('prodSearch').value||'').toLowerCase();
+  renderShopProds(s.items||[], q);
+}
+
+function renderShopProds(items, q=''){
+  let html = '';
+  items.forEach((p, idx)=>{
+    const searchStr = (p.n + ' ' + (p.u||'')).toLowerCase();
+    if(q && !searchStr.includes(q)) return;
+    let media = p.img
+      ? `<img src="${p.img}" class="prod-img" alt="${esc(p.n)}">`
+      : `<div class="prod-placeholder">🛍️</div>`;
+    let unitHtml = p.u ? `<span class="unit-tag">${esc(p.u)}</span>` : '';
+    html += `<div class="prod-card">
+      ${media}
+      <div style="flex:1">
+        <b style="font-size:15px;display:block">${esc(p.n)}</b>
+        ${unitHtml}
+        <span class="price">Rs ${p.pr}</span>
+      </div>
+      <button style="width:auto;padding:8px 13px;margin:0" onclick="add(${idx})">+ Add</button>
+    </div>`;
+  });
+  $('prods').innerHTML = html || '<p class="small" style="text-align:center;padding:10px">Koi product nahi mila</p>';
+}
+
+function add(i){
+  let s=S.find(x=>Number(x.id)===Number(cur));
+  cart.push(s.items[i]);
+  rc();
+  notify('🛒 '+s.items[i].n+' cart mein add ho gaya!');
+}
+
+function rc(){
+  if(!cart.length){$('cart').innerHTML='🛒 Cart khaali hai';return}
+  let t=cart.reduce((a,b)=>a+ +b.pr,0);
+  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)}${c.u?' ('+esc(c.u)+')':''} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #10b981;margin:8px 0"><b style="color:#059669;font-size:16px">Total: Rs ${t}</b>`;
+}
+
+async function order(){
+  let s=S.find(x=>Number(x.id)===Number(cur));
+  let custName = ($('cNameOrder').value || '').trim();
+  let custPhone = ($('cPhoneOrder').value || '').trim();
+  let a=$('addr').value.trim();
+  if(!cart.length)return notify('⚠️ Pehle Product Add karein!');
+  if(!custName)return notify('⚠️ Apna Naam likhein!');
+  if(!custPhone)return notify('⚠️ Apna Phone Number likhein!');
+  if(!a)return notify('⚠️ Ghar ka Address likhein!');
+
+  let orderNo = 'ORD-' + Date.now().toString().slice(-6);
+  let t=cart.reduce((x,y)=>x+ +y.pr,0);
+  let payStatus=$('pay').value;
+  let payNote=$('payRef').value.trim();
+  let payLine = payNote ? `${payStatus} (${payNote})` : payStatus;
+
+  let msg=`*NEW ORDER - ${s.name}*%0A`
+      +`Order No: *${orderNo}*%0A`
+      +`Customer: ${custName}%0A`
+      +`Phone: ${custPhone}%0A`
+      +`Address: ${a}%0A%0A`
+      +`*Products Detail:*%0A`
+      +cart.map(c=>`• ${c.n}${c.u?' ['+c.u+']':''} — Rs ${c.pr}`).join('%0A')
+      +`%0A%0A*Total Amount: Rs ${t}*%0A`
+      +`Payment Status: *${payLine}*`;
+
+  const ordObj = {no:orderNo,c:custName,ph:custPhone,addr:a,t:t,p:payLine,time:new Date().toLocaleString()};
+  let o=JSON.parse(localStorage.getItem('o'+s.id)||'[]');
+  o.push(ordObj);
+  localStorage.setItem('o'+s.id,JSON.stringify(o));
+  await fbPut(`orders/${s.id}/${orderNo}`, ordObj);
+
+  window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
+  cart=[];rc();$('payRef').value='';
+  notify('🚀 Order ' + orderNo + ' WhatsApp par bhej diya gaya!');
+}
+
+function getShopUrl(shopId){
+  const base = window.location.origin + window.location.pathname;
+  return `${base}?shop=${shopId}`;
+}
+
+function copyShopLink(){
+  copyText($('shopLinkBox').innerText, 'Dukaan QR Link');
+}
+
+function shareShopWA(){
+  const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  if(!my) return;
+  const link = getShopUrl(my.id);
+  const text = `━━━━━━━━━━━━━━━━━━━━%0A`
+      +`🏪 *${my.name}* — *ApniDukaan Card*%0A`
+      +`📂 Category: ${my.type || 'General'}%0A`
+      +`📍 Location: ${my.area || 'Pakistan'}%0A`
+      +`📲 Direct WhatsApp Order & QR Store%0A`
+      +`━━━━━━━━━━━━━━━━━━━━%0A`
+      +`🔖 Page save karein aur yahan se order dein:%0A`
+      +`${encodeURIComponent(link)}`;
+  window.open(`https://wa.me/?text=${text}`,'_blank');
+}
+
+async function mk(){
+  let n=$('sn').value.trim(),w=$('sw').value.trim();
+  if(!n||!w)return notify('⚠️ Dukaan ka naam aur WhatsApp zaroori hai!');
+  if(!U.pass || U.pass.length < 4)return notify('⚠️ Password set hona zaroori hai!');
+  if(S.find(s=>normPhone(s.phone)===normPhone(U.phone)))return notify('⚠️ Aap ki dukaan pehle se maujood hai!');
+  const newShop = {
+    id:Date.now(),owner:U.name,phone:U.phone,pass:U.pass,name:n,
+    type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',
+    whats:w,logo:'🏪',on:true,sub:'FREE TRIAL',items:[]
+  };
+  S.push(newShop);
+  await syncShopToCloud(newShop);
+  notify('🎉 Mubarak Ho! Password-protected dukaan live ho gayi!');
+  myShop();
+}
+
+async function myShop(){
+  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  if(!my){$('create').classList.remove('hidden');$('mine').classList.add('hidden');return}
+  $('create').classList.add('hidden');$('mine').classList.remove('hidden');
+  $('mn').innerText=my.name;$('md').innerText=my.type+' • '+my.area;
+  $('ms').innerText=my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
+  $('ms').className='badge '+(my.on===false?'red':'');
+
+  const shopLink = getShopUrl(my.id);
+  $('shopLinkBox').innerText = shopLink;
+  $('qrShopTitle').innerText = my.name;
+  $('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shopLink)}`;
+
+  const feeInfo = calcSubscriptionFee((my.items||[]).length);
+  let accHtml = `<div class="fee-calc-box">
+    <b>📊 Aap Ki Jama Karwane Wali Raqam: Rs ${feeInfo.total}</b><br>
+    <span>Products: <b>${feeInfo.count}</b> | Base Charge: <b>Rs ${feeInfo.base}</b> | Extra (50+ slabs): <b>Rs ${feeInfo.addon}</b></span>
+    ${ADM_ACC && (ADM_ACC.bank || ADM_ACC.accNo) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #10b981;color:#064e3b">
+      <b>🏦 Admin Account (${esc(ADM_ACC.bank)}):</b><br>
+      • <b>Title:</b> ${esc(ADM_ACC.title)}<br>
+      • <b>Account / No:</b> <b>${esc(ADM_ACC.accNo)}</b>
+      ${ADM_ACC.fee ? `<div class="small" style="margin-top:3px">${esc(ADM_ACC.fee)}</div>` : ''}
+    </div>` : `<div class="small" style="color:#065f46;margin-top:6px">Admin account details abhi save nahi huin.</div>`}
+  </div>`;
+  $('adminPayDisplay').innerHTML = accHtml;
+
+  $('myP').innerHTML=(my.items||[]).map((p,i)=>{
+    let thumb = p.img
+      ? `<img src="${p.img}" style="width:46px;height:46px;border-radius:10px;object-fit:cover">`
+      : `<div style="width:46px;height:46px;border-radius:10px;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:20px">🛍️</div>`;
+    let unitHtml = p.u ? `<span class="unit-tag">${esc(p.u)}</span>` : '';
+    return `<div class="prod-card" style="padding:8px">
+      ${thumb}
+      <div style="flex:1"><b>${esc(p.n)}</b> ${unitHtml}<div class="price">Rs ${p.pr}</div></div>
+      <button class="r sm" onclick="delP(${i})">X</button>
+    </div>`;
+  }).join('')||'<p class="small">Abhi koi product nahi</p>';
+
+  const cloudOrders = await fbGet(`orders/${my.id}`);
+  let o = cloudOrders && typeof cloudOrders === 'object'
+    ? Object.values(cloudOrders)
+    : JSON.parse(localStorage.getItem('o'+my.id)||'[]');
+
+  $('myO').innerHTML=o.map(x=>`<div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.no||'ORDER')}</b> • <b>${esc(x.c)}</b> (${esc(x.ph||'')}) — Rs ${x.t} <span class="badge">${esc(x.p)}</span><div class="small">${esc(x.addr||'')}</div></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
+
+  const mineReqs = P.filter(x=>Number(x.shopId)===Number(my.id));
+  $('myPayHistory').innerHTML = mineReqs.map(x=>`
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:8px 10px;border-radius:11px;margin:5px 0;font-size:12px">
+      <b>Rs ${esc(x.amount||feeInfo.total)}</b> • ${esc(x.method)} • TID: <b>${esc(x.tid)}</b> — <span class="badge">${esc(x.status)}</span>
+    </div>
+  `).join('');
+}
+
+async function addP(){
+  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  let pn=$('pn').value.trim(),pu=$('pu').value.trim(),pp=$('pp').value.trim();
+  if(!pn||!pp)return notify('⚠️ Product naam aur price likhein!');
+  my.items = my.items || [];
+  my.items.push({n:pn,u:pu,pr:pp,img:tempImg||''});
+  await syncShopToCloud(my);
+  $('pn').value='';$('pu').value='';$('puPreset').value='';$('pp').value='';$('pimg').value='';
+  tempImg='';$('imgPrev').classList.add('hidden');
+  myShop();
+  notify('✅ Product cloud par save ho gaya!');
+}
+
+async function delP(i){
+  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  my.items.splice(i,1);
+  await syncShopToCloud(my);
+  myShop();
+  notify('🗑️ Product delete ho gaya');
+}
+
+async function payR(){
+  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  let tid=$('tid').value.trim(),pm=$('pm').value;
+  if(!tid)return notify('⚠️ Transaction ID (TID) likhein!');
+  const feeInfo = calcSubscriptionFee((my.items||[]).length);
+  const reqObj = {
+    id:Date.now(),
+    shopId:my.id,
+    shopName:my.name,
+    prodCount:feeInfo.count,
+    amount:feeInfo.total,
+    tid:tid,
+    method:pm,
+    status:'Pending',
+    date:new Date().toLocaleString()
+  };
+  P.push(reqObj);
+  await syncPayReqToCloud(reqObj);
+  $('tid').value='';
+  myShop();
+  notify('💰 Rs '+feeInfo.total+' Jama Request Admin ko bhej di gayi!');
+}
+
+async function saveAdminAccount(){
+  ADM_ACC = {
+    bank: $('admBank').value.trim(),
+    title: $('admTitle').value.trim(),
+    accNo: $('admAccNo').value.trim(),
+    fee: $('admFee').value.trim()
+  };
+  if(!ADM_ACC.bank || !ADM_ACC.accNo) return notify('⚠️ Bank/Wallet aur Account Number likhein!');
+  svLocal();
+  await fbPut('adminAccount', ADM_ACC);
+  notify('✅ Admin Account Details save ho gayin!');
+}
+
+function admin(){
+  $('s1').innerText=S.length;
+  $('s2').innerText=S.filter(s=>s.sub==='PAID').length;
+  $('s3').innerText=P.filter(p=>p.status==='Pending').length;
+
+  if(ADM_ACC){
+    $('admBank').value = ADM_ACC.bank || '';
+    $('admTitle').value = ADM_ACC.title || '';
+    $('admAccNo').value = ADM_ACC.accNo || '';
+    $('admFee').value = ADM_ACC.fee || '';
+  }
+
+  loadVisitorLogs();
+
+  let aq=($('aq').value||'').toLowerCase();
+  $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>{
+    const f = calcSubscriptionFee((s.items||[]).length);
+    return `
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <div>
+        <b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span>
+        <div class="small">${esc(s.owner)} • ${esc(s.phone)} • ${f.count} Prods (Due: <b>Rs ${f.total}</b>)</div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+        <button class="g sm" onclick="setSub(${s.id},'PAID')">PAID</button>
+        <button class="o sm" onclick="resetShopPass(${s.id})">🔑 Pass</button>
+        <button class="r sm" onclick="togShop(${s.id})">${s.on===false?'ON':'OFF'}</button>
+      </div>
+    </div>`;
+  }).join('')||'<p class="small">Koi dukaan nahi</p>';
+
+  $('preq').innerHTML=P.map(p=>`
+    <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <b>${esc(p.shopName)}</b> — <span class="badge">Rs ${esc(p.amount||'500')}</span> (${esc(p.method)})
+        <div class="small">TID: <b>${esc(p.tid)}</b> • Prods: ${esc(p.prodCount||0)} • <b>${p.status}</b></div>
+      </div>
+      ${p.status==='Pending'?`<button class="g sm" onclick="appPay(${p.id},${p.shopId})">Confirm</button>`:'✅'}
+    </div>
+  `).join('')||'<p class="small">Koi payment request nahi</p>';
+}
+
+async function resetShopPass(shopId){
+  const s = S.find(x=>Number(x.id)===Number(shopId));
+  if(!s) return;
+  const np = prompt(s.name + ' ke liye naya password likhein (min 4 characters):');
+  if(!np || np.trim().length < 4) return notify('⚠️ Kam az kam 4 characters ka password likhein');
+  s.pass = np.trim();
+  await syncShopToCloud(s);
+  notify('🔑 ' + s.name + ' ka password update ho gaya!');
+}
+
+async function setSub(id,st){let s=S.find(x=>Number(x.id)===Number(id));if(s){s.sub=st;await syncShopToCloud(s);admin();notify('✅ Status updated: '+st)}}
+async function togShop(id){let s=S.find(x=>Number(x.id)===Number(id));if(s){s.on=(s.on===false);await syncShopToCloud(s);admin();notify(s.on?'🟢 Dukaan ON':'🔴 Dukaan OFF')}}
+async function appPay(pid,sid){
+  let p=P.find(x=>Number(x.id)===Number(pid));
+  if(p){ p.status='Approved'; await syncPayReqToCloud(p); }
+  let s=S.find(x=>Number(x.id)===Number(sid));
+  if(s){ s.sub='PAID'; s.on=true; await syncShopToCloud(s); }
+  admin();
+  notify('✅ Payment Confirm aur Dukaan PAID ho gayi!');
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(err => console.warn('SW error:', err));
+  });
+}
+
+show();
+</script>
+</body>
+</html>
