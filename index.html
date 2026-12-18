@@ -62,7 +62,6 @@ body{
   100%{background-position:36px 36px}
 }
 
-/* STYLISH BACKGROUND LOGO WATERMARK */
 .bg-logo-layer{
   position:fixed;
   inset:0;
@@ -206,7 +205,7 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 .h-stat b{display:block;font-size:15px;color:#f3d27a}
 .h-stat span{font-size:10.5px;color:#d1fae5}
 
-/* 12 CATEGORIES VISUAL SHOWCASE */
+/* 20 REAL-IMAGE CATEGORIES SHOWCASE */
 .cat-showcase{
   background:linear-gradient(145deg,#091f18,#06120d);
   border:1px solid rgba(212,175,55,0.34);
@@ -221,46 +220,72 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   align-items:center;
   gap:8px;
   margin-bottom:10px;
+  flex-wrap:wrap;
 }
 .cat-head b{font-size:14px;color:#f3d27a}
 .cat-head span{font-size:11px;color:#a7f3d0}
+.cat-toggle{
+  width:auto;
+  margin:0;
+  padding:5px 10px;
+  font-size:11px;
+  border-radius:999px;
+}
 .cat-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:8px;
+  max-height:278px;
+  overflow-y:auto;
+  padding-right:2px;
+  transition:max-height 0.25s ease;
+}
+.cat-grid.expanded{
+  max-height:none;
+  overflow-y:visible;
 }
 .cat-tile{
   background:#071711;
   border:1px solid rgba(212,175,55,0.25);
   border-radius:14px;
-  padding:8px 5px;
+  padding:5px;
   text-align:center;
   cursor:pointer;
   transition:transform 0.18s ease, border-color 0.18s ease;
   user-select:none;
+  overflow:hidden;
 }
 .cat-tile:hover,.cat-tile:active{
   border-color:#f3d27a;
   transform:translateY(-2px);
 }
+.cat-photo{
+  width:100%;
+  aspect-ratio:1 / 1;
+  border-radius:10px;
+  object-fit:cover;
+  display:block;
+  background:#0d261d;
+  border:1px solid rgba(212,175,55,0.25);
+}
 .cat-art{
-  width:46px;
-  height:46px;
-  margin:0 auto 5px;
-  border-radius:12px;
+  width:100%;
+  aspect-ratio:1 / 1;
+  border-radius:10px;
   display:flex;
   align-items:center;
   justify-content:center;
+  font-size:24px;
   background:linear-gradient(135deg,#0d2e23,#123e30);
   border:1px solid rgba(212,175,55,0.32);
 }
-.cat-art svg{width:28px;height:28px}
 .cat-name{
   display:block;
   font-size:10.5px;
   font-weight:800;
   color:#ecfdf5;
   line-height:1.2;
+  margin-top:5px;
 }
 
 .role-tabs{
@@ -293,7 +318,6 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   box-shadow:0 4px 14px rgba(212,175,55,0.35);
 }
 
-/* OPTION 1: DARK GREEN + BLACK + GOLD (Default / Dukandaar / Admin) */
 .card{
   background:var(--card-bg);
   color:#ecfdf5;
@@ -433,7 +457,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   background:#0b2a1f;border:1px solid rgba(212,175,55,0.4);border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#ecfdf5;
 }
 
-/* VISITOR LOGS STYLES */
 .vis-box{
   background:#071c15;border:1.5px solid rgba(212,175,55,0.35);border-radius:15px;padding:12px;margin:12px 0;
 }
@@ -449,7 +472,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   background:#0a1d16;border:1px solid rgba(212,175,55,0.22);border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px;
 }
 
-/* OPTION 2: CUSTOMER SCREEN (#detail) — WHITE + MINT GREEN, BIG TEXT & BUTTONS */
+/* OPTION 2: CUSTOMER SCREEN (#detail) */
 #detail .card{
   background:var(--mint-bg);
   color:var(--mint-text);
@@ -531,7 +554,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   border:none;
 }
 
-/* DUAL-MODE CHAT WIDGET */
 .chat-fab{
   position:fixed;
   right:14px;
@@ -672,7 +694,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
 <div class="tech-grid"></div>
 
-<!-- STYLISH BACKGROUND LOGO -->
 <div class="bg-logo-layer" aria-hidden="true">
   <div class="bg-logo-emblem">
     <div class="bg-monogram">AD</div>
@@ -697,7 +718,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 </header>
 
 <div class="wrap">
-  <!-- MAIN PORTAL (QR SCANNER + DUKANDAAR & ADMIN LOGIN) -->
+  <!-- MAIN PORTAL -->
   <div id="login">
     <div class="hero-banner">
       <span style="font-size:11px;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.4);padding:3px 9px;border-radius:20px;font-weight:700;color:#f3d27a">⚡ CLOUD QR STOREFRONT & WHATSAPP ORDERS</span>
@@ -710,59 +731,112 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- 12 CATEGORIES VISUAL SHOWCASE (NO SPECIFIC-SHOP CONFUSION) -->
+    <!-- 20 REAL-IMAGE CATEGORIES SHOWCASE -->
     <div class="cat-showcase">
       <div class="cat-head">
-        <b>🛍️ Har Dukaan Ke Liye Ready</b>
-        <span>12 Categories • Tap to Note</span>
+        <b>🛍️ 20 Categories Ready</b>
+        <span>Real Banners • Tap to Select</span>
+        <button type="button" id="catToggleBtn" class="cat-toggle" onclick="toggleCatGrid()">Sab 20 Dekhein</button>
       </div>
-      <div class="cat-grid">
-        <div class="cat-tile" onclick="notify('🛒 Grocery / Kiryana selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14l-1.5 12h-11L5 7Z" stroke="#f3d27a" stroke-width="1.8"/><path d="M9 7a3 3 0 0 1 6 0" stroke="#6ee7b7" stroke-width="1.8"/></svg></div>
+      <div id="catGrid" class="cat-grid">
+        <div class="cat-tile" onclick="pickCat('Grocery')">
+          <img class="cat-photo" src="/cats/grocery.jpg" alt="Grocery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🛒</div>
           <span class="cat-name">Grocery</span>
         </div>
-        <div class="cat-tile" onclick="notify('💊 Pharmacy / Medical selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="16" height="8" rx="4" transform="rotate(-25 12 13)" stroke="#6ee7b7" stroke-width="1.8"/><path d="M10 11.5 14 15.5" stroke="#f3d27a" stroke-width="1.8"/></svg></div>
-          <span class="cat-name">Pharmacy</span>
+        <div class="cat-tile" onclick="pickCat('Shoes')">
+          <img class="cat-photo" src="/cats/shoes.jpg" alt="Shoes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">👟</div>
+          <span class="cat-name">Shoes</span>
         </div>
-        <div class="cat-tile" onclick="notify('👠 Shoes / Footwear selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15c3 0 5-2 6-5l4 2c2 1 4 1 6 2v4H4v-3Z" stroke="#f3d27a" stroke-width="1.8"/></svg></div>
-          <span class="cat-name">Footwear</span>
+        <div class="cat-tile" onclick="pickCat('Mobile')">
+          <img class="cat-photo" src="/cats/mobile.jpg" alt="Mobile" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">📱</div>
+          <span class="cat-name">Mobile</span>
         </div>
-        <div class="cat-tile" onclick="notify('🎒 School Bags selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="7" width="12" height="12" rx="3" stroke="#f3d27a" stroke-width="1.8"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 13h6" stroke="#6ee7b7" stroke-width="1.8"/></svg></div>
-          <span class="cat-name">Bags</span>
+        <div class="cat-tile" onclick="pickCat('Clothes')">
+          <img class="cat-photo" src="/cats/clothes.jpg" alt="Clothes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">👕</div>
+          <span class="cat-name">Clothes</span>
         </div>
-        <div class="cat-tile" onclick="notify('👗 Garments / Cloth selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5h8l3 4-3 2v8H8v-8L5 9l3-4Z" stroke="#6ee7b7" stroke-width="1.8"/></svg></div>
-          <span class="cat-name">Garments</span>
-        </div>
-        <div class="cat-tile" onclick="notify('🔌 Electronics selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="12" height="14" rx="2" stroke="#f3d27a" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" stroke="#6ee7b7" stroke-width="1.8"/></svg></div>
-          <span class="cat-name">Electronics</span>
-        </div>
-        <div class="cat-tile" onclick="notify('💄 Cosmetics selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="11" width="6" height="8" rx="1.5" stroke="#f3d27a" stroke-width="1.8"/><path d="M10 11V7l4-2v6" stroke="#6ee7b7" stroke-width="1.8"/></svg></div>
-          <span class="cat-name">Cosmetics</span>
-        </div>
-        <div class="cat-tile" onclick="notify('🥐 Bakery selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15a8 8 0 0 1 16 0v2H4v-2Z" stroke="#f3d27a" stroke-width="1.8"/><path d="M8 12v5M12 10v7M16 12v5" stroke="#6ee7b7" stroke-width="1.6"/></svg></div>
+        <div class="cat-tile" onclick="pickCat('Bakery')">
+          <img class="cat-photo" src="/cats/bakery.jpg" alt="Bakery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🍰</div>
           <span class="cat-name">Bakery</span>
         </div>
-        <div class="cat-tile" onclick="notify('📱 Mobile Shop selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#6ee7b7" stroke-width="1.8"/><circle cx="12" cy="17.5" r="1" fill="#f3d27a"/></svg></div>
-          <span class="cat-name">Mobiles</span>
+        <div class="cat-tile" onclick="pickCat('Sweets')">
+          <img class="cat-photo" src="/cats/sweets.jpg" alt="Sweets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🍬</div>
+          <span class="cat-name">Sweets</span>
         </div>
-        <div class="cat-tile" onclick="notify('🔧 Hardware selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><path d="M14 6a4 4 0 0 0 4 4l-8 8a2.8 2.8 0 0 1-4-4l8-8Z" stroke="#f3d27a" stroke-width="1.8"/></svg></div>
-          <span class="cat-name">Hardware</span>
-        </div>
-        <div class="cat-tile" onclick="notify('🥛 Dairy selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4h6l2 4v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8l2-4Z" stroke="#6ee7b7" stroke-width="1.8"/></svg></div>
+        <div class="cat-tile" onclick="pickCat('Dairy')">
+          <img class="cat-photo" src="/cats/dairy.jpg" alt="Dairy" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🥛</div>
           <span class="cat-name">Dairy</span>
         </div>
-        <div class="cat-tile" onclick="notify('✨ Perfumes / Attar selected')">
-          <div class="cat-art"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="9" width="10" height="10" rx="2" stroke="#f3d27a" stroke-width="1.8"/><path d="M10 9V6h4v3M12 4v2" stroke="#6ee7b7" stroke-width="1.8"/></svg></div>
+        <div class="cat-tile" onclick="pickCat('Sabzi')">
+          <img class="cat-photo" src="/cats/sabzi.jpg" alt="Sabzi" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🥦</div>
+          <span class="cat-name">Sabzi</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Meat')">
+          <img class="cat-photo" src="/cats/meat.jpg" alt="Meat" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🥩</div>
+          <span class="cat-name">Meat</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Restaurant')">
+          <img class="cat-photo" src="/cats/restaurant.jpg" alt="Restaurant" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🍔</div>
+          <span class="cat-name">Food</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Cosmetics')">
+          <img class="cat-photo" src="/cats/cosmetics.jpg" alt="Cosmetics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">💄</div>
+          <span class="cat-name">Cosmetics</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Salon')">
+          <img class="cat-photo" src="/cats/salon.jpg" alt="Salon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">💇</div>
+          <span class="cat-name">Salon</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Electronics')">
+          <img class="cat-photo" src="/cats/electronics.jpg" alt="Electronics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">📺</div>
+          <span class="cat-name">Electronics</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Hardware')">
+          <img class="cat-photo" src="/cats/hardware.jpg" alt="Hardware" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🔧</div>
+          <span class="cat-name">Hardware</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Stationery & Bags')">
+          <img class="cat-photo" src="/cats/stationery-bags.jpg" alt="Bags" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🎒</div>
+          <span class="cat-name">Bags</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Stationery')">
+          <img class="cat-photo" src="/cats/stationery-pens.jpg" alt="Stationery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">✏️</div>
+          <span class="cat-name">Stationery</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Kids Toys')">
+          <img class="cat-photo" src="/cats/toys.jpg" alt="Toys" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🧸</div>
+          <span class="cat-name">Toys</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Pet Shop')">
+          <img class="cat-photo" src="/cats/pet.jpg" alt="Pets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">🐾</div>
+          <span class="cat-name">Pets</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Grocery Packs')">
+          <img class="cat-photo" src="/cats/grocery-packs.jpg" alt="Packs" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">📦</div>
+          <span class="cat-name">Packs</span>
+        </div>
+        <div class="cat-tile" onclick="pickCat('Perfumes')">
+          <img class="cat-photo" src="/cats/cosmetics-alt.jpg" alt="Perfumes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="cat-art" style="display:none">✨</div>
           <span class="cat-name">Perfumes</span>
         </div>
       </div>
@@ -814,7 +888,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     </div>
   </div>
 
-  <!-- CUSTOMER DIRECT SHOP PAGE (Via QR / ?shop=ID) -->
+  <!-- CUSTOMER DIRECT SHOP PAGE -->
   <div id="detail" class="hidden">
     <div class="top">
       <button style="width:auto;padding:7px 12px" class="b" onclick="goHome()">🏠 Home / Scan</button>
@@ -884,7 +958,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
-      <!-- DUKANDAAR QR CODE & LINK -->
       <div class="share-box">
         <b style="font-size:14px;color:#f3d27a">📱 Real Dukaan Ka QR Code & Link:</b>
         <div class="small" style="color:#a7f3d0">Is QR code ko dukaan par lagayein — customer scan karke page save karega aur ghar se order dega!</div>
@@ -903,7 +976,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
-      <!-- ADD PRODUCT WITH UNIT/DETAIL & PICTURE -->
       <h3 style="margin:14px 0 6px;color:#f3d27a">➕ Naya Product Add Karein</h3>
       <input id="pn" placeholder="Product ka Naam (e.g. Panadol / Basmati Rice)">
       <div class="row">
@@ -937,7 +1009,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <h3 style="margin:14px 0 6px;color:#f3d27a">📦 Aaye Hue Orders</h3>
       <div id="myO"></div>
 
-      <!-- AUTHENTIC SUBSCRIPTION & JAMA SECTION -->
       <h3 style="margin:14px 0 6px;color:#f3d27a">💳 Subscription Jama Karwayein (Rs 500 + Har 50 Products Par +Rs 200)</h3>
       <div id="adminPayDisplay" class="admin-pay-box">
         <div class="small">Admin account details load ho rahi hain...</div>
@@ -969,7 +1040,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#f3d27a">0</span></div>
       </div>
 
-      <!-- ONE-TIME ADMIN ACCOUNT SETUP -->
       <div class="admin-pay-box">
         <b style="font-size:14px;color:#f3d27a">🏦 Admin Payment Account (Ek Dafa Save Karein)</b>
         <div class="small" style="color:#a7f3d0;margin-bottom:6px">Base Fee Rs 500 + har 50 products par Rs 200 ke saath dukandaaron ko yeh account dikhega:</div>
@@ -980,7 +1050,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         <button class="o" onclick="saveAdminAccount()">💾 Admin Account Save Karein</button>
       </div>
 
-      <!-- LIVE VISITOR LOGS IN ADMIN -->
       <div class="vis-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
@@ -1008,7 +1077,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   </div>
 </div>
 
-<!-- DUAL-MODE CHAT AI WIDGET (DUKANDAAR GUIDE + CUSTOMER SHOP GUIDE) -->
+<!-- DUAL-MODE CHAT AI WIDGET -->
 <button id="chatFab" class="chat-fab hidden no-print" onclick="toggleChatBox()">💬 Guide</button>
 
 <div id="chatPanel" class="chat-panel hidden no-print">
@@ -1044,6 +1113,19 @@ let activeChatMode = null;
 const $ = i => document.getElementById(i),
       esc = s => String(s||'').replace(/</g,'&lt;'),
       normPhone = ph => String(ph||'').replace(/\D/g,'');
+
+function pickCat(label){
+  if($('st')) $('st').value = label;
+  notify('✅ Category selected: ' + label);
+}
+
+function toggleCatGrid(){
+  const grid = $('catGrid');
+  const btn = $('catToggleBtn');
+  if(!grid || !btn) return;
+  const expanded = grid.classList.toggle('expanded');
+  btn.innerText = expanded ? 'Kam Dekhein' : 'Sab 20 Dekhein';
+}
 
 function calcSubscriptionFee(productCount){
   const cnt = Number(productCount || 0);
@@ -1100,9 +1182,6 @@ async function fbGet(path){
   }
 }
 
-/* =========================================================================
-   VISITOR TRACKER (WHO / WHERE / SOURCE / DEVICE / PAGE)
-   ========================================================================= */
 function getVisitorIdentity(){
   let vid = localStorage.getItem('ad_vid');
   let vcount = parseInt(localStorage.getItem('ad_vcount') || '0', 10);
@@ -1307,9 +1386,6 @@ async function clearVisitorLogs(){
   notify('🗑️ Visitor logs clear ho gaye');
 }
 
-/* =========================================================================
-   DUAL-MODE CHAT ASSISTANT (DUKANDAAR GUIDE + CUSTOMER SHOP GUIDE)
-   ========================================================================= */
 function getCurrentChatMode(){
   if(!$('duk').classList.contains('hidden')) return 'dukandar';
   if(!$('detail').classList.contains('hidden') && cur) return 'customer';
@@ -1534,7 +1610,6 @@ function updateHero(){
   $('statProds').innerText = totalP;
 }
 
-/* QR SCANNER ON MAIN PAGE */
 async function toggleScanner(){
   if(!$('scannerArea').classList.contains('hidden')){
     stopScanner();
