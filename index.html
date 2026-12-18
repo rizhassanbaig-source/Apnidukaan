@@ -16,26 +16,34 @@
 <meta name="twitter:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
 <meta name="twitter:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#059669">
+<meta name="theme-color" content="#0b3d2e">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:rgba(16,185,129,0.22)}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:rgba(212,175,55,0.22)}
 
 :root{
   --primary:#059669;
   --accent:#10b981;
-  --card-bg:#ffffff;
+  --gold:#d4af37;
+  --gold-light:#f3d27a;
+  --dark-bg:#060c09;
+  --green-dark:#082d22;
+  --card-bg:#0b1914;
+  --mint-bg:#f2fbf6;
+  --mint-card:#ffffff;
+  --mint-border:#bfe8d1;
+  --mint-text:#062e20;
 }
 
 body{
   margin:0;
   min-height:100vh;
-  color:#0f172a;
+  color:#ecfdf5;
   overflow-x:hidden;
-  background:#06130e;
+  background:var(--dark-bg);
   background-image:
-    radial-gradient(at 0% 0%, rgba(16,185,129,0.34) 0px, transparent 55%),
-    radial-gradient(at 100% 0%, rgba(5,150,105,0.30) 0px, transparent 55%),
-    radial-gradient(at 50% 100%, rgba(20,184,166,0.22) 0px, transparent 60%);
+    radial-gradient(at 15% 0%, rgba(212,175,55,0.16) 0px, transparent 50%),
+    radial-gradient(at 88% 0%, rgba(16,185,129,0.22) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(8,45,34,0.88) 0px, transparent 65%);
 }
 
 .tech-grid{
@@ -45,7 +53,7 @@ body{
   z-index:0;
   background-size:36px 36px;
   background-image:
-    linear-gradient(to right, rgba(167,243,208,0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(212,175,55,0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(167,243,208,0.04) 1px, transparent 1px);
   animation:gridMove 20s linear infinite;
 }
@@ -72,23 +80,23 @@ body{
   align-items:center;
   justify-content:center;
   transform:rotate(-14deg);
-  opacity:0.11;
-  filter:drop-shadow(0 0 28px rgba(16,185,129,0.45));
+  opacity:0.1;
+  filter:drop-shadow(0 0 28px rgba(212,175,55,0.35));
 }
 .bg-monogram{
   width:150px;
   height:150px;
   border-radius:42px;
-  border:3px solid rgba(167,243,208,0.55);
-  background:linear-gradient(135deg,rgba(16,185,129,0.35),rgba(13,148,136,0.35));
+  border:3px solid rgba(212,175,55,0.55);
+  background:linear-gradient(135deg,rgba(8,45,34,0.65),rgba(212,175,55,0.22));
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:62px;
   font-weight:900;
   letter-spacing:-3px;
-  color:#ecfdf5;
-  box-shadow:inset 0 0 30px rgba(255,255,255,0.12);
+  color:#f3d27a;
+  box-shadow:inset 0 0 30px rgba(255,255,255,0.1);
 }
 .bg-brand-word{
   margin-top:12px;
@@ -96,7 +104,7 @@ body{
   font-weight:900;
   letter-spacing:4px;
   text-transform:uppercase;
-  background:linear-gradient(90deg,#6ee7b7,#34d399,#5eead4);
+  background:linear-gradient(90deg,#f3d27a,#d4af37,#6ee7b7);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
@@ -104,20 +112,20 @@ body{
   font-size:11px;
   font-weight:800;
   letter-spacing:5px;
-  color:#a7f3d0;
+  color:#f3d27a;
   text-transform:uppercase;
   margin-top:3px;
 }
 
 header{
-  background:#061812;
-  border-bottom:1px solid rgba(52,211,153,0.22);
+  background:linear-gradient(180deg,#091712,#050b08);
+  border-bottom:1px solid rgba(212,175,55,0.35);
   color:#fff;
   padding:14px 16px;
   position:sticky;
   top:0;
   z-index:30;
-  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  box-shadow:0 8px 30px rgba(0,0,0,0.55);
 }
 .head-inner{
   max-width:540px;
@@ -129,26 +137,28 @@ header{
 .brand-box{display:flex;align-items:center;gap:11px}
 .brand-logo{
   width:46px;height:46px;
-  background:linear-gradient(135deg,#059669,#10b981);
+  background:linear-gradient(135deg,#082d22,#d4af37);
+  color:#06120d;
+  border:1px solid rgba(243,210,122,0.55);
   border-radius:14px;
   display:flex;align-items:center;justify-content:center;
   font-size:20px;font-weight:900;
-  box-shadow:0 0 20px rgba(16,185,129,0.5);
+  box-shadow:0 0 20px rgba(212,175,55,0.35);
 }
 header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:7px}
 .ver-pill{
   font-size:10px;
-  background:linear-gradient(135deg,#34d399,#6ee7b7);
-  color:#06281e;
+  background:linear-gradient(135deg,#f3d27a,#d4af37);
+  color:#06120d;
   padding:2px 8px;
   border-radius:20px;
   font-weight:900;
 }
 .live-dot{
   display:inline-flex;align-items:center;gap:6px;
-  background:rgba(16,185,129,0.18);
-  border:1px solid rgba(52,211,153,0.45);
-  color:#6ee7b7;
+  background:rgba(212,175,55,0.14);
+  border:1px solid rgba(212,175,55,0.45);
+  color:#f3d27a;
   padding:5px 10px;border-radius:20px;
   font-size:11px;font-weight:800;
 }
@@ -172,8 +182,8 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 }
 
 .hero-banner{
-  background:linear-gradient(135deg,#063b2b,#084c3a);
-  border:1px solid rgba(52,211,153,0.32);
+  background:linear-gradient(145deg,#0b3226,#06130e 78%);
+  border:1px solid rgba(212,175,55,0.38);
   border-radius:22px;
   padding:18px;
   color:#fff;
@@ -187,21 +197,21 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   margin-top:14px;
 }
 .h-stat{
-  background:rgba(6,24,18,0.72);
-  border:1px solid rgba(52,211,153,0.22);
+  background:rgba(5,12,9,0.82);
+  border:1px solid rgba(212,175,55,0.28);
   border-radius:14px;
   padding:9px 6px;
   text-align:center;
 }
-.h-stat b{display:block;font-size:15px;color:#34d399}
+.h-stat b{display:block;font-size:15px;color:#f3d27a}
 .h-stat span{font-size:10.5px;color:#d1fae5}
 
 .role-tabs{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:8px;
-  background:#ecfdf5;
-  border:1px solid #a7f3d0;
+  background:#06120d;
+  border:1px solid rgba(212,175,55,0.35);
   padding:5px;
   border-radius:14px;
   margin:10px 0;
@@ -214,25 +224,27 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   border-radius:11px;
   font-size:13.5px;
   font-weight:800;
-  color:#065f46;
+  color:#d1fae5;
   cursor:pointer;
   transition:all 0.2s ease;
   user-select:none;
   touch-action:manipulation;
 }
 .r-tab.active{
-  background:linear-gradient(135deg,#059669,#10b981);
-  color:#fff;
-  box-shadow:0 4px 12px rgba(5,150,105,0.32);
+  background:linear-gradient(135deg,#d4af37,#b48b1e);
+  color:#06120d;
+  box-shadow:0 4px 14px rgba(212,175,55,0.35);
 }
 
+/* OPTION 1: DARK GREEN + BLACK + GOLD (Default / Dukandaar / Admin) */
 .card{
   background:var(--card-bg);
-  border:1px solid #a7f3d0;
+  color:#ecfdf5;
+  border:1px solid rgba(212,175,55,0.3);
   border-radius:22px;
   padding:18px;
   margin:12px 0;
-  box-shadow:0 16px 36px rgba(0,0,0,0.32);
+  box-shadow:0 16px 36px rgba(0,0,0,0.52);
   animation:fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
   position:relative;
   z-index:20;
@@ -245,18 +257,19 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
 input,select{
   width:100%;
   padding:12px 13px;
-  border:1.5px solid #a7f3d0;
+  border:1.5px solid rgba(212,175,55,0.32);
   border-radius:13px;
   margin:6px 0;
   font-size:14.5px;
-  background:#fff;
-  color:#0f172a;
+  background:#07140f;
+  color:#f8fafc;
   transition:all 0.2s;
   outline:none;
 }
+input::placeholder{color:#94a3b8}
 input:focus,select:focus{
-  border-color:#059669;
-  box-shadow:0 0 0 4px rgba(16,185,129,0.18);
+  border-color:#d4af37;
+  box-shadow:0 0 0 4px rgba(212,175,55,0.18);
 }
 
 button{
@@ -264,78 +277,79 @@ button{
   padding:13px;
   border:0;
   border-radius:13px;
-  font-weight:700;
+  font-weight:800;
   font-size:14.5px;
   cursor:pointer;
   margin:6px 0;
-  color:#fff;
-  background:linear-gradient(135deg,#059669,#10b981);
-  box-shadow:0 6px 18px rgba(5,150,105,0.3);
+  color:#06120d;
+  background:linear-gradient(135deg,#f3d27a,#d4af37);
+  box-shadow:0 6px 18px rgba(212,175,55,0.26);
   transition:transform 0.15s ease;
   touch-action:manipulation;
 }
 button:active{transform:scale(0.97)}
-button.b{background:#064e3b;box-shadow:none}
-button.g{background:linear-gradient(135deg,#16a34a,#059669);box-shadow:0 6px 18px rgba(22,163,74,0.28)}
-button.o{background:linear-gradient(135deg,#0d9488,#059669);box-shadow:0 6px 18px rgba(13,148,136,0.28)}
-button.r{background:#ef4444;box-shadow:none}
-button.wa{background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 6px 18px rgba(16,185,129,0.32)}
+button.b{background:#0d261d;color:#f3d27a;border:1px solid rgba(212,175,55,0.35);box-shadow:none}
+button.g{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,0.28)}
+button.o{background:linear-gradient(135deg,#0f766e,#082d22);color:#f3d27a;border:1px solid rgba(212,175,55,0.3);box-shadow:none}
+button.r{background:#dc2626;color:#fff;box-shadow:none}
+button.wa{background:linear-gradient(135deg,#10b981,#047857);color:#fff;box-shadow:0 6px 18px rgba(16,185,129,0.32)}
 button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
 .row{display:flex;gap:8px}.row button,.row input,.row select{flex:1}
 
 .logo{
   width:52px;height:52px;border-radius:15px;
-  background:linear-gradient(135deg,#d1fae5,#ccfbf1);
+  background:linear-gradient(135deg,#082d22,#143f31);
+  border:1px solid rgba(212,175,55,0.4);
   display:flex;align-items:center;justify-content:center;
   font-size:26px;flex-shrink:0;
 }
-.small{font-size:12px;color:#475569}
+.small{font-size:12px;color:#a7f3d0}
 .badge{
   display:inline-block;padding:3px 9px;border-radius:20px;
-  font-size:10.5px;font-weight:800;background:#d1fae5;color:#065f46;
+  font-size:10.5px;font-weight:800;background:rgba(212,175,55,0.18);color:#f3d27a;border:1px solid rgba(212,175,55,0.35);
 }
-.badge.red{background:#fee2e2;color:#b91c1c}
-.badge.warn{background:#fef3c7;color:#92400e}
+.badge.red{background:rgba(239,68,68,0.2);color:#fca5a5;border-color:rgba(239,68,68,0.4)}
+.badge.warn{background:rgba(245,158,11,0.2);color:#fde68a;border-color:rgba(245,158,11,0.4)}
 .unit-tag{
   display:inline-block;padding:2px 8px;border-radius:8px;
-  font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;margin-top:2px;
+  font-size:11px;font-weight:700;background:rgba(16,185,129,0.18);color:#6ee7b7;margin-top:2px;
 }
 
 .prod-card{
   display:flex;gap:12px;align-items:center;padding:11px;margin:9px 0;
-  background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;
+  background:#071711;border:1px solid rgba(212,175,55,0.24);border-radius:16px;
   transition:transform 0.2s, border-color 0.2s;
 }
-.prod-card:hover{border-color:#34d399;transform:translateY(-2px)}
+.prod-card:hover{border-color:#d4af37;transform:translateY(-2px)}
 .prod-img{
   width:68px;height:68px;border-radius:13px;
-  object-fit:cover;background:#dcfce7;border:1px solid #86efac;flex-shrink:0;
+  object-fit:cover;background:#0d261d;border:1px solid rgba(212,175,55,0.35);flex-shrink:0;
 }
 .prod-placeholder{
   width:68px;height:68px;border-radius:13px;
-  background:linear-gradient(135deg,#d1fae5,#ecfdf5);
+  background:linear-gradient(135deg,#082d22,#0d261d);
   display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;
 }
-.price{color:#059669;font-weight:800;font-size:15px;display:block;margin-top:2px}
+.price{color:#f3d27a;font-weight:800;font-size:15px;display:block;margin-top:2px}
 
 .img-upload-box{
-  border:2px dashed #10b981;background:#ecfdf5;
+  border:2px dashed rgba(212,175,55,0.55);background:#071711;
   border-radius:14px;padding:11px;margin:7px 0;
   text-align:center;cursor:pointer;transition:background 0.2s;
 }
-.img-upload-box:hover{background:#d1fae5}
+.img-upload-box:hover{background:#0c261d}
 .preview-thumb{
   width:76px;height:76px;border-radius:12px;
-  object-fit:cover;margin-top:8px;border:2px solid #059669;
+  object-fit:cover;margin-top:8px;border:2px solid #d4af37;
 }
 
 .share-box{
-  background:linear-gradient(135deg,#ecfdf5,#f0fdfa);
-  border:1.5px solid #34d399;border-radius:18px;padding:14px;margin:12px 0;
+  background:linear-gradient(135deg,#071c15,#0a261c);
+  border:1.5px solid rgba(212,175,55,0.38);border-radius:18px;padding:14px;margin:12px 0;
 }
 .qr-wrap{
-  background:#fff;border:1.5px solid #a7f3d0;border-radius:16px;
+  background:#fff;border:2px solid #d4af37;border-radius:16px;
   padding:14px;margin:10px 0;text-align:center;
 }
 .qr-img{
@@ -343,39 +357,121 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   border:2px solid #064e3b;padding:6px;background:#fff;
 }
 .link-text{
-  background:#fff;border:1px solid #a7f3d0;padding:8px 10px;
-  border-radius:10px;font-size:11.5px;color:#064e3b;
+  background:#050e0b;border:1px solid rgba(212,175,55,0.3);padding:8px 10px;
+  border-radius:10px;font-size:11.5px;color:#f3d27a;
   word-break:break-all;margin:6px 0;font-family:monospace;
 }
 
 .scanner-box{
-  background:#06281e;color:#fff;border-radius:16px;padding:12px;margin:10px 0;text-align:center;
+  background:#05130e;color:#fff;border:1px solid rgba(212,175,55,0.35);border-radius:16px;padding:12px;margin:10px 0;text-align:center;
 }
 #scanVideo{
   width:100%;max-height:240px;border-radius:12px;background:#000;object-fit:cover;
 }
 
 .admin-pay-box{
-  background:#ecfdf5;border:1.5px solid #10b981;border-radius:15px;padding:12px;margin:10px 0;
+  background:#071c15;border:1.5px solid rgba(212,175,55,0.35);border-radius:15px;padding:12px;margin:10px 0;
 }
 .fee-calc-box{
-  background:#d1fae5;border:1px solid #34d399;border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#064e3b;
+  background:#0b2a1f;border:1px solid rgba(212,175,55,0.4);border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#ecfdf5;
 }
 
 /* VISITOR LOGS STYLES */
 .vis-box{
-  background:#ecfdf5;border:1.5px solid #10b981;border-radius:15px;padding:12px;margin:12px 0;
+  background:#071c15;border:1.5px solid rgba(212,175,55,0.35);border-radius:15px;padding:12px;margin:12px 0;
 }
 .vis-mini-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;
 }
 .vis-mini{
-  background:#fff;border:1px solid #a7f3d0;border-radius:11px;padding:8px 6px;text-align:center;
+  background:#05110d;border:1px solid rgba(212,175,55,0.28);border-radius:11px;padding:8px 6px;text-align:center;
 }
-.vis-mini b{display:block;font-size:14px;color:#059669}
-.vis-mini span{font-size:10.5px;color:#065f46;font-weight:700}
+.vis-mini b{display:block;font-size:14px;color:#f3d27a}
+.vis-mini span{font-size:10.5px;color:#a7f3d0;font-weight:700}
 .vis-card{
-  background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px;
+  background:#0a1d16;border:1px solid rgba(212,175,55,0.22);border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px;
+}
+
+/* OPTION 2: CUSTOMER SCREEN (#detail) — WHITE + MINT GREEN, BIG TEXT & BUTTONS */
+#detail .card{
+  background:var(--mint-bg);
+  color:var(--mint-text);
+  border:2px solid var(--mint-border);
+  box-shadow:0 16px 36px rgba(0,0,0,0.42);
+}
+#detail .logo{
+  background:linear-gradient(135deg,#d1fae5,#a7f3d0);
+  border:1.5px solid #34d399;
+}
+#detail #dn{
+  font-size:22px !important;
+  color:#064e3b;
+}
+#detail .small{
+  font-size:13.5px;
+  line-height:1.5;
+  color:#0f3d2e;
+}
+#detail .badge{
+  background:#d1fae5;
+  color:#065f46;
+  border:1px solid #6ee7b7;
+  font-size:12px;
+}
+#detail input,#detail select{
+  background:var(--mint-card);
+  color:var(--mint-text);
+  border:1.5px solid #6ee7b7;
+  font-size:16px;
+  padding:14px 15px;
+  border-radius:14px;
+}
+#detail input::placeholder{color:#4b7565}
+#detail input:focus,#detail select:focus{
+  border-color:#059669;
+  box-shadow:0 0 0 4px rgba(16,185,129,0.22);
+}
+#detail .prod-card{
+  background:var(--mint-card);
+  border:1.5px solid var(--mint-border);
+  color:var(--mint-text);
+  padding:13px;
+}
+#detail .prod-card b{
+  font-size:17px !important;
+  color:#062e20;
+}
+#detail .unit-tag{
+  background:#d1fae5;
+  color:#065f46;
+  font-size:12.5px;
+}
+#detail .price{
+  font-size:18px;
+  color:#047857;
+}
+#detail .cart-box{
+  background:#e6f7ee;
+  border:2px dashed #059669;
+  color:#064e3b;
+  font-size:15.5px;
+  padding:15px;
+}
+#detail button{
+  min-height:54px;
+  font-size:16.5px;
+  font-weight:800;
+  border-radius:15px;
+  background:linear-gradient(135deg,#059669,#10b981);
+  color:#ffffff;
+  box-shadow:0 8px 20px rgba(5,150,105,0.28);
+}
+#detail button.b{
+  min-height:44px;
+  font-size:14px;
+  background:#064e3b;
+  color:#ecfdf5;
+  border:none;
 }
 
 /* DUAL-MODE CHAT WIDGET */
@@ -390,8 +486,9 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   border-radius:999px;
   font-size:13px;
   font-weight:800;
-  background:linear-gradient(135deg,#059669,#10b981);
-  box-shadow:0 10px 24px rgba(5,150,105,0.45);
+  background:linear-gradient(135deg,#f3d27a,#d4af37);
+  color:#06120d;
+  box-shadow:0 10px 24px rgba(212,175,55,0.4);
 }
 .chat-panel{
   position:fixed;
@@ -399,17 +496,17 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   bottom:68px;
   width:min(360px, calc(100vw - 24px));
   max-height:72vh;
-  background:#fff;
+  background:#f0fdf4;
   border:1.5px solid #34d399;
   border-radius:20px;
-  box-shadow:0 20px 44px rgba(0,0,0,0.45);
+  box-shadow:0 20px 44px rgba(0,0,0,0.55);
   z-index:50;
   display:flex;
   flex-direction:column;
   overflow:hidden;
 }
 .chat-head{
-  background:linear-gradient(135deg,#064e3b,#059669);
+  background:linear-gradient(135deg,#062b20,#059669);
   color:#ecfdf5;
   padding:11px 13px;
   display:flex;
@@ -475,30 +572,33 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   margin:0;
   padding:9px 11px;
   font-size:13px;
+  background:#fff;
+  color:#0f172a;
+  border:1.5px solid #a7f3d0;
 }
 
 .hidden{display:none !important}
 .top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:6px}
 .pill{
-  flex:1;text-align:center;background:#ecfdf5;border:1.5px solid #a7f3d0;
-  padding:10px 6px;border-radius:14px;font-size:12px;font-weight:800;color:#064e3b;
+  flex:1;text-align:center;background:#071c15;border:1.5px solid rgba(212,175,55,0.35);
+  padding:10px 6px;border-radius:14px;font-size:12px;font-weight:800;color:#f3d27a;
 }
 .robot{
-  display:flex;gap:10px;align-items:center;background:#ecfdf5;
-  border:1.5px solid #6ee7b7;padding:11px;border-radius:13px;margin:7px 0;color:#064e3b;
+  display:flex;gap:10px;align-items:center;background:#071c15;
+  border:1.5px solid rgba(212,175,55,0.4);padding:11px;border-radius:13px;margin:7px 0;color:#ecfdf5;
 }
-.robot input{width:20px;height:20px;margin:0;accent-color:#059669}
+.robot input{width:20px;height:20px;margin:0;accent-color:#d4af37}
 
 .cart-box{
-  background:linear-gradient(135deg,#ecfdf5,#f0fdfa);
-  border:1.5px dashed #10b981;padding:13px;border-radius:15px;margin-top:12px;
+  background:#071c15;
+  border:1.5px dashed rgba(212,175,55,0.45);padding:13px;border-radius:15px;margin-top:12px;
 }
 
 .toast{
   position:fixed;bottom:20px;left:50%;
   transform:translateX(-50%) translateY(90px);
-  background:#064e3b;color:#ecfdf5;padding:11px 20px;border-radius:30px;
-  font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  background:#062b20;color:#f3d27a;border:1px solid rgba(212,175,55,0.45);padding:11px 20px;border-radius:30px;
+  font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,0.45);
   z-index:99;opacity:0;transition:all 0.3s ease;pointer-events:none;white-space:nowrap;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -543,7 +643,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <!-- MAIN PORTAL (QR SCANNER + DUKANDAAR & ADMIN LOGIN) -->
   <div id="login">
     <div class="hero-banner">
-      <span style="font-size:11px;background:rgba(16,185,129,0.22);border:1px solid rgba(52,211,153,0.35);padding:3px 9px;border-radius:20px;font-weight:700">⚡ CLOUD QR STOREFRONT & WHATSAPP ORDERS</span>
+      <span style="font-size:11px;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.4);padding:3px 9px;border-radius:20px;font-weight:700;color:#f3d27a">⚡ CLOUD QR STOREFRONT & WHATSAPP ORDERS</span>
       <h2 style="margin:8px 0 4px;font-size:20px">Apni Dukaan Ka QR Lagayein!</h2>
       <p style="margin:0;font-size:12.5px;color:#d1fae5">Customer QR scan karke page save karein aur ghar baithe WhatsApp par order dein.</p>
       <div class="hero-stats">
@@ -554,11 +654,11 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     </div>
 
     <!-- MAIN PAGE QR SCANNER FOR CUSTOMERS -->
-    <div class="card" style="background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border:1.5px solid #34d399">
+    <div class="card" style="background:linear-gradient(135deg,#09241a,#071610);border:1.5px solid rgba(212,175,55,0.4)">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
         <div>
-          <b style="font-size:15px;color:#065f46">📷 Customer Hain? Dukaan QR Scan Karein</b>
-          <div class="small" style="color:#047857">Dukaan par laga QR code scan karein ya dukaan link/ID paste karein</div>
+          <b style="font-size:15px;color:#f3d27a">📷 Customer Hain? Dukaan QR Scan Karein</b>
+          <div class="small" style="color:#a7f3d0">Dukaan par laga QR code scan karein ya dukaan link/ID paste karein</div>
         </div>
         <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
       </div>
@@ -606,7 +706,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <span class="badge" style="font-size:11px">📲 Direct WhatsApp Order</span>
     </div>
     <div class="card">
-      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #d1fae5">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #bfe8d1">
         <div class="logo" id="dl">🏪</div>
         <div style="flex:1">
           <b id="dn" style="font-size:19px"></b>
@@ -615,7 +715,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
-      <div class="small" style="background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;padding:8px 11px;border-radius:11px;margin-bottom:8px">
+      <div class="small" style="background:#e6f7ee;border:1px solid #6ee7b7;color:#065f46;padding:10px 12px;border-radius:12px;margin-bottom:8px">
         🔖 <b>Page Save Karein:</b> Is page ko browser mein Bookmark / Save kar lein taake ghar baithe jab bhi zaroorat ho order de sakein!
       </div>
 
@@ -651,7 +751,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     </div>
 
     <div id="create" class="card">
-      <h3 style="margin:0 0 6px">🏪 Apni Digital Dukaan Banayein 🚀</h3>
+      <h3 style="margin:0 0 6px;color:#f3d27a">🏪 Apni Digital Dukaan Banayein 🚀</h3>
       <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear / City Pharmacy)">
       <input id="st" placeholder="Category (e.g. Pharmacy, Grocery, Shoes)">
       <input id="sa" placeholder="Area / Real Dukaan Address (e.g. Walton Road, Lahore)">
@@ -671,13 +771,13 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
       <!-- DUKANDAAR QR CODE & LINK -->
       <div class="share-box">
-        <b style="font-size:14px;color:#065f46">📱 Real Dukaan Ka QR Code & Link:</b>
-        <div class="small" style="color:#047857">Is QR code ko dukaan par lagayein — customer scan karke page save karega aur ghar se order dega!</div>
+        <b style="font-size:14px;color:#f3d27a">📱 Real Dukaan Ka QR Code & Link:</b>
+        <div class="small" style="color:#a7f3d0">Is QR code ko dukaan par lagayein — customer scan karke page save karega aur ghar se order dega!</div>
 
         <div class="qr-wrap">
           <img id="qrImg" class="qr-img" src="" alt="Dukaan QR Code">
           <div style="font-weight:800;font-size:14px;color:#064e3b;margin-top:6px" id="qrShopTitle"></div>
-          <div class="small">Scan karke page save karein</div>
+          <div class="small" style="color:#047857">Scan karke page save karein</div>
         </div>
 
         <div class="link-text" id="shopLinkBox"></div>
@@ -689,7 +789,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
 
       <!-- ADD PRODUCT WITH UNIT/DETAIL & PICTURE -->
-      <h3 style="margin:14px 0 6px">➕ Naya Product Add Karein</h3>
+      <h3 style="margin:14px 0 6px;color:#f3d27a">➕ Naya Product Add Karein</h3>
       <input id="pn" placeholder="Product ka Naam (e.g. Panadol / Basmati Rice)">
       <div class="row">
         <input id="pu" placeholder="Detail / Unit (e.g. 500mg, 100ml, 1kg, 250g)">
@@ -708,7 +808,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <input id="pp" placeholder="Price Rs (e.g. 350)" type="number">
 
       <div class="img-upload-box" onclick="$('pimg').click()">
-        <div style="font-weight:700;color:#059669;font-size:13.5px">📸 Product ki Tasveer Lagayein (Tap Karein)</div>
+        <div style="font-weight:700;color:#f3d27a;font-size:13.5px">📸 Product ki Tasveer Lagayein (Tap Karein)</div>
         <div class="small">Gallery ya Camera se photo select karein</div>
         <input type="file" id="pimg" accept="image/*" class="hidden" onchange="handleImg(this)">
         <img id="imgPrev" class="preview-thumb hidden" alt="Preview">
@@ -716,14 +816,14 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
       <button onclick="addP()">✅ Product Save Karein</button>
 
-      <h3 style="margin:14px 0 6px">🛍️ Mere Products</h3>
+      <h3 style="margin:14px 0 6px;color:#f3d27a">🛍️ Mere Products</h3>
       <div id="myP"></div>
 
-      <h3 style="margin:14px 0 6px">📦 Aaye Hue Orders</h3>
+      <h3 style="margin:14px 0 6px;color:#f3d27a">📦 Aaye Hue Orders</h3>
       <div id="myO"></div>
 
       <!-- AUTHENTIC SUBSCRIPTION & JAMA SECTION -->
-      <h3 style="margin:14px 0 6px">💳 Subscription Jama Karwayein (Rs 500 + Har 50 Products Par +Rs 200)</h3>
+      <h3 style="margin:14px 0 6px;color:#f3d27a">💳 Subscription Jama Karwayein (Rs 500 + Har 50 Products Par +Rs 200)</h3>
       <div id="adminPayDisplay" class="admin-pay-box">
         <div class="small">Admin account details load ho rahi hain...</div>
       </div>
@@ -741,7 +841,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <!-- ADMIN PANEL -->
   <div id="adm" class="hidden">
     <div class="top">
-      <h2 style="margin:0;font-size:18px">👑 Admin Dashboard</h2>
+      <h2 style="margin:0;font-size:18px;color:#f3d27a">👑 Admin Dashboard</h2>
       <div style="display:flex;gap:6px">
         <button style="width:auto;padding:7px 10px" onclick="changePin()">🔑 PIN</button>
         <button style="width:auto;padding:7px 10px" class="b" onclick="out()">Logout</button>
@@ -749,15 +849,15 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     </div>
     <div class="card">
       <div class="row" style="margin-bottom:8px">
-        <div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#059669">0</span></div>
-        <div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#16a34a">0</span></div>
-        <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#0d9488">0</span></div>
+        <div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#34d399">0</span></div>
+        <div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#34d399">0</span></div>
+        <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#f3d27a">0</span></div>
       </div>
 
       <!-- ONE-TIME ADMIN ACCOUNT SETUP -->
       <div class="admin-pay-box">
-        <b style="font-size:14px;color:#065f46">🏦 Admin Payment Account (Ek Dafa Save Karein)</b>
-        <div class="small" style="color:#047857;margin-bottom:6px">Base Fee Rs 500 + har 50 products par Rs 200 ke saath dukandaaron ko yeh account dikhega:</div>
+        <b style="font-size:14px;color:#f3d27a">🏦 Admin Payment Account (Ek Dafa Save Karein)</b>
+        <div class="small" style="color:#a7f3d0;margin-bottom:6px">Base Fee Rs 500 + har 50 products par Rs 200 ke saath dukandaaron ko yeh account dikhega:</div>
         <input id="admBank" placeholder="Bank / Wallet (e.g. JazzCash / Easypaisa / Meezan Bank)">
         <input id="admTitle" placeholder="Account Title (e.g. Rizwan Ul Hassan)">
         <input id="admAccNo" placeholder="Account / Mobile / IBAN Number">
@@ -769,8 +869,8 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <div class="vis-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
-            <b style="font-size:14px;color:#065f46">👀 Website Visitor Logs (Kahan Se Aaya?)</b>
-            <div class="small" style="color:#047857">Anonymous visitor ka naam/number browser nahi deta; waqt, shehar, source, device aur page show hotay hain.</div>
+            <b style="font-size:14px;color:#f3d27a">👀 Website Visitor Logs (Kahan Se Aaya?)</b>
+            <div class="small" style="color:#a7f3d0">Anonymous visitor ka naam/number browser nahi deta; waqt, shehar, source, device aur page show hotay hain.</div>
           </div>
           <button class="r sm" onclick="clearVisitorLogs()">🗑️ Clear Logs</button>
         </div>
@@ -787,7 +887,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
       <input id="aq" placeholder="🔍 Search Dukaan..." oninput="admin()">
       <div id="alist"></div>
-      <h3>💰 Jama Shuda Payments (Confirm / Approve)</h3>
+      <h3 style="color:#f3d27a">💰 Jama Shuda Payments (Confirm / Approve)</h3>
       <div id="preq"></div>
     </div>
   </div>
@@ -1077,7 +1177,7 @@ function renderVisitorLogs(){
       <div class="small" style="margin-top:3px">
         🌐 <b>Source:</b> ${esc(x.source||'Direct')} • 📄 <b>Page:</b> ${esc(x.page||'Home')}
       </div>
-      <div class="small" style="color:#64748b;margin-top:2px">
+      <div class="small" style="color:#94a3b8;margin-top:2px">
         📱 ${esc(x.device||'')} • 🕒 ${esc(x.time||'')} • <span style="font-family:monospace">${esc(x.visitorId||'')}</span>
       </div>
     </div>`;
@@ -1722,19 +1822,19 @@ async function myShop(){
   let accHtml = `<div class="fee-calc-box">
     <b>📊 Aap Ki Jama Karwane Wali Raqam: Rs ${feeInfo.total}</b><br>
     <span>Products: <b>${feeInfo.count}</b> | Base Charge: <b>Rs ${feeInfo.base}</b> | Extra (50+ slabs): <b>Rs ${feeInfo.addon}</b></span>
-    ${ADM_ACC && (ADM_ACC.bank || ADM_ACC.accNo) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #10b981;color:#064e3b">
+    ${ADM_ACC && (ADM_ACC.bank || ADM_ACC.accNo) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(212,175,55,0.4);color:#ecfdf5">
       <b>🏦 Admin Account (${esc(ADM_ACC.bank)}):</b><br>
       • <b>Title:</b> ${esc(ADM_ACC.title)}<br>
       • <b>Account / No:</b> <b>${esc(ADM_ACC.accNo)}</b>
       ${ADM_ACC.fee ? `<div class="small" style="margin-top:3px">${esc(ADM_ACC.fee)}</div>` : ''}
-    </div>` : `<div class="small" style="color:#065f46;margin-top:6px">Admin account details abhi save nahi huin.</div>`}
+    </div>` : `<div class="small" style="color:#a7f3d0;margin-top:6px">Admin account details abhi save nahi huin.</div>`}
   </div>`;
   $('adminPayDisplay').innerHTML = accHtml;
 
   $('myP').innerHTML=(my.items||[]).map((p,i)=>{
     let thumb = p.img
       ? `<img src="${p.img}" style="width:46px;height:46px;border-radius:10px;object-fit:cover">`
-      : `<div style="width:46px;height:46px;border-radius:10px;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:20px">🛍️</div>`;
+      : `<div style="width:46px;height:46px;border-radius:10px;background:#0d261d;display:flex;align-items:center;justify-content:center;font-size:20px">🛍️</div>`;
     let unitHtml = p.u ? `<span class="unit-tag">${esc(p.u)}</span>` : '';
     return `<div class="prod-card" style="padding:8px">
       ${thumb}
@@ -1748,11 +1848,11 @@ async function myShop(){
     ? Object.values(cloudOrders)
     : JSON.parse(localStorage.getItem('o'+my.id)||'[]');
 
-  $('myO').innerHTML=o.map(x=>`<div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.no||'ORDER')}</b> • <b>${esc(x.c)}</b> (${esc(x.ph||'')}) — Rs ${x.t} <span class="badge">${esc(x.p)}</span><div class="small">${esc(x.addr||'')}</div></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
+  $('myO').innerHTML=o.map(x=>`<div style="background:#071711;border:1px solid rgba(212,175,55,0.25);padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.no||'ORDER')}</b> • <b>${esc(x.c)}</b> (${esc(x.ph||'')}) — Rs ${x.t} <span class="badge">${esc(x.p)}</span><div class="small">${esc(x.addr||'')}</div></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
 
   const mineReqs = P.filter(x=>Number(x.shopId)===Number(my.id));
   $('myPayHistory').innerHTML = mineReqs.map(x=>`
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:8px 10px;border-radius:11px;margin:5px 0;font-size:12px">
+    <div style="background:#071711;border:1px solid rgba(212,175,55,0.25);padding:8px 10px;border-radius:11px;margin:5px 0;font-size:12px">
       <b>Rs ${esc(x.amount||feeInfo.total)}</b> • ${esc(x.method)} • TID: <b>${esc(x.tid)}</b> — <span class="badge">${esc(x.status)}</span>
     </div>
   `).join('');
@@ -1833,7 +1933,7 @@ function admin(){
   $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>{
     const f = calcSubscriptionFee((s.items||[]).length);
     return `
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:6px">
+    <div style="background:#071711;border:1px solid rgba(212,175,55,0.28);padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:6px">
       <div>
         <b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span>
         <div class="small">${esc(s.owner)} • ${esc(s.phone)} • ${f.count} Prods (Due: <b>Rs ${f.total}</b>)</div>
@@ -1847,7 +1947,7 @@ function admin(){
   }).join('')||'<p class="small">Koi dukaan nahi</p>';
 
   $('preq').innerHTML=P.map(p=>`
-    <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <div style="background:#071c15;border:1px solid rgba(212,175,55,0.32);padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div>
         <b>${esc(p.shopName)}</b> — <span class="badge">Rs ${esc(p.amount||'500')}</span> (${esc(p.method)})
         <div class="small">TID: <b>${esc(p.tid)}</b> • Prods: ${esc(p.prodCount||0)} • <b>${p.status}</b></div>
