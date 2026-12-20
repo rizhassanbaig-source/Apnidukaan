@@ -116,6 +116,49 @@ body{
   margin-top:3px;
 }
 
+/* LOGIN / SIGN-IN STAR & VORTEX BURST */
+.login-burst-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:85;
+  overflow:hidden;
+}
+.burst-ring{
+  position:fixed;
+  left:50%;
+  top:50%;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  border:2px solid rgba(243,210,122,0.9);
+  box-shadow:0 0 28px rgba(212,175,55,0.75), inset 0 0 24px rgba(52,211,153,0.45);
+  transform:translate(-50%,-50%) scale(0.2);
+  animation:burstRingAnim 0.95s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes burstRingAnim{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(0.2) rotate(0deg)}
+  60%{opacity:0.95;transform:translate(-50%,-50%) scale(4.8) rotate(130deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(7.5) rotate(220deg)}
+}
+.burst-star{
+  position:fixed;
+  left:50%;
+  top:50%;
+  color:#f3d27a;
+  text-shadow:0 0 12px rgba(243,210,122,0.95), 0 0 22px rgba(52,211,153,0.75);
+  transform:translate(-50%,-50%) scale(0.3);
+  animation:burstStarFly var(--dur,1s) cubic-bezier(0.16,1,0.3,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes burstStarFly{
+  0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(0.4) rotate(0deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,1.2)) rotate(var(--rot,240deg))}
+}
+@media (prefers-reduced-motion:reduce){
+  .login-burst-layer,.burst-ring,.burst-star{display:none !important}
+}
+
 header{
   background:linear-gradient(180deg,#091712,#050b08);
   border-bottom:1px solid rgba(212,175,55,0.35);
@@ -702,7 +745,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
 @media print{
   body{background:#fff !important}
-  .tech-grid,.bg-logo-layer,header,.no-print,.chat-fab,.chat-panel{display:none !important}
+  .tech-grid,.bg-logo-layer,.login-burst-layer,header,.no-print,.chat-fab,.chat-panel{display:none !important}
   .wrap{padding:0 !important;max-width:100% !important}
   .card,.share-box,.qr-wrap{box-shadow:none !important;border:1px solid #000 !important}
 }
@@ -719,6 +762,8 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     <div class="bg-brand-sub">QR • STORE • WHATSAPP</div>
   </div>
 </div>
+
+<div id="loginBurstLayer" class="login-burst-layer" aria-hidden="true"></div>
 
 <div id="toast" class="toast">✨ Ready!</div>
 
@@ -1131,6 +1176,41 @@ let activeChatMode = null;
 const $ = i => document.getElementById(i),
       esc = s => String(s||'').replace(/</g,'&lt;'),
       normPhone = ph => String(ph||'').replace(/\D/g,'');
+
+function triggerLoginBurst(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = $('loginBurstLayer');
+  if(!layer) return;
+  layer.innerHTML = '';
+
+  const ring = document.createElement('div');
+  ring.className = 'burst-ring';
+  layer.appendChild(ring);
+
+  const glyphs = ['✦','✧','★','✨','✵'];
+  const count = 26;
+  for(let i=0;i<count;i++){
+    const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.25 - 0.125);
+    const dist = 110 + Math.random() * 230;
+    const tx = Math.round(Math.cos(angle) * dist) + 'px';
+    const ty = Math.round(Math.sin(angle) * dist) + 'px';
+    const sc = (0.75 + Math.random() * 1.15).toFixed(2);
+    const rot = Math.round((Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 240)) + 'deg';
+    const dur = (0.75 + Math.random() * 0.55).toFixed(2) + 's';
+
+    const el = document.createElement('span');
+    el.className = 'burst-star';
+    el.innerText = glyphs[i % glyphs.length];
+    el.style.fontSize = (13 + Math.random() * 13) + 'px';
+    el.style.setProperty('--tx', tx);
+    el.style.setProperty('--ty', ty);
+    el.style.setProperty('--sc', sc);
+    el.style.setProperty('--rot', rot);
+    el.style.setProperty('--dur', dur);
+    layer.appendChild(el);
+  }
+  setTimeout(()=>{ if(layer) layer.innerHTML = ''; }, 1400);
+}
 
 function pickCat(label){
   if($('st')) $('st').value = label;
@@ -1779,6 +1859,7 @@ async function go(){
 
   localStorage.setItem('u',JSON.stringify(U));
   stopScanner();
+  triggerLoginBurst();
   notify('🎉 Khush Amdeed, '+n+'!');
   show();
 }
