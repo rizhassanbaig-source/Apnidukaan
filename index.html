@@ -134,7 +134,7 @@ body{
   border:2px solid rgba(243,210,122,0.9);
   box-shadow:0 0 28px rgba(212,175,55,0.75), inset 0 0 24px rgba(52,211,153,0.45);
   transform:translate(-50%,-50%) scale(0.2);
-  animation:burstRingAnim 0.95s cubic-bezier(0.16,1,0.3,1) forwards;
+  animation:burstRingAnim 1.75s cubic-bezier(0.16,1,0.3,1) forwards;
 }
 @keyframes burstRingAnim{
   0%{opacity:1;transform:translate(-50%,-50%) scale(0.2) rotate(0deg)}
@@ -148,7 +148,7 @@ body{
   color:#f3d27a;
   text-shadow:0 0 12px rgba(243,210,122,0.95), 0 0 22px rgba(52,211,153,0.75);
   transform:translate(-50%,-50%) scale(0.3);
-  animation:burstStarFly var(--dur,1s) cubic-bezier(0.16,1,0.3,1) forwards;
+  animation:burstStarFly var(--dur,1.6s) cubic-bezier(0.16,1,0.3,1) forwards;
   will-change:transform,opacity;
 }
 @keyframes burstStarFly{
@@ -1196,7 +1196,7 @@ function triggerLoginBurst(){
     const ty = Math.round(Math.sin(angle) * dist) + 'px';
     const sc = (0.75 + Math.random() * 1.15).toFixed(2);
     const rot = Math.round((Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 240)) + 'deg';
-    const dur = (0.75 + Math.random() * 0.55).toFixed(2) + 's';
+    const dur = (1.35 + Math.random() * 0.85).toFixed(2) + 's';
 
     const el = document.createElement('span');
     el.className = 'burst-star';
@@ -1209,7 +1209,7 @@ function triggerLoginBurst(){
     el.style.setProperty('--dur', dur);
     layer.appendChild(el);
   }
-  setTimeout(()=>{ if(layer) layer.innerHTML = ''; }, 1400);
+  setTimeout(()=>{ if(layer) layer.innerHTML = ''; }, 2400);
 }
 
 function pickCat(label){
@@ -1861,7 +1861,7 @@ async function go(){
   stopScanner();
   triggerLoginBurst();
   notify('🎉 Khush Amdeed, '+n+'!');
-  show();
+  setTimeout(()=>{ show(); }, 450);
 }
 
 function out(){localStorage.removeItem('u');location.reload()}
