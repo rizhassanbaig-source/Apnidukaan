@@ -16,221 +16,128 @@
 <meta name="twitter:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
 <meta name="twitter:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#059669">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:rgba(212,175,55,0.22)}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:rgba(5,150,105,0.18)}
 
 :root{
   --primary:#059669;
+  --primary-dark:#047857;
   --accent:#10b981;
-  --gold:#d4af37;
-  --gold-light:#f3d27a;
-  --dark-bg:#060c09;
-  --green-dark:#082d22;
-  --card-bg:#0b1914;
-  --mint-bg:#f2fbf6;
+  --mint-bg:#f3fbf7;
+  --mint-soft:#e6f6ee;
   --mint-card:#ffffff;
-  --mint-border:#bfe8d1;
+  --mint-border:#c6ebd9;
   --mint-text:#062e20;
+  --muted:#4b6b5e;
+  --glass:rgba(255,255,255,0.82);
+  --glass-border:rgba(5,150,105,0.22);
 }
 
 body{
   margin:0;
   min-height:100vh;
-  color:#ecfdf5;
+  color:var(--mint-text);
   overflow-x:hidden;
-  background:var(--dark-bg);
-  background-image:
-    radial-gradient(at 15% 0%, rgba(212,175,55,0.16) 0px, transparent 50%),
-    radial-gradient(at 88% 0%, rgba(16,185,129,0.22) 0px, transparent 55%),
-    radial-gradient(at 50% 100%, rgba(8,45,34,0.88) 0px, transparent 65%);
-}
-
-.tech-grid{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  background-size:36px 36px;
-  background-image:
-    linear-gradient(to right, rgba(212,175,55,0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(167,243,208,0.04) 1px, transparent 1px);
-  animation:gridMove 20s linear infinite;
-}
-@keyframes gridMove{
-  0%{background-position:0 0}
-  100%{background-position:36px 36px}
-}
-
-.bg-logo-layer{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  user-select:none;
-}
-.bg-logo-emblem{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  transform:rotate(-14deg);
-  opacity:0.1;
-  filter:drop-shadow(0 0 28px rgba(212,175,55,0.35));
-}
-.bg-monogram{
-  width:150px;
-  height:150px;
-  border-radius:42px;
-  border:3px solid rgba(212,175,55,0.55);
-  background:linear-gradient(135deg,rgba(8,45,34,0.65),rgba(212,175,55,0.22));
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:62px;
-  font-weight:900;
-  letter-spacing:-3px;
-  color:#f3d27a;
-  box-shadow:inset 0 0 30px rgba(255,255,255,0.1);
-}
-.bg-brand-word{
-  margin-top:12px;
-  font-size:34px;
-  font-weight:900;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  background:linear-gradient(90deg,#f3d27a,#d4af37,#6ee7b7);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.bg-brand-sub{
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:5px;
-  color:#f3d27a;
-  text-transform:uppercase;
-  margin-top:3px;
-}
-
-/* LOGIN / SIGN-IN STAR & VORTEX BURST */
-.login-burst-layer{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:85;
-  overflow:hidden;
-}
-.burst-ring{
-  position:fixed;
-  left:50%;
-  top:50%;
-  width:60px;
-  height:60px;
-  border-radius:50%;
-  border:2px solid rgba(243,210,122,0.9);
-  box-shadow:0 0 28px rgba(212,175,55,0.75), inset 0 0 24px rgba(52,211,153,0.45);
-  transform:translate(-50%,-50%) scale(0.2);
-  animation:burstRingAnim 1.75s cubic-bezier(0.16,1,0.3,1) forwards;
-}
-@keyframes burstRingAnim{
-  0%{opacity:1;transform:translate(-50%,-50%) scale(0.2) rotate(0deg)}
-  60%{opacity:0.95;transform:translate(-50%,-50%) scale(4.8) rotate(130deg)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(7.5) rotate(220deg)}
-}
-.burst-star{
-  position:fixed;
-  left:50%;
-  top:50%;
-  color:#f3d27a;
-  text-shadow:0 0 12px rgba(243,210,122,0.95), 0 0 22px rgba(52,211,153,0.75);
-  transform:translate(-50%,-50%) scale(0.3);
-  animation:burstStarFly var(--dur,1.6s) cubic-bezier(0.16,1,0.3,1) forwards;
-  will-change:transform,opacity;
-}
-@keyframes burstStarFly{
-  0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(0.4) rotate(0deg)}
-  100%{opacity:0;transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,1.2)) rotate(var(--rot,240deg))}
-}
-@media (prefers-reduced-motion:reduce){
-  .login-burst-layer,.burst-ring,.burst-star{display:none !important}
+  background:
+    radial-gradient(at 10% 0%, rgba(16,185,129,0.14) 0px, transparent 48%),
+    radial-gradient(at 92% 6%, rgba(5,150,105,0.12) 0px, transparent 52%),
+    linear-gradient(180deg,#f5fcf8 0%,#eaf7f0 100%);
 }
 
 header{
-  background:linear-gradient(180deg,#091712,#050b08);
-  border-bottom:1px solid rgba(212,175,55,0.35);
-  color:#fff;
-  padding:14px 16px;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--mint-border);
+  padding:12px 16px;
   position:sticky;
   top:0;
   z-index:30;
-  box-shadow:0 8px 30px rgba(0,0,0,0.55);
+  box-shadow:0 4px 20px rgba(6,78,59,0.06);
 }
 .head-inner{
-  max-width:540px;
+  max-width:560px;
   margin:auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:8px;
 }
-.brand-box{display:flex;align-items:center;gap:11px}
+.brand-box{display:flex;align-items:center;gap:10px}
 .brand-logo{
-  width:46px;height:46px;
-  background:linear-gradient(135deg,#082d22,#d4af37);
-  color:#06120d;
-  border:1px solid rgba(243,210,122,0.55);
-  border-radius:14px;
+  width:42px;height:42px;
+  background:linear-gradient(135deg,#059669,#10b981);
+  color:#fff;
+  border-radius:13px;
   display:flex;align-items:center;justify-content:center;
-  font-size:20px;font-weight:900;
-  box-shadow:0 0 20px rgba(212,175,55,0.35);
+  font-size:18px;font-weight:900;
+  box-shadow:0 6px 16px rgba(5,150,105,0.24);
 }
-header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:7px}
+header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:6px;color:#064e3b}
 .ver-pill{
   font-size:10px;
-  background:linear-gradient(135deg,#f3d27a,#d4af37);
-  color:#06120d;
+  background:#d1fae5;
+  color:#047857;
   padding:2px 8px;
   border-radius:20px;
   font-weight:900;
 }
+.head-actions{display:flex;align-items:center;gap:6px}
 .live-dot{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(212,175,55,0.14);
-  border:1px solid rgba(212,175,55,0.45);
-  color:#f3d27a;
-  padding:5px 10px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:5px;
+  background:#ecfdf5;
+  border:1px solid #a7f3d0;
+  color:#047857;
+  padding:5px 9px;border-radius:20px;
   font-size:11px;font-weight:800;
 }
 .pulse{
   width:7px;height:7px;border-radius:50%;
-  background:#34d399;
+  background:#10b981;
   animation:pulseRing 1.6s infinite;
 }
 @keyframes pulseRing{
-  0%{box-shadow:0 0 0 0 rgba(52,211,153,0.8)}
-  70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}
-  100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,0.75)}
+  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
+
+/* GLASS SIDEBAR DRAWER */
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(6,46,32,0.34);
+  backdrop-filter:blur(4px);z-index:65;
+}
+.glass-drawer{
+  position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);
+  background:rgba(255,255,255,0.86);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-right:1px solid var(--glass-border);
+  box-shadow:14px 0 38px rgba(6,78,59,0.16);
+  z-index:70;padding:18px 14px;display:flex;flex-direction:column;gap:8px;
+}
+.drawer-item{
+  width:100%;text-align:left;padding:11px 13px;border-radius:13px;
+  background:rgba(230,246,238,0.85);color:#064e3b;border:1px solid var(--mint-border);
+  font-weight:800;font-size:13.5px;margin:0;box-shadow:none;
 }
 
 .wrap{
-  max-width:540px;
+  max-width:560px;
   margin:auto;
-  padding:12px 10px 92px;
+  padding:12px 12px 98px;
   position:relative;
   z-index:20;
 }
 
 .hero-banner{
-  background:linear-gradient(145deg,#0b3226,#06130e 78%);
-  border:1px solid rgba(212,175,55,0.38);
+  background:linear-gradient(135deg,#065f46 0%,#059669 65%,#10b981 100%);
   border-radius:22px;
   padding:18px;
   color:#fff;
   margin-bottom:12px;
-  animation:fadeUp 0.5s ease;
+  box-shadow:0 12px 28px rgba(5,150,105,0.22);
 }
 .hero-stats{
   display:grid;
@@ -239,513 +146,286 @@ header h1{margin:0;font-size:20px;font-weight:800;display:flex;align-items:cente
   margin-top:14px;
 }
 .h-stat{
-  background:rgba(5,12,9,0.82);
-  border:1px solid rgba(212,175,55,0.28);
+  background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.28);
   border-radius:14px;
   padding:9px 6px;
   text-align:center;
 }
-.h-stat b{display:block;font-size:15px;color:#f3d27a}
+.h-stat b{display:block;font-size:15px;color:#fff}
 .h-stat span{font-size:10.5px;color:#d1fae5}
 
-/* 20 REAL-IMAGE CATEGORIES SHOWCASE */
+/* 20 CATEGORIES SHOWCASE */
 .cat-showcase{
-  background:linear-gradient(145deg,#091f18,#06120d);
-  border:1px solid rgba(212,175,55,0.34);
+  background:var(--mint-card);
+  border:1.5px solid var(--mint-border);
   border-radius:20px;
   padding:13px;
   margin:10px 0 12px;
-  box-shadow:0 12px 28px rgba(0,0,0,0.42);
+  box-shadow:0 8px 24px rgba(6,78,59,0.06);
 }
 .cat-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:10px;
-  flex-wrap:wrap;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;
 }
-.cat-head b{font-size:14px;color:#f3d27a}
-.cat-head span{font-size:11px;color:#a7f3d0}
-.cat-toggle{
-  width:auto;
-  margin:0;
-  padding:5px 10px;
-  font-size:11px;
-  border-radius:999px;
-}
+.cat-head b{font-size:14px;color:#064e3b}
+.cat-head span{font-size:11px;color:var(--muted)}
+.cat-toggle{width:auto;margin:0;padding:5px 11px;font-size:11px;border-radius:999px}
 .cat-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  max-height:278px;
-  overflow-y:auto;
-  padding-right:2px;
-  transition:max-height 0.25s ease;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  max-height:278px;overflow-y:auto;padding-right:2px;
 }
-.cat-grid.expanded{
-  max-height:none;
-  overflow-y:visible;
-}
+.cat-grid.expanded{max-height:none;overflow-y:visible}
 .cat-tile{
-  background:#071711;
-  border:1px solid rgba(212,175,55,0.25);
-  border-radius:14px;
-  padding:5px;
-  text-align:center;
-  cursor:pointer;
-  transition:transform 0.18s ease, border-color 0.18s ease;
-  user-select:none;
-  overflow:hidden;
+  background:var(--mint-bg);border:1px solid var(--mint-border);border-radius:14px;
+  padding:5px;text-align:center;cursor:pointer;user-select:none;overflow:hidden;
 }
-.cat-tile:hover,.cat-tile:active{
-  border-color:#f3d27a;
-  transform:translateY(-2px);
-}
-.cat-photo{
-  width:100%;
-  aspect-ratio:1 / 1;
-  border-radius:10px;
-  object-fit:cover;
-  display:block;
-  background:#0d261d;
-  border:1px solid rgba(212,175,55,0.25);
-}
+.cat-photo{width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;display:block;background:#d1fae5}
 .cat-art{
-  width:100%;
-  aspect-ratio:1 / 1;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:24px;
-  background:linear-gradient(135deg,#0d2e23,#123e30);
-  border:1px solid rgba(212,175,55,0.32);
+  width:100%;aspect-ratio:1/1;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:24px;background:#d1fae5;
 }
-.cat-name{
-  display:block;
-  font-size:10.5px;
-  font-weight:800;
-  color:#ecfdf5;
-  line-height:1.2;
-  margin-top:5px;
-}
-
-.role-tabs{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:8px;
-  background:#06120d;
-  border:1px solid rgba(212,175,55,0.35);
-  padding:5px;
-  border-radius:14px;
-  margin:10px 0;
-  position:relative;
-  z-index:25;
-}
-.r-tab{
-  text-align:center;
-  padding:12px 8px;
-  border-radius:11px;
-  font-size:13.5px;
-  font-weight:800;
-  color:#d1fae5;
-  cursor:pointer;
-  transition:all 0.2s ease;
-  user-select:none;
-  touch-action:manipulation;
-}
-.r-tab.active{
-  background:linear-gradient(135deg,#d4af37,#b48b1e);
-  color:#06120d;
-  box-shadow:0 4px 14px rgba(212,175,55,0.35);
-}
+.cat-name{display:block;font-size:10.5px;font-weight:800;color:#064e3b;line-height:1.2;margin-top:5px}
 
 .card{
-  background:var(--card-bg);
-  color:#ecfdf5;
-  border:1px solid rgba(212,175,55,0.3);
+  background:var(--mint-card);
+  color:var(--mint-text);
+  border:1.5px solid var(--mint-border);
   border-radius:22px;
-  padding:18px;
+  padding:16px;
   margin:12px 0;
-  box-shadow:0 16px 36px rgba(0,0,0,0.52);
-  animation:fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+  box-shadow:0 10px 28px rgba(6,78,59,0.06);
   position:relative;
   z-index:20;
 }
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(22px)}
-  to{opacity:1;transform:translateY(0)}
-}
 
-input,select{
+input,select,textarea{
   width:100%;
   padding:12px 13px;
-  border:1.5px solid rgba(212,175,55,0.32);
+  border:1.5px solid var(--mint-border);
   border-radius:13px;
   margin:6px 0;
   font-size:14.5px;
-  background:#07140f;
-  color:#f8fafc;
-  transition:all 0.2s;
+  background:#f9fefb;
+  color:var(--mint-text);
   outline:none;
 }
-input::placeholder{color:#94a3b8}
+input::placeholder{color:#6b8f80}
 input:focus,select:focus{
-  border-color:#d4af37;
-  box-shadow:0 0 0 4px rgba(212,175,55,0.18);
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(16,185,129,0.16);
+  background:#fff;
 }
 
 button{
   width:100%;
-  padding:13px;
+  padding:12px 14px;
   border:0;
   border-radius:13px;
   font-weight:800;
-  font-size:14.5px;
+  font-size:14px;
   cursor:pointer;
   margin:6px 0;
-  color:#06120d;
-  background:linear-gradient(135deg,#f3d27a,#d4af37);
-  box-shadow:0 6px 18px rgba(212,175,55,0.26);
-  transition:transform 0.15s ease;
+  color:#fff;
+  background:linear-gradient(135deg,#059669,#10b981);
+  box-shadow:0 6px 16px rgba(5,150,105,0.22);
+  transition:transform 0.14s ease;
   touch-action:manipulation;
 }
 button:active{transform:scale(0.97)}
-button.b{background:#0d261d;color:#f3d27a;border:1px solid rgba(212,175,55,0.35);box-shadow:none}
-button.g{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,0.28)}
-button.o{background:linear-gradient(135deg,#0f766e,#082d22);color:#f3d27a;border:1px solid rgba(212,175,55,0.3);box-shadow:none}
+button.b{background:#e6f6ee;color:#064e3b;border:1px solid var(--mint-border);box-shadow:none}
+button.g{background:linear-gradient(135deg,#16a34a,#059669);color:#fff}
+button.o{background:#064e3b;color:#ecfdf5;box-shadow:none}
 button.r{background:#dc2626;color:#fff;box-shadow:none}
-button.wa{background:linear-gradient(135deg,#10b981,#047857);color:#fff;box-shadow:0 6px 18px rgba(16,185,129,0.32)}
+button.wa{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,0.28)}
 button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
 .row{display:flex;gap:8px}.row button,.row input,.row select{flex:1}
 
 .logo{
-  width:52px;height:52px;border-radius:15px;
-  background:linear-gradient(135deg,#082d22,#143f31);
-  border:1px solid rgba(212,175,55,0.4);
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,#d1fae5,#a7f3d0);
+  border:1.5px solid #6ee7b7;
   display:flex;align-items:center;justify-content:center;
-  font-size:26px;flex-shrink:0;
+  font-size:26px;flex-shrink:0;color:#064e3b;font-weight:900;
 }
-.small{font-size:12px;color:#a7f3d0}
+.small{font-size:12.5px;color:var(--muted);line-height:1.45}
 .badge{
   display:inline-block;padding:3px 9px;border-radius:20px;
-  font-size:10.5px;font-weight:800;background:rgba(212,175,55,0.18);color:#f3d27a;border:1px solid rgba(212,175,55,0.35);
+  font-size:11px;font-weight:800;background:#d1fae5;color:#047857;border:1px solid #6ee7b7;
 }
-.badge.red{background:rgba(239,68,68,0.2);color:#fca5a5;border-color:rgba(239,68,68,0.4)}
-.badge.warn{background:rgba(245,158,11,0.2);color:#fde68a;border-color:rgba(245,158,11,0.4)}
+.badge.red{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.badge.warn{background:#fef3c7;color:#92400e;border-color:#fcd34d}
 .unit-tag{
   display:inline-block;padding:2px 8px;border-radius:8px;
-  font-size:11px;font-weight:700;background:rgba(16,185,129,0.18);color:#6ee7b7;margin-top:2px;
+  font-size:11px;font-weight:700;background:#e6f6ee;color:#047857;margin-top:3px;margin-right:4px;
+}
+.qual-tag{
+  display:inline-block;padding:2px 8px;border-radius:8px;
+  font-size:11px;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;margin-top:3px;
 }
 
-@keyframes adProdEnter{
-  from{opacity:0;transform:translateY(12px) scale(0.985)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+/* SHOP BANNER & CATEGORY PILLS */
+.shop-hero-card{
+  background:linear-gradient(135deg,#e8f8f0 0%,#f7fcfa 60%,#e3f5ec 100%);
+  border:1.5px solid var(--mint-border);
+  border-radius:20px;
+  padding:14px;
+  margin-bottom:10px;
 }
+.pill-row{
+  display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;
+}
+.pill-row::-webkit-scrollbar{display:none}
+.cat-pill{
+  width:auto;margin:0;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;
+  white-space:nowrap;background:#e6f6ee;color:#064e3b;border:1px solid var(--mint-border);box-shadow:none;
+}
+.cat-pill.active{background:#059669;color:#fff;border-color:#059669}
+
+/* 2-COLUMN CUSTOMER PRODUCT GRID */
+.shop-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 12px;
+}
+.grid-card{
+  background:#fff;border:1.5px solid var(--mint-border);border-radius:16px;padding:9px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 6px 16px rgba(6,78,59,0.05);
+}
+.grid-img{
+  width:100%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;background:#ecfdf5;display:block;
+}
+.grid-placeholder{
+  width:100%;aspect-ratio:1/1;border-radius:12px;background:#e6f6ee;
+  display:flex;align-items:center;justify-content:center;font-size:34px;
+}
+.price{color:#047857;font-weight:900;font-size:15.5px;display:block;margin-top:4px}
+
 .prod-card{
-  display:flex;gap:12px;align-items:center;padding:11px;margin:9px 0;
-  background:#071711;border:1px solid rgba(212,175,55,0.24);border-radius:16px;
-  animation:adProdEnter 0.42s cubic-bezier(0.22,1,0.36,1) both;
-  transition:transform 0.24s cubic-bezier(0.22,1,0.36,1), border-color 0.24s ease, box-shadow 0.24s ease;
-  will-change:transform,opacity;
+  display:flex;gap:11px;align-items:center;padding:10px;margin:8px 0;
+  background:#f8fdf9;border:1.5px solid var(--mint-border);border-radius:16px;
 }
-.prod-card:hover,.prod-card:active{
-  border-color:#d4af37;
-  transform:translateY(-3px) scale(1.015);
-  box-shadow:0 10px 24px rgba(0,0,0,0.42);
-}
-.prod-img{
-  width:68px;height:68px;border-radius:13px;
-  object-fit:cover;background:#0d261d;border:1px solid rgba(212,175,55,0.35);flex-shrink:0;
-  transition:transform 0.32s cubic-bezier(0.22,1,0.36,1);
-}
-.prod-card:hover .prod-img,.prod-card:active .prod-img{transform:scale(1.06)}
-.prod-placeholder{
-  width:68px;height:68px;border-radius:13px;
-  background:linear-gradient(135deg,#082d22,#0d261d);
-  display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;
-  transition:transform 0.32s cubic-bezier(0.22,1,0.36,1);
-}
-.prod-card:hover .prod-placeholder,.prod-card:active .prod-placeholder{transform:scale(1.06)}
-.price{color:#f3d27a;font-weight:800;font-size:15px;display:block;margin-top:2px}
-
-@media (prefers-reduced-motion:reduce){
-  .prod-card,.prod-img,.prod-placeholder{animation:none !important;transition:none !important}
-}
-
 .img-upload-box{
-  border:2px dashed rgba(212,175,55,0.55);background:#071711;
-  border-radius:14px;padding:11px;margin:7px 0;
-  text-align:center;cursor:pointer;transition:background 0.2s;
+  border:2px dashed #34d399;background:#f3fbf7;border-radius:14px;padding:11px;margin:7px 0;
+  text-align:center;cursor:pointer;
 }
-.img-upload-box:hover{background:#0c261d}
-.preview-thumb{
-  width:76px;height:76px;border-radius:12px;
-  object-fit:cover;margin-top:8px;border:2px solid #d4af37;
-}
+.preview-thumb{width:76px;height:76px;border-radius:12px;object-fit:cover;margin-top:8px;border:2px solid #059669}
 
 .share-box{
-  background:linear-gradient(135deg,#071c15,#0a261c);
-  border:1.5px solid rgba(212,175,55,0.38);border-radius:18px;padding:14px;margin:12px 0;
+  background:#f3fbf7;border:1.5px solid var(--mint-border);border-radius:18px;padding:14px;margin:12px 0;
 }
-.qr-wrap{
-  background:#fff;border:2px solid #d4af37;border-radius:16px;
-  padding:14px;margin:10px 0;text-align:center;
-}
-.qr-img{
-  width:190px;height:190px;border-radius:12px;
-  border:2px solid #064e3b;padding:6px;background:#fff;
-}
+.qr-wrap{background:#fff;border:1.5px solid var(--mint-border);border-radius:16px;padding:14px;margin:10px 0;text-align:center}
+.qr-img{width:190px;height:190px;border-radius:12px;border:2px solid #059669;padding:6px;background:#fff}
 .link-text{
-  background:#050e0b;border:1px solid rgba(212,175,55,0.3);padding:8px 10px;
-  border-radius:10px;font-size:11.5px;color:#f3d27a;
-  word-break:break-all;margin:6px 0;font-family:monospace;
+  background:#fff;border:1px solid var(--mint-border);padding:8px 10px;
+  border-radius:10px;font-size:11.5px;color:#047857;word-break:break-all;margin:6px 0;font-family:monospace;
 }
 
-.scanner-box{
-  background:#05130e;color:#fff;border:1px solid rgba(212,175,55,0.35);border-radius:16px;padding:12px;margin:10px 0;text-align:center;
-}
-#scanVideo{
-  width:100%;max-height:240px;border-radius:12px;background:#000;object-fit:cover;
-}
+.scanner-box{background:#062e20;color:#fff;border-radius:16px;padding:12px;margin:10px 0;text-align:center}
+#scanVideo{width:100%;max-height:240px;border-radius:12px;background:#000;object-fit:cover}
 
-.admin-pay-box{
-  background:#071c15;border:1.5px solid rgba(212,175,55,0.35);border-radius:15px;padding:12px;margin:10px 0;
+.admin-pay-box,.vis-box{
+  background:#f3fbf7;border:1.5px solid var(--mint-border);border-radius:15px;padding:12px;margin:10px 0;
 }
 .fee-calc-box{
-  background:#0b2a1f;border:1px solid rgba(212,175,55,0.4);border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#ecfdf5;
+  background:#e6f6ee;border:1px solid #6ee7b7;border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#064e3b;
 }
-
-.vis-box{
-  background:#071c15;border:1.5px solid rgba(212,175,55,0.35);border-radius:15px;padding:12px;margin:12px 0;
-}
-.vis-mini-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;
-}
-.vis-mini{
-  background:#05110d;border:1px solid rgba(212,175,55,0.28);border-radius:11px;padding:8px 6px;text-align:center;
-}
-.vis-mini b{display:block;font-size:14px;color:#f3d27a}
-.vis-mini span{font-size:10.5px;color:#a7f3d0;font-weight:700}
-.vis-card{
-  background:#0a1d16;border:1px solid rgba(212,175,55,0.22);border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px;
-}
-
-/* OPTION 2: CUSTOMER SCREEN (#detail) */
-#detail .card{
-  background:var(--mint-bg);
-  color:var(--mint-text);
-  border:2px solid var(--mint-border);
-  box-shadow:0 16px 36px rgba(0,0,0,0.42);
-}
-#detail .logo{
-  background:linear-gradient(135deg,#d1fae5,#a7f3d0);
-  border:1.5px solid #34d399;
-}
-#detail #dn{
-  font-size:22px !important;
-  color:#064e3b;
-}
-#detail .small{
-  font-size:13.5px;
-  line-height:1.5;
-  color:#0f3d2e;
-}
-#detail .badge{
-  background:#d1fae5;
-  color:#065f46;
-  border:1px solid #6ee7b7;
-  font-size:12px;
-}
-#detail input,#detail select{
-  background:var(--mint-card);
-  color:var(--mint-text);
-  border:1.5px solid #6ee7b7;
-  font-size:16px;
-  padding:14px 15px;
-  border-radius:14px;
-}
-#detail input::placeholder{color:#4b7565}
-#detail input:focus,#detail select:focus{
-  border-color:#059669;
-  box-shadow:0 0 0 4px rgba(16,185,129,0.22);
-}
-#detail .prod-card{
-  background:var(--mint-card);
-  border:1.5px solid var(--mint-border);
-  color:var(--mint-text);
-  padding:13px;
-}
-#detail .prod-card b{
-  font-size:17px !important;
-  color:#062e20;
-}
-#detail .unit-tag{
-  background:#d1fae5;
-  color:#065f46;
-  font-size:12.5px;
-}
-#detail .price{
-  font-size:18px;
-  color:#047857;
-}
-#detail .cart-box{
-  background:#e6f7ee;
-  border:2px dashed #059669;
-  color:#064e3b;
-  font-size:15.5px;
-  padding:15px;
-}
-#detail button{
-  min-height:54px;
-  font-size:16.5px;
-  font-weight:800;
-  border-radius:15px;
-  background:linear-gradient(135deg,#059669,#10b981);
-  color:#ffffff;
-  box-shadow:0 8px 20px rgba(5,150,105,0.28);
-}
-#detail button.b{
-  min-height:44px;
-  font-size:14px;
-  background:#064e3b;
-  color:#ecfdf5;
-  border:none;
-}
-
-.chat-fab{
-  position:fixed;
-  right:14px;
-  bottom:16px;
-  z-index:45;
-  width:auto;
-  margin:0;
-  padding:11px 16px;
-  border-radius:999px;
-  font-size:13px;
-  font-weight:800;
-  background:linear-gradient(135deg,#f3d27a,#d4af37);
-  color:#06120d;
-  box-shadow:0 10px 24px rgba(212,175,55,0.4);
-}
-.chat-panel{
-  position:fixed;
-  right:12px;
-  bottom:68px;
-  width:min(360px, calc(100vw - 24px));
-  max-height:72vh;
-  background:#f0fdf4;
-  border:1.5px solid #34d399;
-  border-radius:20px;
-  box-shadow:0 20px 44px rgba(0,0,0,0.55);
-  z-index:50;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-}
-.chat-head{
-  background:linear-gradient(135deg,#062b20,#059669);
-  color:#ecfdf5;
-  padding:11px 13px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-}
-.chat-body{
-  padding:10px;
-  overflow-y:auto;
-  flex:1;
-  background:#f0fdf4;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.msg-b{
-  background:#fff;
-  border:1px solid #bbf7d0;
-  color:#0f172a;
-  padding:9px 11px;
-  border-radius:14px 14px 14px 4px;
-  font-size:12.5px;
-  line-height:1.45;
-  white-space:pre-line;
-  max-width:90%;
-}
-.msg-u{
-  align-self:flex-end;
-  background:#059669;
-  color:#fff;
-  padding:8px 11px;
-  border-radius:14px 14px 4px 14px;
-  font-size:12.5px;
-  max-width:85%;
-}
-.chat-chips{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  padding:6px 10px;
-  background:#ecfdf5;
-  border-top:1px solid #a7f3d0;
-}
-.chip-btn{
-  width:auto;
-  margin:0;
-  padding:5px 9px;
-  font-size:11px;
-  border-radius:999px;
-  background:#d1fae5;
-  color:#065f46;
-  box-shadow:none;
-}
-.chat-foot{
-  display:flex;
-  gap:6px;
-  padding:8px;
-  background:#fff;
-  border-top:1px solid #d1fae5;
-}
-.chat-foot input{
-  margin:0;
-  padding:9px 11px;
-  font-size:13px;
-  background:#fff;
-  color:#0f172a;
-  border:1.5px solid #a7f3d0;
-}
-
-.hidden{display:none !important}
-.top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:6px}
-.pill{
-  flex:1;text-align:center;background:#071c15;border:1.5px solid rgba(212,175,55,0.35);
-  padding:10px 6px;border-radius:14px;font-size:12px;font-weight:800;color:#f3d27a;
-}
-.robot{
-  display:flex;gap:10px;align-items:center;background:#071c15;
-  border:1.5px solid rgba(212,175,55,0.4);padding:11px;border-radius:13px;margin:7px 0;color:#ecfdf5;
-}
-.robot input{width:20px;height:20px;margin:0;accent-color:#d4af37}
+.vis-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.vis-mini{background:#fff;border:1px solid var(--mint-border);border-radius:11px;padding:8px 6px;text-align:center}
+.vis-mini b{display:block;font-size:14px;color:#047857}
+.vis-mini span{font-size:10.5px;color:var(--muted);font-weight:700}
+.vis-card{background:#fff;border:1px solid var(--mint-border);border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px}
 
 .cart-box{
-  background:#071c15;
-  border:1.5px dashed rgba(212,175,55,0.45);padding:13px;border-radius:15px;margin-top:12px;
+  background:#e6f7ee;border:2px dashed #059669;color:#064e3b;font-size:14px;padding:14px;border-radius:16px;margin-top:10px;
+}
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #c6ebd9;
+}
+.qty-ctrl{display:inline-flex;align-items:center;gap:5px}
+.qty-btn{
+  width:auto;margin:0;padding:3px 9px;font-size:13px;border-radius:8px;box-shadow:none;
 }
 
+/* GLASS LOGIN / SIGNUP MODAL */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(6,46,32,0.45);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  z-index:80;display:flex;align-items:center;justify-content:center;padding:14px;
+}
+.glass-modal{
+  width:100%;max-width:430px;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1.5px solid rgba(255,255,255,0.9);
+  border-radius:24px;padding:20px;
+  box-shadow:0 24px 60px rgba(6,78,59,0.28);
+  color:#062e20;
+}
+.mode-switch{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:#e6f6ee;padding:4px;border-radius:13px;margin-bottom:10px;
+}
+.mode-btn{margin:0;padding:9px;border-radius:10px;font-size:13px;background:transparent;color:#064e3b;box-shadow:none}
+.mode-btn.active{background:#059669;color:#fff}
+
+/* CUSTOMER BOTTOM BAR */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:42;
+  background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--mint-border);
+  display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;gap:4px;
+  box-shadow:0 -6px 20px rgba(6,78,59,0.08);
+}
+.bnav-btn{
+  margin:0;padding:6px 4px;border-radius:11px;font-size:11px;font-weight:800;
+  background:transparent;color:#064e3b;box-shadow:none;
+}
+.bnav-btn.active{background:#d1fae5;color:#047857}
+
+/* CHAT WIDGET */
+.chat-fab{
+  position:fixed;right:14px;bottom:72px;z-index:45;width:auto;margin:0;
+  padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:800;
+  background:#064e3b;color:#fff;box-shadow:0 10px 22px rgba(6,78,59,0.28);
+}
+.chat-panel{
+  position:fixed;right:12px;bottom:122px;width:min(360px,calc(100vw - 24px));max-height:66vh;
+  background:#fff;border:1.5px solid #34d399;border-radius:20px;
+  box-shadow:0 20px 44px rgba(6,78,59,0.22);z-index:50;display:flex;flex-direction:column;overflow:hidden;
+}
+.chat-head{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:11px 13px;display:flex;align-items:center;justify-content:space-between}
+.chat-body{padding:10px;overflow-y:auto;flex:1;background:#f3fbf7;display:flex;flex-direction:column;gap:8px}
+.msg-b{background:#fff;border:1px solid #bbf7d0;color:#0f172a;padding:9px 11px;border-radius:14px 14px 14px 4px;font-size:12.5px;white-space:pre-line;max-width:90%}
+.msg-u{align-self:flex-end;background:#059669;color:#fff;padding:8px 11px;border-radius:14px 14px 4px 14px;font-size:12.5px;max-width:85%}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;background:#e6f6ee;border-top:1px solid #a7f3d0}
+.chip-btn{width:auto;margin:0;padding:5px 9px;font-size:11px;border-radius:999px;background:#d1fae5;color:#065f46;box-shadow:none}
+.chat-foot{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #d1fae5}
+.chat-foot input{margin:0;padding:9px 11px;font-size:13px}
+
+.hidden{display:none !important}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pill{
+  flex:1;text-align:center;background:#f3fbf7;border:1.5px solid var(--mint-border);
+  padding:10px 6px;border-radius:14px;font-size:12px;font-weight:800;color:#064e3b;
+}
+.robot{
+  display:flex;gap:10px;align-items:center;background:#f3fbf7;
+  border:1.5px solid var(--mint-border);padding:11px;border-radius:13px;margin:7px 0;color:#062e20;
+}
+.robot input{width:20px;height:20px;margin:0;accent-color:#059669}
+
 .toast{
-  position:fixed;bottom:20px;left:50%;
+  position:fixed;bottom:24px;left:50%;
   transform:translateX(-50%) translateY(90px);
-  background:#062b20;color:#f3d27a;border:1px solid rgba(212,175,55,0.45);padding:11px 20px;border-radius:30px;
-  font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,0.45);
+  background:#064e3b;color:#fff;padding:11px 20px;border-radius:30px;
+  font-size:13px;font-weight:700;box-shadow:0 10px 25px rgba(6,78,59,0.3);
   z-index:99;opacity:0;transition:all 0.3s ease;pointer-events:none;white-space:nowrap;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media print{
   body{background:#fff !important}
-  .tech-grid,.bg-logo-layer,.login-burst-layer,header,.no-print,.chat-fab,.chat-panel{display:none !important}
+  header,.no-print,.chat-fab,.chat-panel,.bottom-nav,.drawer-backdrop,.glass-drawer{display:none !important}
   .wrap{padding:0 !important;max-width:100% !important}
   .card,.share-box,.qr-wrap{box-shadow:none !important;border:1px solid #000 !important}
 }
@@ -753,30 +433,75 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 </head>
 <body>
 
-<div class="tech-grid"></div>
+<div id="toast" class="toast">✨ Ready!</div>
 
-<div class="bg-logo-layer" aria-hidden="true">
-  <div class="bg-logo-emblem">
-    <div class="bg-monogram">AD</div>
-    <div class="bg-brand-word">ApniDukaan</div>
-    <div class="bg-brand-sub">QR • STORE • WHATSAPP</div>
+<!-- GLASS SIDEBAR DRAWER -->
+<div id="drawerBackdrop" class="drawer-backdrop hidden no-print" onclick="toggleDrawer(false)"></div>
+<aside id="glassDrawer" class="glass-drawer hidden no-print">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--mint-border)">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="brand-logo" style="width:36px;height:36px;font-size:15px">AD</div>
+      <div><b style="color:#064e3b;font-size:15px">ApniDukaan</b><div class="small">Glass Menu</div></div>
+    </div>
+    <button class="b sm" onclick="toggleDrawer(false)">✖</button>
+  </div>
+  <button class="drawer-item" onclick="toggleDrawer(false);goHome()">🏠 Home / Portal</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);openAuthModal('login')">🔐 Login / Sign Up Popup</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);toggleScanner()">📷 Scan Dukaan QR</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);reset()">🗑️ Local Cache Reset</button>
+</aside>
+
+<!-- GLASS LOGIN / SIGN UP POPUP MODAL -->
+<div id="authModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeAuthModal()">
+  <div class="glass-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div>
+        <b id="authModalTitle" style="font-size:18px;color:#064e3b">🔐 ApniDukaan Login</b>
+        <div class="small">Dukandaar ya Admin account access</div>
+      </div>
+      <button class="b sm" onclick="closeAuthModal()">✖</button>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" id="modeLoginBtn" class="mode-btn active" onclick="switchAuthMode('login')">Login</button>
+      <button type="button" id="modeSignupBtn" class="mode-btn" onclick="switchAuthMode('signup')">New Sign Up</button>
+    </div>
+
+    <div class="mode-switch" id="roleTabs">
+      <button type="button" class="mode-btn active" data-role="dukandar" onclick="setRole('dukandar',this)">🏪 Dukandaar</button>
+      <button type="button" class="mode-btn" data-role="admin" onclick="setRole('admin',this)">👑 Admin</button>
+    </div>
+    <input type="hidden" id="r" value="dukandar">
+
+    <input id="n" placeholder="👤 Apna Naam (e.g. Rizwan)">
+    <input id="p" placeholder="📞 Phone / WhatsApp Number (0321...)">
+    <input id="dukPass" type="password" placeholder="🔒 Dukandaar Password / PIN (min 4 chars)">
+    <input id="pin" class="hidden" placeholder="🔑 Admin PIN (Default: 1234)" type="password">
+
+    <div class="robot">
+      <input type="checkbox" id="robot">
+      <span>🛡️ <b>Security Verify — I'm not a robot</b></span>
+      <span id="rTick" style="margin-left:auto;font-size:18px"></span>
+    </div>
+
+    <button id="authSubmitBtn" onclick="go()">🚀 Panel Mein Dakhil Ho Jayein →</button>
   </div>
 </div>
-
-<div id="loginBurstLayer" class="login-burst-layer" aria-hidden="true"></div>
-
-<div id="toast" class="toast">✨ Ready!</div>
 
 <header>
   <div class="head-inner">
     <div class="brand-box">
+      <button type="button" class="b sm no-print" onclick="toggleDrawer(true)">☰</button>
       <div class="brand-logo">AD</div>
       <div>
-        <h1>ApniDukaan <span class="ver-pill">V16.4</span></h1>
-        <p style="margin:2px 0 0;color:#a7f3d0;font-size:11.5px">Scan QR • Save Page • Direct WhatsApp Order</p>
+        <h1>ApniDukaan <span class="ver-pill">V16.5</span></h1>
+        <p style="margin:1px 0 0;color:#4b6b5e;font-size:11px">QR Store • WhatsApp Order</p>
       </div>
     </div>
-    <div class="live-dot"><span class="pulse"></span> LIVE</div>
+    <div class="head-actions no-print">
+      <button type="button" class="sm" onclick="openAuthModal('login')">Login</button>
+      <div class="live-dot"><span class="pulse"></span> LIVE</div>
+    </div>
   </div>
 </header>
 
@@ -784,9 +509,9 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <!-- MAIN PORTAL -->
   <div id="login">
     <div class="hero-banner">
-      <span style="font-size:11px;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.4);padding:3px 9px;border-radius:20px;font-weight:700;color:#f3d27a">⚡ CLOUD QR STOREFRONT & WHATSAPP ORDERS</span>
+      <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:3px 9px;border-radius:20px;font-weight:700">⚡ CLOUD QR STOREFRONT & WHATSAPP ORDERS</span>
       <h2 style="margin:8px 0 4px;font-size:20px">Apni Dukaan Ka QR Lagayein!</h2>
-      <p style="margin:0;font-size:12.5px;color:#d1fae5">Customer QR scan karke page save karein aur ghar baithe WhatsApp par order dein.</p>
+      <p style="margin:0;font-size:12.5px;color:#ecfdf5">Customer QR scan karke page save karein aur ghar baithe WhatsApp par order dein.</p>
       <div class="hero-stats">
         <div class="h-stat"><b id="statShops">0</b><span>Active Dukaanein</span></div>
         <div class="h-stat"><b id="statProds">0</b><span>Total Products</span></div>
@@ -794,123 +519,43 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- 20 REAL-IMAGE CATEGORIES SHOWCASE -->
+    <!-- 20 CATEGORIES SHOWCASE -->
     <div class="cat-showcase">
       <div class="cat-head">
         <b>🛍️ 20 Categories Ready</b>
-        <span>Real Banners • Tap to Select</span>
+        <span>Tap to Select</span>
         <button type="button" id="catToggleBtn" class="cat-toggle" onclick="toggleCatGrid()">Sab 20 Dekhein</button>
       </div>
       <div id="catGrid" class="cat-grid">
-        <div class="cat-tile" onclick="pickCat('Grocery')">
-          <img class="cat-photo" src="/cats/grocery.jpg" alt="Grocery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🛒</div>
-          <span class="cat-name">Grocery</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Shoes')">
-          <img class="cat-photo" src="/cats/shoes.jpg" alt="Shoes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">👟</div>
-          <span class="cat-name">Shoes</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Mobile')">
-          <img class="cat-photo" src="/cats/mobile.jpg" alt="Mobile" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">📱</div>
-          <span class="cat-name">Mobile</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Clothes')">
-          <img class="cat-photo" src="/cats/clothes.jpg" alt="Clothes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">👕</div>
-          <span class="cat-name">Clothes</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Bakery')">
-          <img class="cat-photo" src="/cats/bakery.jpg" alt="Bakery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🍰</div>
-          <span class="cat-name">Bakery</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Sweets')">
-          <img class="cat-photo" src="/cats/sweets.jpg" alt="Sweets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🍬</div>
-          <span class="cat-name">Sweets</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Dairy')">
-          <img class="cat-photo" src="/cats/dairy.jpg" alt="Dairy" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🥛</div>
-          <span class="cat-name">Dairy</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Sabzi')">
-          <img class="cat-photo" src="/cats/sabzi.jpg" alt="Sabzi" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🥦</div>
-          <span class="cat-name">Sabzi</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Meat')">
-          <img class="cat-photo" src="/cats/meat.jpg" alt="Meat" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🥩</div>
-          <span class="cat-name">Meat</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Restaurant')">
-          <img class="cat-photo" src="/cats/restaurant.jpg" alt="Restaurant" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🍔</div>
-          <span class="cat-name">Food</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Cosmetics')">
-          <img class="cat-photo" src="/cats/cosmetics.jpg" alt="Cosmetics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">💄</div>
-          <span class="cat-name">Cosmetics</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Salon')">
-          <img class="cat-photo" src="/cats/salon.jpg" alt="Salon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">💇</div>
-          <span class="cat-name">Salon</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Electronics')">
-          <img class="cat-photo" src="/cats/electronics.jpg" alt="Electronics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">📺</div>
-          <span class="cat-name">Electronics</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Hardware')">
-          <img class="cat-photo" src="/cats/hardware.jpg" alt="Hardware" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🔧</div>
-          <span class="cat-name">Hardware</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Stationery & Bags')">
-          <img class="cat-photo" src="/cats/stationery-bags.jpg" alt="Bags" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🎒</div>
-          <span class="cat-name">Bags</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Stationery')">
-          <img class="cat-photo" src="/cats/stationery-pens.jpg" alt="Stationery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">✏️</div>
-          <span class="cat-name">Stationery</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Kids Toys')">
-          <img class="cat-photo" src="/cats/toys.jpg" alt="Toys" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🧸</div>
-          <span class="cat-name">Toys</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Pet Shop')">
-          <img class="cat-photo" src="/cats/pet.jpg" alt="Pets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">🐾</div>
-          <span class="cat-name">Pets</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Grocery Packs')">
-          <img class="cat-photo" src="/cats/grocery-packs.jpg" alt="Packs" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">📦</div>
-          <span class="cat-name">Packs</span>
-        </div>
-        <div class="cat-tile" onclick="pickCat('Perfumes')">
-          <img class="cat-photo" src="/cats/cosmetics-alt.jpg" alt="Perfumes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="cat-art" style="display:none">✨</div>
-          <span class="cat-name">Perfumes</span>
-        </div>
+        <div class="cat-tile" onclick="pickCat('Grocery')"><img class="cat-photo" src="/cats/grocery.jpg" alt="Grocery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🛒</div><span class="cat-name">Grocery</span></div>
+        <div class="cat-tile" onclick="pickCat('Shoes')"><img class="cat-photo" src="/cats/shoes.jpg" alt="Shoes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">👟</div><span class="cat-name">Shoes</span></div>
+        <div class="cat-tile" onclick="pickCat('Mobile')"><img class="cat-photo" src="/cats/mobile.jpg" alt="Mobile" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">📱</div><span class="cat-name">Mobile</span></div>
+        <div class="cat-tile" onclick="pickCat('Clothes')"><img class="cat-photo" src="/cats/clothes.jpg" alt="Clothes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">👕</div><span class="cat-name">Clothes</span></div>
+        <div class="cat-tile" onclick="pickCat('Bakery')"><img class="cat-photo" src="/cats/bakery.jpg" alt="Bakery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🍰</div><span class="cat-name">Bakery</span></div>
+        <div class="cat-tile" onclick="pickCat('Sweets')"><img class="cat-photo" src="/cats/sweets.jpg" alt="Sweets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🍬</div><span class="cat-name">Sweets</span></div>
+        <div class="cat-tile" onclick="pickCat('Dairy')"><img class="cat-photo" src="/cats/dairy.jpg" alt="Dairy" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🥛</div><span class="cat-name">Dairy</span></div>
+        <div class="cat-tile" onclick="pickCat('Sabzi')"><img class="cat-photo" src="/cats/sabzi.jpg" alt="Sabzi" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🥦</div><span class="cat-name">Sabzi</span></div>
+        <div class="cat-tile" onclick="pickCat('Meat')"><img class="cat-photo" src="/cats/meat.jpg" alt="Meat" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🥩</div><span class="cat-name">Meat</span></div>
+        <div class="cat-tile" onclick="pickCat('Restaurant')"><img class="cat-photo" src="/cats/restaurant.jpg" alt="Food" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🍔</div><span class="cat-name">Food</span></div>
+        <div class="cat-tile" onclick="pickCat('Cosmetics')"><img class="cat-photo" src="/cats/cosmetics.jpg" alt="Cosmetics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">💄</div><span class="cat-name">Cosmetics</span></div>
+        <div class="cat-tile" onclick="pickCat('Salon')"><img class="cat-photo" src="/cats/salon.jpg" alt="Salon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">💇</div><span class="cat-name">Salon</span></div>
+        <div class="cat-tile" onclick="pickCat('Electronics')"><img class="cat-photo" src="/cats/electronics.jpg" alt="Electronics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">📺</div><span class="cat-name">Electronics</span></div>
+        <div class="cat-tile" onclick="pickCat('Hardware')"><img class="cat-photo" src="/cats/hardware.jpg" alt="Hardware" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🔧</div><span class="cat-name">Hardware</span></div>
+        <div class="cat-tile" onclick="pickCat('Stationery & Bags')"><img class="cat-photo" src="/cats/stationery-bags.jpg" alt="Bags" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🎒</div><span class="cat-name">Bags</span></div>
+        <div class="cat-tile" onclick="pickCat('Stationery')"><img class="cat-photo" src="/cats/stationery-pens.jpg" alt="Stationery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">✏️</div><span class="cat-name">Stationery</span></div>
+        <div class="cat-tile" onclick="pickCat('Kids Toys')"><img class="cat-photo" src="/cats/toys.jpg" alt="Toys" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🧸</div><span class="cat-name">Toys</span></div>
+        <div class="cat-tile" onclick="pickCat('Pet Shop')"><img class="cat-photo" src="/cats/pet.jpg" alt="Pets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🐾</div><span class="cat-name">Pets</span></div>
+        <div class="cat-tile" onclick="pickCat('Grocery Packs')"><img class="cat-photo" src="/cats/grocery-packs.jpg" alt="Packs" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">📦</div><span class="cat-name">Packs</span></div>
+        <div class="cat-tile" onclick="pickCat('Perfumes')"><img class="cat-photo" src="/cats/cosmetics-alt.jpg" alt="Perfumes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">✨</div><span class="cat-name">Perfumes</span></div>
       </div>
     </div>
 
     <!-- MAIN PAGE QR SCANNER FOR CUSTOMERS -->
-    <div class="card" style="background:linear-gradient(135deg,#09241a,#071610);border:1.5px solid rgba(212,175,55,0.4)">
+    <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
         <div>
-          <b style="font-size:15px;color:#f3d27a">📷 Customer Hain? Dukaan QR Scan Karein</b>
-          <div class="small" style="color:#a7f3d0">Dukaan par laga QR code scan karein ya dukaan link/ID paste karein</div>
+          <b style="font-size:15px;color:#064e3b">📷 Customer Hain? Dukaan QR Scan Karein</b>
+          <div class="small">QR code scan karein ya dukaan link/ID paste karein</div>
         </div>
         <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
       </div>
@@ -927,53 +572,46 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- DUKANDAAR & ADMIN LOGIN CARD -->
-    <div class="card">
-      <div class="role-tabs" id="roleTabs">
-        <div class="r-tab active" data-role="dukandar" onclick="setRole('dukandar',this)">🏪 Dukandaar</div>
-        <div class="r-tab" data-role="admin" onclick="setRole('admin',this)">👑 Admin</div>
+    <!-- QUICK AUTH TRIGGER CARD -->
+    <div class="card" style="text-align:center">
+      <b style="font-size:15.5px;color:#064e3b;display:block">🏪 Dukandaar / Admin Account</b>
+      <div class="small" style="margin:4px 0 10px">Glass popup se Login ya New Sign Up karein</div>
+      <div class="row">
+        <button onclick="openAuthModal('login')">🔐 Login</button>
+        <button class="b" onclick="openAuthModal('signup')">✨ New Sign Up</button>
       </div>
-      <input type="hidden" id="r" value="dukandar">
-
-      <input id="n" placeholder="👤 Apna Naam (e.g. Rizwan)">
-      <input id="p" placeholder="📞 Phone / WhatsApp Number (0321...)">
-      <input id="dukPass" type="password" placeholder="🔒 Dukandaar Password / PIN (Kam az kam 4 characters)">
-      <input id="pin" class="hidden" placeholder="🔑 Admin PIN (Default: 1234)" type="password">
-
-      <div class="robot">
-        <input type="checkbox" id="robot">
-        <span>🛡️ <b>Security Verify — I'm not a robot</b></span>
-        <span id="rTick" style="margin-left:auto;font-size:18px"></span>
-      </div>
-
-      <button onclick="go()">🚀 Panel Mein Dakhil Ho Jayein →</button>
-      <button class="b" style="font-size:12.5px;padding:10px" onclick="reset()">🗑️ Local Cache Reset Karein</button>
     </div>
   </div>
 
   <!-- CUSTOMER DIRECT SHOP PAGE -->
   <div id="detail" class="hidden">
-    <div class="top">
-      <button style="width:auto;padding:7px 12px" class="b" onclick="goHome()">🏠 Home / Scan</button>
-      <span class="badge" style="font-size:11px">📲 Direct WhatsApp Order</span>
-    </div>
-    <div class="card">
-      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #bfe8d1">
-        <div class="logo" id="dl">🏪</div>
-        <div style="flex:1">
-          <b id="dn" style="font-size:19px"></b>
-          <div class="small" id="di"></div>
-          <span class="badge" id="dp"></span>
+    <div class="card" id="secShop">
+      <div class="shop-hero-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="logo" id="dl">🏪</div>
+          <div style="flex:1">
+            <b id="dn" style="font-size:20px;color:#064e3b;display:block"></b>
+            <div class="small" id="di"></div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px">
+              <span class="badge" id="dp"></span>
+              <span class="badge">⭐ 4.9 • Open Now</span>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="b sm" style="flex:1" onclick="shareCurrentShop()">🔗 Share Shop</button>
+          <button class="wa sm" style="flex:1" onclick="chatCurrentShopWA()">💬 Chat on WhatsApp</button>
         </div>
       </div>
 
-      <div class="small" style="background:#e6f7ee;border:1px solid #6ee7b7;color:#065f46;padding:10px 12px;border-radius:12px;margin-bottom:8px">
-        🔖 <b>Page Save Karein:</b> Is page ko browser mein Bookmark / Save kar lein taake ghar baithe jab bhi zaroorat ho order de sakein!
-      </div>
+      <input id="prodSearch" placeholder="🔍 Search items or quality..." oninput="filterShopProds()">
+      <div class="pill-row" id="catPills"></div>
 
-      <input id="prodSearch" placeholder="🔍 Is dukaan mein item dhoondein..." oninput="filterShopProds()">
-      <div id="prods"></div>
+      <div id="prods" class="shop-grid"></div>
+    </div>
 
+    <div class="card hidden" id="secCart">
+      <h3 style="margin:0 0 8px;color:#064e3b">🛒 Aap Ka Cart & Total</h3>
       <div id="cart" class="cart-box">🛒 Cart khaali hai</div>
 
       <input id="cNameOrder" placeholder="👤 Aap ka Naam">
@@ -985,7 +623,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         <option value="Cash on Delivery">💵 Cash on Delivery (COD)</option>
         <option value="Payment Confirmed (Online Paid)">✅ Payment Confirmed / Online Paid</option>
       </select>
-
       <input id="payRef" class="hidden" placeholder="📝 Payment Confirmation / TID Note (Optional)">
 
       <button class="wa" onclick="order()">📲 WhatsApp Pe Order Bhejein</button>
@@ -995,7 +632,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <!-- DUKANDAAR PANEL -->
   <div id="duk" class="hidden">
     <div class="top">
-      <h2 style="margin:0;font-size:18px" id="dn2"></h2>
+      <h2 style="margin:0;font-size:18px;color:#064e3b" id="dn2"></h2>
       <div style="display:flex;gap:6px">
         <button style="width:auto;padding:7px 10px" onclick="changeDukPass()">🔒 Password</button>
         <button style="width:auto;padding:7px 10px" class="b" onclick="out()">Logout</button>
@@ -1003,9 +640,9 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     </div>
 
     <div id="create" class="card">
-      <h3 style="margin:0 0 6px;color:#f3d27a">🏪 Apni Digital Dukaan Banayein 🚀</h3>
-      <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear / City Pharmacy)">
-      <input id="st" placeholder="Category (e.g. Pharmacy, Grocery, Shoes)">
+      <h3 style="margin:0 0 6px;color:#064e3b">🏪 Apni Digital Dukaan Banayein 🚀</h3>
+      <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear)">
+      <input id="st" placeholder="Category (e.g. Shoes, Grocery, Pharmacy)">
       <input id="sa" placeholder="Area / Real Dukaan Address (e.g. Walton Road, Lahore)">
       <input id="sw" placeholder="WhatsApp Number (923001234567)">
       <button onclick="mk()">🚀 Dukaan Launch Karein!</button>
@@ -1015,22 +652,19 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <div style="display:flex;gap:12px;align-items:center">
         <div class="logo" id="ml">🏪</div>
         <div>
-          <b id="mn" style="font-size:18px"></b>
+          <b id="mn" style="font-size:18px;color:#064e3b"></b>
           <div class="small" id="md"></div>
           <span class="badge" id="ms"></span>
         </div>
       </div>
 
       <div class="share-box">
-        <b style="font-size:14px;color:#f3d27a">📱 Real Dukaan Ka QR Code & Link:</b>
-        <div class="small" style="color:#a7f3d0">Is QR code ko dukaan par lagayein — customer scan karke page save karega aur ghar se order dega!</div>
-
+        <b style="font-size:14px;color:#064e3b">📱 Real Dukaan Ka QR Code & Link:</b>
         <div class="qr-wrap">
           <img id="qrImg" class="qr-img" src="" alt="Dukaan QR Code">
           <div style="font-weight:800;font-size:14px;color:#064e3b;margin-top:6px" id="qrShopTitle"></div>
-          <div class="small" style="color:#047857">Scan karke page save karein</div>
+          <div class="small">Scan karke page save karein</div>
         </div>
-
         <div class="link-text" id="shopLinkBox"></div>
         <div class="row no-print">
           <button style="padding:9px;font-size:12px" class="b" onclick="copyShopLink()">📋 Link Copy</button>
@@ -1039,14 +673,14 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
 
-      <h3 style="margin:14px 0 6px;color:#f3d27a">➕ Naya Product Add Karein</h3>
-      <input id="pn" placeholder="Product ka Naam (e.g. Panadol / Basmati Rice)">
+      <h3 style="margin:14px 0 6px;color:#064e3b">➕ Naya Product Add Karein</h3>
+      <input id="pn" placeholder="Product ka Naam (e.g. Golden Embroidered Khussa)">
       <div class="row">
-        <input id="pu" placeholder="Detail / Unit (e.g. 500mg, 100ml, 1kg, 250g)">
+        <input id="pu" placeholder="Detail / Unit (e.g. 500mg, 1kg, Size 39)">
         <select id="puPreset" onchange="if(this.value) $('pu').value=this.value">
           <option value="">⚡ Quick Unit</option>
-          <option value="mg">mg (Medicine)</option>
-          <option value="ml">ml (Liquid/Syrup)</option>
+          <option value="mg">mg</option>
+          <option value="ml">ml</option>
           <option value="1 kg">1 kg</option>
           <option value="500 gram">500 gram</option>
           <option value="250 gram">250 gram</option>
@@ -1055,10 +689,13 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
           <option value="1 Pack / Box">1 Pack / Box</option>
         </select>
       </div>
-      <input id="pp" placeholder="Price Rs (e.g. 350)" type="number">
+      <div class="row">
+        <input id="pq" placeholder="Product Quality (e.g. Export, A+, Original)">
+        <input id="pp" placeholder="Price Rs (e.g. 2800)" type="number">
+      </div>
 
       <div class="img-upload-box" onclick="$('pimg').click()">
-        <div style="font-weight:700;color:#f3d27a;font-size:13.5px">📸 Product ki Tasveer Lagayein (Tap Karein)</div>
+        <div style="font-weight:700;color:#047857;font-size:13.5px">📸 Product ki Tasveer Lagayein (Tap Karein)</div>
         <div class="small">Gallery ya Camera se photo select karein</div>
         <input type="file" id="pimg" accept="image/*" class="hidden" onchange="handleImg(this)">
         <img id="imgPrev" class="preview-thumb hidden" alt="Preview">
@@ -1066,17 +703,15 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
       <button onclick="addP()">✅ Product Save Karein</button>
 
-      <h3 style="margin:14px 0 6px;color:#f3d27a">🛍️ Mere Products</h3>
+      <h3 style="margin:14px 0 6px;color:#064e3b">🛍️ Mere Products</h3>
       <div id="myP"></div>
 
-      <h3 style="margin:14px 0 6px;color:#f3d27a">📦 Aaye Hue Orders</h3>
+      <h3 style="margin:14px 0 6px;color:#064e3b">📦 Aaye Hue Orders</h3>
       <div id="myO"></div>
 
-      <h3 style="margin:14px 0 6px;color:#f3d27a">💳 Subscription Jama Karwayein (Rs 500 + Har 50 Products Par +Rs 200)</h3>
-      <div id="adminPayDisplay" class="admin-pay-box">
-        <div class="small">Admin account details load ho rahi hain...</div>
-      </div>
-      <input id="tid" placeholder="Payment jama karwane ke baad Transaction ID (TID) likhein">
+      <h3 style="margin:14px 0 6px;color:#064e3b">💳 Subscription Jama Karwayein (Rs 500 + Har 50 Products Par +Rs 200)</h3>
+      <div id="adminPayDisplay" class="admin-pay-box"></div>
+      <input id="tid" placeholder="Transaction ID (TID) likhein">
       <select id="pm">
         <option>JazzCash</option>
         <option>Easypaisa</option>
@@ -1090,7 +725,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <!-- ADMIN PANEL -->
   <div id="adm" class="hidden">
     <div class="top">
-      <h2 style="margin:0;font-size:18px;color:#f3d27a">👑 Admin Dashboard</h2>
+      <h2 style="margin:0;font-size:18px;color:#064e3b">👑 Admin Dashboard</h2>
       <div style="display:flex;gap:6px">
         <button style="width:auto;padding:7px 10px" onclick="changePin()">🔑 PIN</button>
         <button style="width:auto;padding:7px 10px" class="b" onclick="out()">Logout</button>
@@ -1098,51 +733,52 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     </div>
     <div class="card">
       <div class="row" style="margin-bottom:8px">
-        <div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#34d399">0</span></div>
-        <div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#34d399">0</span></div>
-        <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#f3d27a">0</span></div>
+        <div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#047857">0</span></div>
+        <div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#047857">0</span></div>
+        <div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#b45309">0</span></div>
       </div>
 
       <div class="admin-pay-box">
-        <b style="font-size:14px;color:#f3d27a">🏦 Admin Payment Account (Ek Dafa Save Karein)</b>
-        <div class="small" style="color:#a7f3d0;margin-bottom:6px">Base Fee Rs 500 + har 50 products par Rs 200 ke saath dukandaaron ko yeh account dikhega:</div>
-        <input id="admBank" placeholder="Bank / Wallet (e.g. JazzCash / Easypaisa / Meezan Bank)">
-        <input id="admTitle" placeholder="Account Title (e.g. Rizwan Ul Hassan)">
+        <b style="font-size:14px;color:#064e3b">🏦 Admin Payment Account</b>
+        <input id="admBank" placeholder="Bank / Wallet">
+        <input id="admTitle" placeholder="Account Title">
         <input id="admAccNo" placeholder="Account / Mobile / IBAN Number">
-        <input id="admFee" placeholder="Extra Note (e.g. Base Rs 500 + Rs 200 / 50 Products)">
+        <input id="admFee" placeholder="Extra Note">
         <button class="o" onclick="saveAdminAccount()">💾 Admin Account Save Karein</button>
       </div>
 
       <div class="vis-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <div>
-            <b style="font-size:14px;color:#f3d27a">👀 Website Visitor Logs (Kahan Se Aaya?)</b>
-            <div class="small" style="color:#a7f3d0">Anonymous visitor ka naam/number browser nahi deta; waqt, shehar, source, device aur page show hotay hain.</div>
-          </div>
+          <b style="font-size:14px;color:#064e3b">👀 Website Visitor Logs</b>
           <button class="r sm" onclick="clearVisitorLogs()">🗑️ Clear Logs</button>
         </div>
-
         <div class="vis-mini-grid">
           <div class="vis-mini"><b id="vTotal">0</b><span>Total Visits</span></div>
           <div class="vis-mini"><b id="vUnique">0</b><span>Unique Devices</span></div>
           <div class="vis-mini"><b id="vReturn">0</b><span>Returning</span></div>
         </div>
-
-        <input id="vq" placeholder="🔍 Filter city, source (WhatsApp/Direct), device, ya page..." oninput="renderVisitorLogs()" style="margin:4px 0 6px;font-size:13px;padding:9px 11px">
+        <input id="vq" placeholder="🔍 Filter city, source, device, ya page..." oninput="renderVisitorLogs()">
         <div id="vlist"></div>
       </div>
 
       <input id="aq" placeholder="🔍 Search Dukaan..." oninput="admin()">
       <div id="alist"></div>
-      <h3 style="color:#f3d27a">💰 Jama Shuda Payments (Confirm / Approve)</h3>
+      <h3 style="color:#064e3b">💰 Jama Shuda Payments</h3>
       <div id="preq"></div>
     </div>
   </div>
 </div>
 
+<!-- CUSTOMER BOTTOM BAR -->
+<nav id="customerBottomNav" class="bottom-nav hidden no-print">
+  <button type="button" class="bnav-btn" onclick="goHome()">🏠 Home</button>
+  <button type="button" id="bnavShop" class="bnav-btn active" onclick="switchCustomerTab('shop')">🛍️ Shop</button>
+  <button type="button" id="bnavCart" class="bnav-btn" onclick="switchCustomerTab('cart')">🛒 Cart (<span id="bnavCartCount">0</span>)</button>
+  <button type="button" class="bnav-btn" onclick="chatCurrentShopWA()">💬 WhatsApp</button>
+</nav>
+
 <!-- DUAL-MODE CHAT AI WIDGET -->
 <button id="chatFab" class="chat-fab hidden no-print" onclick="toggleChatBox()">💬 Guide</button>
-
 <div id="chatPanel" class="chat-panel hidden no-print">
   <div class="chat-head">
     <div>
@@ -1167,59 +803,47 @@ let U = JSON.parse(localStorage.getItem('u')||'null'),
     P = JSON.parse(localStorage.getItem('pr')||'[]'),
     ADM_ACC = JSON.parse(localStorage.getItem('adm_acc')||'null'),
     VISITOR_LOGS = [],
-    cur = null, cart = [], tempImg = '', scanStream = null, scanTimer = null;
+    cur = null, cart = [], tempImg = '', scanStream = null, scanTimer = null,
+    selectedPill = 'All', authMode = 'login';
 
 let currentGeo = { city: 'Unknown', region: '', country: 'Unknown' };
 let activeVisitKey = null;
 let activeChatMode = null;
 
 const $ = i => document.getElementById(i),
-      esc = s => String(s||'').replace(/</g,'&lt;'),
-      normPhone = ph => String(ph||'').replace(/\D/g,'');
+      esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),
+      normPhone = ph => {
+        let d = String(ph||'').replace(/\D/g,'');
+        if(d.startsWith('03') && d.length===11) d = '92' + d.slice(1);
+        return d;
+      };
 
-function triggerLoginBurst(){
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const layer = $('loginBurstLayer');
-  if(!layer) return;
-  layer.innerHTML = '';
+function toggleDrawer(open){
+  $('drawerBackdrop').classList.toggle('hidden', !open);
+  $('glassDrawer').classList.toggle('hidden', !open);
+}
 
-  const ring = document.createElement('div');
-  ring.className = 'burst-ring';
-  layer.appendChild(ring);
-
-  const glyphs = ['✦','✧','★','✨','✵'];
-  const count = 26;
-  for(let i=0;i<count;i++){
-    const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.25 - 0.125);
-    const dist = 110 + Math.random() * 230;
-    const tx = Math.round(Math.cos(angle) * dist) + 'px';
-    const ty = Math.round(Math.sin(angle) * dist) + 'px';
-    const sc = (0.75 + Math.random() * 1.15).toFixed(2);
-    const rot = Math.round((Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 240)) + 'deg';
-    const dur = (1.35 + Math.random() * 0.85).toFixed(2) + 's';
-
-    const el = document.createElement('span');
-    el.className = 'burst-star';
-    el.innerText = glyphs[i % glyphs.length];
-    el.style.fontSize = (13 + Math.random() * 13) + 'px';
-    el.style.setProperty('--tx', tx);
-    el.style.setProperty('--ty', ty);
-    el.style.setProperty('--sc', sc);
-    el.style.setProperty('--rot', rot);
-    el.style.setProperty('--dur', dur);
-    layer.appendChild(el);
-  }
-  setTimeout(()=>{ if(layer) layer.innerHTML = ''; }, 2400);
+function openAuthModal(mode){
+  switchAuthMode(mode || 'login');
+  $('authModal').classList.remove('hidden');
+}
+function closeAuthModal(){
+  $('authModal').classList.add('hidden');
+}
+function switchAuthMode(mode){
+  authMode = mode;
+  $('modeLoginBtn').classList.toggle('active', mode === 'login');
+  $('modeSignupBtn').classList.toggle('active', mode === 'signup');
+  $('authModalTitle').innerText = mode === 'signup' ? '✨ New Sign Up' : '🔐 ApniDukaan Login';
+  $('authSubmitBtn').innerText = mode === 'signup' ? '✨ Account Banayein & Panel Kholein →' : '🚀 Panel Mein Dakhil Ho Jayein →';
 }
 
 function pickCat(label){
   if($('st')) $('st').value = label;
   notify('✅ Category selected: ' + label);
 }
-
 function toggleCatGrid(){
-  const grid = $('catGrid');
-  const btn = $('catToggleBtn');
+  const grid = $('catGrid'), btn = $('catToggleBtn');
   if(!grid || !btn) return;
   const expanded = grid.classList.toggle('expanded');
   btn.innerText = expanded ? 'Kam Dekhein' : 'Sab 20 Dekhein';
@@ -1230,13 +854,7 @@ function calcSubscriptionFee(productCount){
   const base = 500;
   const extraBlocks = cnt > 50 ? Math.floor((cnt - 1) / 50) : 0;
   const addon = extraBlocks * 200;
-  return {
-    count: cnt,
-    base: base,
-    extraBlocks: extraBlocks,
-    addon: addon,
-    total: base + addon
-  };
+  return { count: cnt, base, extraBlocks, addon, total: base + addon };
 }
 
 function svLocal(){
@@ -1244,73 +862,45 @@ function svLocal(){
     localStorage.setItem('s', JSON.stringify(S));
     localStorage.setItem('pr', JSON.stringify(P));
     if(ADM_ACC) localStorage.setItem('adm_acc', JSON.stringify(ADM_ACC));
-  }catch(e){
-    alert('Local storage full ho rahi hai!');
-  }
+  }catch(e){ alert('Local storage full ho rahi hai!'); }
 }
 
 async function fbPut(path, data){
   try{
     await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
-      method: 'PUT',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(data)
+      method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
     });
-  }catch(e){
-    console.warn('Firebase write error:', e);
-  }
+  }catch(e){ console.warn('Firebase write error:', e); }
 }
-
 async function fbDelete(path){
-  try{
-    await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: 'DELETE' });
-  }catch(e){
-    console.warn('Firebase delete error:', e);
-  }
+  try{ await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: 'DELETE' }); }catch(e){}
 }
-
 async function fbGet(path){
   try{
     const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
     if(!res.ok) return null;
     return await res.json();
-  }catch(e){
-    console.warn('Firebase read error:', e);
-    return null;
-  }
+  }catch(e){ return null; }
 }
 
 function getVisitorIdentity(){
   let vid = localStorage.getItem('ad_vid');
   let vcount = parseInt(localStorage.getItem('ad_vcount') || '0', 10);
   const isReturning = Boolean(vid) && vcount > 0;
-
-  if(!vid){
-    vid = 'V-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-    localStorage.setItem('ad_vid', vid);
-  }
-
+  if(!vid){ vid = 'V-' + Math.random().toString(36).substring(2,8).toUpperCase(); localStorage.setItem('ad_vid', vid); }
   let sid = sessionStorage.getItem('ad_sid');
   if(!sid){
-    vcount += 1;
-    localStorage.setItem('ad_vcount', String(vcount));
-    sid = 'S-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 5).toUpperCase();
+    vcount += 1; localStorage.setItem('ad_vcount', String(vcount));
+    sid = 'S-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2,5).toUpperCase();
     sessionStorage.setItem('ad_sid', sid);
   }
-
-  return {
-    visitorId: vid,
-    sessionId: sid,
-    visitCount: vcount,
-    visitorType: isReturning ? 'RETURNING' : 'NEW'
-  };
+  return { visitorId: vid, sessionId: sid, visitCount: vcount, visitorType: isReturning ? 'RETURNING' : 'NEW' };
 }
 
 function detectVisitSource(){
   const sp = new URLSearchParams(window.location.search);
   const tag = sp.get('utm_source') || sp.get('ref') || sp.get('src');
   if(tag) return tag;
-
   const ref = document.referrer || '';
   if(!ref) return sp.get('shop') ? 'QR / Shop Link' : 'Direct / Link';
   try{
@@ -1320,9 +910,7 @@ function detectVisitSource(){
     if(host.includes('instagram')) return 'Instagram';
     if(host.includes('google')) return 'Google';
     return host;
-  }catch(e){
-    return ref.slice(0, 35);
-  }
+  }catch(e){ return ref.slice(0,35); }
 }
 
 function detectDeviceSummary(){
@@ -1332,75 +920,27 @@ function detectDeviceSummary(){
   else if(/iphone|ipad|ipod/i.test(ua)) os = 'iPhone/iOS';
   else if(/windows/i.test(ua)) os = 'Windows';
   else if(/macintosh|mac os x/i.test(ua)) os = 'Mac';
-
-  let br = 'Browser';
-  if(/edg/i.test(ua)) br = 'Edge';
-  else if(/opr|opera/i.test(ua)) br = 'Opera';
-  else if(/chrome|crios/i.test(ua)) br = 'Chrome';
-  else if(/firefox|fxios/i.test(ua)) br = 'Firefox';
-  else if(/safari/i.test(ua)) br = 'Safari';
-
   const kind = /mobile|android|iphone/i.test(ua) ? 'Mobile' : (/tablet|ipad/i.test(ua) ? 'Tablet' : 'Desktop');
-  return `${kind} • ${os} • ${br}`;
+  return `${kind} • ${os}`;
 }
 
-async function fetchJsonWithTimeout(url, ms = 3200){
+async function fetchJsonWithTimeout(url, ms = 3000){
   const ctrl = new AbortController();
   const tm = setTimeout(()=>ctrl.abort(), ms);
   try{
     const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
     clearTimeout(tm);
-    if(!res.ok) return null;
-    return await res.json();
-  }catch(e){
-    clearTimeout(tm);
-    return null;
-  }
-}
-
-function timezoneFallbackGeo(){
-  try{
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if(tz === 'Asia/Karachi') return { city: 'Pakistan (PKT)', region: '', country: 'Pakistan' };
-    if(tz) return { city: tz, region: '', country: 'Unknown' };
-  }catch(e){}
-  return { city: 'Unknown', region: '', country: 'Unknown' };
+    return res.ok ? await res.json() : null;
+  }catch(e){ clearTimeout(tm); return null; }
 }
 
 async function resolveGeoOnce(){
   if(currentGeo.city !== 'Unknown') return currentGeo;
-
   const d1 = await fetchJsonWithTimeout('https://ipwho.is/');
   if(d1 && d1.success !== false && (d1.city || d1.country)){
-    currentGeo = {
-      city: d1.city || 'Unknown',
-      region: d1.region || '',
-      country: d1.country || 'Unknown'
-    };
+    currentGeo = { city: d1.city || 'Unknown', region: d1.region || '', country: d1.country || 'Unknown' };
     return currentGeo;
   }
-
-  const d2 = await fetchJsonWithTimeout('https://freeipapi.com/api/json');
-  if(d2 && (d2.cityName || d2.countryName)){
-    currentGeo = {
-      city: d2.cityName || 'Unknown',
-      region: d2.regionName || '',
-      country: d2.countryName || 'Unknown'
-    };
-    return currentGeo;
-  }
-
-  const d3 = await fetchJsonWithTimeout('https://ipapi.co/json/');
-  if(d3 && (d3.city || d3.country_name)){
-    currentGeo = {
-      city: d3.city || 'Unknown',
-      region: d3.region || '',
-      country: d3.country_name || 'Unknown'
-    };
-    return currentGeo;
-  }
-
-  currentGeo = timezoneFallbackGeo();
   return currentGeo;
 }
 
@@ -1408,72 +948,32 @@ async function trackVisit(pageLabel){
   const idInfo = getVisitorIdentity();
   const geo = await resolveGeoOnce();
   const locStr = [geo.city, geo.region, geo.country].filter(x=>x && x !== 'Unknown').join(', ') || 'Unknown';
-
   if(!activeVisitKey){
     activeVisitKey = `${idInfo.sessionId}_${Date.now()}`;
-    const entry = {
-      key: activeVisitKey,
-      ts: Date.now(),
-      time: new Date().toLocaleString(),
-      visitorId: idInfo.visitorId,
-      visitorType: idInfo.visitorType,
-      visitCount: idInfo.visitCount,
-      location: locStr,
-      source: detectVisitSource(),
-      device: detectDeviceSummary(),
-      page: pageLabel || 'Home Portal'
-    };
-    await fbPut(`visitorLogs/${activeVisitKey}`, entry);
+    await fbPut(`visitorLogs/${activeVisitKey}`, {
+      key: activeVisitKey, ts: Date.now(), time: new Date().toLocaleString(),
+      visitorId: idInfo.visitorId, visitorType: idInfo.visitorType, visitCount: idInfo.visitCount,
+      location: locStr, source: detectVisitSource(), device: detectDeviceSummary(), page: pageLabel || 'Home Portal'
+    });
   } else {
     await fbPut(`visitorLogs/${activeVisitKey}/page`, pageLabel || 'Home Portal');
-    await fbPut(`visitorLogs/${activeVisitKey}/location`, locStr);
-    await fbPut(`visitorLogs/${activeVisitKey}/lastSeen`, new Date().toLocaleString());
   }
 }
 
 async function loadVisitorLogs(){
   const data = await fbGet('visitorLogs');
-  if(!data || typeof data !== 'object'){
-    VISITOR_LOGS = [];
-  } else {
-    VISITOR_LOGS = Object.values(data).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0));
-  }
+  VISITOR_LOGS = data && typeof data === 'object' ? Object.values(data).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0)) : [];
   renderVisitorLogs();
 }
 
 function renderVisitorLogs(){
-  const vTotalEl = $('vTotal');
-  const vUniqueEl = $('vUnique');
-  const vReturnEl = $('vReturn');
-  const vListEl = $('vlist');
-  if(!vListEl) return;
-
-  if(vTotalEl) vTotalEl.innerText = VISITOR_LOGS.length;
-  if(vUniqueEl) vUniqueEl.innerText = new Set(VISITOR_LOGS.map(x=>x.visitorId).filter(Boolean)).size;
-  if(vReturnEl) vReturnEl.innerText = VISITOR_LOGS.filter(x=>x.visitorType==='RETURNING').length;
-
+  if(!$('vlist')) return;
+  $('vTotal').innerText = VISITOR_LOGS.length;
+  $('vUnique').innerText = new Set(VISITOR_LOGS.map(x=>x.visitorId).filter(Boolean)).size;
+  $('vReturn').innerText = VISITOR_LOGS.filter(x=>x.visitorType==='RETURNING').length;
   const q = (($('vq') && $('vq').value) || '').toLowerCase().trim();
-  const rows = VISITOR_LOGS.filter(x=>{
-    if(!q) return true;
-    const blob = `${x.location||''} ${x.source||''} ${x.device||''} ${x.page||''} ${x.visitorId||''} ${x.visitorType||''}`.toLowerCase();
-    return blob.includes(q);
-  }).slice(0, 40);
-
-  vListEl.innerHTML = rows.map(x=>{
-    const ret = x.visitorType === 'RETURNING';
-    return `<div class="vis-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-        <b>📍 ${esc(x.location || 'Unknown')}</b>
-        <span class="badge ${ret?'warn':''}">${ret ? 'Returning #'+(x.visitCount||2) : 'New'}</span>
-      </div>
-      <div class="small" style="margin-top:3px">
-        🌐 <b>Source:</b> ${esc(x.source||'Direct')} • 📄 <b>Page:</b> ${esc(x.page||'Home')}
-      </div>
-      <div class="small" style="color:#94a3b8;margin-top:2px">
-        📱 ${esc(x.device||'')} • 🕒 ${esc(x.time||'')} • <span style="font-family:monospace">${esc(x.visitorId||'')}</span>
-      </div>
-    </div>`;
-  }).join('') || '<p class="small" style="margin:6px 0 0">Abhi koi visitor log nahi mila.</p>';
+  const rows = VISITOR_LOGS.filter(x=>!q || `${x.location||''} ${x.source||''} ${x.device||''} ${x.page||''}`.toLowerCase().includes(q)).slice(0,30);
+  $('vlist').innerHTML = rows.map(x=>`<div class="vis-card"><b>📍 ${esc(x.location||'Unknown')}</b> <span class="badge ${x.visitorType==='RETURNING'?'warn':''}">${x.visitorType==='RETURNING'?'Returning #'+(x.visitCount||2):'New'}</span><div class="small">🌐 ${esc(x.source||'Direct')} • 📄 ${esc(x.page||'Home')} • 📱 ${esc(x.device||'')}</div></div>`).join('') || '<p class="small">Koi visitor log nahi mila.</p>';
 }
 
 async function clearVisitorLogs(){
@@ -1492,53 +992,26 @@ function getCurrentChatMode(){
 
 function syncChatWidget(){
   const mode = getCurrentChatMode();
-  const fab = $('chatFab');
-  const panel = $('chatPanel');
-  if(!mode){
-    fab.classList.add('hidden');
-    panel.classList.add('hidden');
-    activeChatMode = null;
-    return;
-  }
+  const fab = $('chatFab'), panel = $('chatPanel');
+  if(!mode){ fab.classList.add('hidden'); panel.classList.add('hidden'); activeChatMode = null; return; }
   fab.classList.remove('hidden');
-
   if(mode !== activeChatMode){
     activeChatMode = mode;
     $('chatBody').innerHTML = '';
     if(mode === 'dukandar'){
       $('chatTitle').innerText = '🏪 Dukandaar Guide';
-      $('chatModeTag').innerText = 'Shop Setup • QR • Fee';
-      $('chatChips').innerHTML = `
-        <button class="chip-btn" onclick="quickChat('Product kaise add karun?')">➕ Product</button>
-        <button class="chip-btn" onclick="quickChat('QR aur share kaise karun?')">📱 QR / Share</button>
-        <button class="chip-btn" onclick="quickChat('Fee kitni hai?')">💳 Fee & TID</button>
-        <button class="chip-btn" onclick="quickChat('Password lock kaise kaam karta hai?')">🔒 Password</button>
-      `;
-      appendChatMsg('bot', 'Assalam-o-Alaikum Dukandaar bhai! Main aapki dukaan ke QR, products, orders aur fee ke mutabiq madad kar sakta hoon. Kya poochna hai?');
+      $('chatChips').innerHTML = `<button class="chip-btn" onclick="quickChat('Product quality kaise add karun?')">🏷️ Quality</button><button class="chip-btn" onclick="quickChat('Fee kitni hai?')">💳 Fee</button>`;
+      appendChatMsg('bot', 'Assalam-o-Alaikum! Product add karte waqt Quality (e.g. Export, A+, Original) bhi zaroor likhein.');
     } else {
       const sh = S.find(x=>Number(x.id)===Number(cur));
-      const sName = sh ? sh.name : 'Is Dukaan';
-      $('chatTitle').innerText = '🛍️ ' + sName + ' Guide';
-      $('chatModeTag').innerText = 'Products • Prices • Order';
-      $('chatChips').innerHTML = `
-        <button class="chip-btn" onclick="quickChat('Available products aur price bataein')">📋 Items & Price</button>
-        <button class="chip-btn" onclick="quickChat('Order kaise dena hai?')">🛒 Order Process</button>
-        <button class="chip-btn" onclick="quickChat('Payment ke kya options hain?')">💳 Payment</button>
-        <button class="chip-btn" onclick="quickChat('Dukaan kahan hai?')">📍 Location</button>
-      `;
-      appendChatMsg('bot', `Assalam-o-Alaikum! *${sName}* mein khush amdeed. Main aapko yahan ke items, prices, aur WhatsApp order karne ka tareeqa bata sakta hoon.`);
+      $('chatTitle').innerText = '🛍️ ' + (sh ? sh.name : 'Shop') + ' Guide';
+      $('chatChips').innerHTML = `<button class="chip-btn" onclick="quickChat('Order kaise dena hai?')">🛒 Order</button><button class="chip-btn" onclick="quickChat('Dukaan kahan hai?')">📍 Location</button>`;
+      appendChatMsg('bot', `Assalam-o-Alaikum! ${sh?sh.name:'Is dukaan'} se items cart mein add karein aur WhatsApp par order bhejein.`);
     }
   }
 }
 
-function toggleChatBox(){
-  if(!getCurrentChatMode()) return;
-  $('chatPanel').classList.toggle('hidden');
-  if(!$('chatPanel').classList.contains('hidden')){
-    $('chatInput').focus();
-  }
-}
-
+function toggleChatBox(){ if(getCurrentChatMode()) $('chatPanel').classList.toggle('hidden'); }
 function appendChatMsg(sender, text){
   const div = document.createElement('div');
   div.className = sender === 'user' ? 'msg-u' : 'msg-b';
@@ -1546,93 +1019,19 @@ function appendChatMsg(sender, text){
   $('chatBody').appendChild(div);
   $('chatBody').scrollTop = $('chatBody').scrollHeight;
 }
-
-function quickChat(q){
-  if($('chatPanel').classList.contains('hidden')) $('chatPanel').classList.remove('hidden');
-  $('chatInput').value = q;
-  sendChatMsg();
-}
-
-function replyDukandarMode(q){
-  const my = U ? S.find(s=>normPhone(s.phone)===normPhone(U.phone)) : null;
-  const pCount = my && Array.isArray(my.items) ? my.items.length : 0;
-  const fee = calcSubscriptionFee(pCount);
-
-  if(/product|item|add|photo|tasveer|unit/.test(q)){
-    return '➕ Product Add Karne Ka Tareeqa:\n1. "Naya Product Add Karein" mein naam, unit/detail (ya Quick Unit), aur price Rs likhein.\n2. Tasveer ke liye upload box tap karein.\n3. "Product Save Karein" dabayein—product cloud par save ho jayega.';
-  }
-  if(/qr|link|share|print|save/.test(q)){
-    return '📱 QR & Share:\n• Dukaan ka QR box dukaan par lagayein ya "Print QR" karein.\n• "Link Copy" se link copy karein ya "WA Share" se card-style message bhejein.\n• Customer scan karke page save karega aur ghar se order dega.';
-  }
-  if(/fee|jama|tid|payment|bill|rs|500|200/.test(q)){
-    return `💳 Subscription Hisaab:\n• Base fee Rs 500 hai, aur 50 products ke baad har 50 products ke slab par +Rs 200 add hotay hain.\n• Aapki dukaan (${pCount} products) ke mutabiq abhi Rs ${fee.total} banta hai.\n• Payment bhej kar Transaction ID (TID) aur method (JazzCash/Easypaisa/Bank Transfer) submit karein.`;
-  }
-  if(/pass|password|pin|lock|login/.test(q)){
-    return '🔒 Password Lock:\n• Aapka phone + password aapki dukaan ko protect karta hai.\n• Upar "🔒 Password" button se aap password badal sakte hain.';
-  }
-  return '🏪 Dukandaar Guide:\nAap mujh se *product add karne*, *QR/link share karne*, *fee & TID*, ya *password* ke baray mein pooch sakte hain.';
-}
-
-function replyCustomerMode(q){
-  const sh = S.find(x=>Number(x.id)===Number(cur));
-  if(!sh) return 'Is dukaan ki detail abhi load nahi hui.';
-  const items = Array.isArray(sh.items) ? sh.items : [];
-
-  if(/order|cart|kaise|whatsapp|book|save/.test(q)){
-    return `🛒 Order Ka Tareeqa (${sh.name}):\n1. Search bar ya list se item ke samne "+ Add" dabayein.\n2. Neeche apna naam, phone number, aur ghar ka mukammal address likhein.\n3. Payment status chunein aur "📲 WhatsApp Pe Order Bhejein" dabayein.\n• Behtar hai is page ko bookmark/save kar lein.`;
-  }
-  if(/pay|payment|cod|cash|online/.test(q)){
-    return '💳 Payment Options:\n• Aap "Cash on Delivery (COD)" ya "Payment Confirmed / Online Paid" select kar sakte hain.\n• Online paid ki soorat mein payment/TID note bhi likh sakte hain.';
-  }
-  if(/kahan|location|address|area|timing|category/.test(q)){
-    return `📍 Dukaan Ki Maloomat:\n• Naam: ${sh.name}\n• Category: ${sh.type || 'General'}\n• Area: ${sh.area || 'Pakistan'}\n• Status: ${sh.sub || 'FREE'}`;
-  }
-
-  const words = q.replace(/[^\w\s]/g,' ').split(/\s+/).filter(w=>w.length >= 2);
-  const matched = items.filter(it=>{
-    const hay = `${it.n||''} ${it.u||''}`.toLowerCase();
-    return words.some(w=>hay.includes(w));
-  });
-
-  if(matched.length){
-    const listStr = matched.slice(0, 6).map(it=>`• ${it.n}${it.u?' ('+it.u+')':''} — Rs ${it.pr}`).join('\n');
-    return `🛍️ Milte Julte Items (${sh.name}):\n${listStr}\n\nUpar list mein "+ Add" kar ke aap order bana sakte hain.`;
-  }
-
-  if(/product|item|price|rate|menu|list|kya hai|available/.test(q)){
-    if(!items.length) return `Is waqt ${sh.name} mein koi product list nahi hai.`;
-    const topStr = items.slice(0, 6).map(it=>`• ${it.n}${it.u?' ('+it.u+')':''} — Rs ${it.pr}`).join('\n');
-    return `📋 ${sh.name} Ke Items:\n${topStr}${items.length>6?`\n...aur ${items.length-6} mazeed items list mein hain.`:''}`;
-  }
-
-  return `🛍️ *${sh.name}* Guide:\nAap kisi khas item ka naam/price, order ka tareeqa, payment option, ya dukaan ka address pooch sakte hain.`;
-}
-
+function quickChat(q){ $('chatPanel').classList.remove('hidden'); $('chatInput').value = q; sendChatMsg(); }
 function sendChatMsg(){
-  const raw = ($('chatInput').value || '').trim();
-  if(!raw) return;
-  const mode = getCurrentChatMode();
-  if(!mode) return;
-
-  appendChatMsg('user', raw);
-  $('chatInput').value = '';
-
+  const raw = ($('chatInput').value||'').trim(); if(!raw) return;
+  appendChatMsg('user', raw); $('chatInput').value = '';
   const q = raw.toLowerCase();
-  const ans = mode === 'dukandar' ? replyDukandarMode(q) : replyCustomerMode(q);
-  setTimeout(()=>appendChatMsg('bot', ans), 140);
+  const ans = getCurrentChatMode() === 'dukandar'
+    ? (/qual|add|prod/.test(q) ? 'Product form mein Name, Unit, Quality aur Price bhar kar Save karein.' : 'Base fee Rs 500 + har 50 products par +Rs 200.')
+    : 'Items mein + Add dabayein, Cart tab mein quantity/total check karein, aur WhatsApp par order bhejein.';
+  setTimeout(()=>appendChatMsg('bot', ans), 120);
 }
 
-async function syncShopToCloud(shopObj){
-  svLocal();
-  if(!shopObj || !shopObj.id) return;
-  await fbPut(`shops/${shopObj.id}`, shopObj);
-}
-
-async function syncPayReqToCloud(reqObj){
-  svLocal();
-  if(!reqObj || !reqObj.id) return;
-  await fbPut(`payRequests/${reqObj.id}`, reqObj);
-}
+async function syncShopToCloud(shopObj){ svLocal(); if(shopObj && shopObj.id) await fbPut(`shops/${shopObj.id}`, shopObj); }
+async function syncPayReqToCloud(reqObj){ svLocal(); if(reqObj && reqObj.id) await fbPut(`payRequests/${reqObj.id}`, reqObj); }
 
 async function loadCloudData(targetShopId){
   if(targetShopId){
@@ -1640,31 +1039,15 @@ async function loadCloudData(targetShopId){
     if(single){
       single.items = Array.isArray(single.items) ? single.items : [];
       const idx = S.findIndex(x=>Number(x.id)===Number(targetShopId));
-      if(idx >= 0) S[idx] = single;
-      else S.push(single);
+      if(idx >= 0) S[idx] = single; else S.push(single);
       svLocal();
     }
     return;
   }
-
-  const [shopsData, reqsData, accData] = await Promise.all([
-    fbGet('shops'),
-    fbGet('payRequests'),
-    fbGet('adminAccount')
-  ]);
-
-  if(shopsData && typeof shopsData === 'object'){
-    S = Object.values(shopsData).filter(Boolean).map(x=>({
-      ...x,
-      items: Array.isArray(x.items) ? x.items : []
-    }));
-  }
-  if(reqsData && typeof reqsData === 'object'){
-    P = Object.values(reqsData).filter(Boolean);
-  }
-  if(accData && typeof accData === 'object'){
-    ADM_ACC = accData;
-  }
+  const [shopsData, reqsData, accData] = await Promise.all([fbGet('shops'), fbGet('payRequests'), fbGet('adminAccount')]);
+  if(shopsData && typeof shopsData === 'object') S = Object.values(shopsData).filter(Boolean).map(x=>({...x, items:Array.isArray(x.items)?x.items:[]}));
+  if(reqsData && typeof reqsData === 'object') P = Object.values(reqsData).filter(Boolean);
+  if(accData && typeof accData === 'object') ADM_ACC = accData;
   svLocal();
 }
 
@@ -1672,292 +1055,177 @@ const urlParams = new URLSearchParams(window.location.search);
 const lockedShopId = urlParams.get('shop') ? Number(urlParams.get('shop')) : null;
 
 function notify(msg){
-  const t=$('toast');
-  t.innerText=msg;
-  t.classList.add('show');
-  clearTimeout(t._tm);
-  t._tm=setTimeout(()=>t.classList.remove('show'),2600);
+  const t = $('toast'); t.innerText = msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 2500);
 }
-
 function copyText(txt, label='Link'){
   if(!txt) return;
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(txt).then(()=>notify('📋 '+label+' copy ho gaya!'));
-  } else {
-    prompt('Copy kar lein:', txt);
-  }
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>notify('📋 '+label+' copy ho gaya!'));
+  else prompt('Copy kar lein:', txt);
 }
-
 function setRole(role, el){
   $('r').value = role;
-  document.querySelectorAll('.r-tab').forEach(t=>{
-    t.classList.toggle('active', t.getAttribute('data-role') === role);
-  });
-  if(role==='admin'){
-    $('pin').classList.remove('hidden');
-    $('dukPass').classList.add('hidden');
-  } else {
-    $('pin').classList.add('hidden');
-    $('dukPass').classList.remove('hidden');
-  }
+  document.querySelectorAll('#roleTabs .mode-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-role') === role));
+  $('pin').classList.toggle('hidden', role !== 'admin');
+  $('dukPass').classList.toggle('hidden', role === 'admin');
 }
-
 function updateHero(){
   $('statShops').innerText = S.length;
-  let totalP = S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
-  $('statProds').innerText = totalP;
+  $('statProds').innerText = S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
 }
 
 async function toggleScanner(){
-  if(!$('scannerArea').classList.contains('hidden')){
-    stopScanner();
-    return;
-  }
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    return notify('⚠️ Is browser mein camera support nahi — neeche link/ID paste karein');
-  }
+  if(!$('scannerArea').classList.contains('hidden')){ stopScanner(); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return notify('⚠️ Camera support nahi — link/ID paste karein');
   try{
     $('scannerArea').classList.remove('hidden');
-    $('scanStatus').innerText = 'Camera khul raha hai...';
     scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    const vid = $('scanVideo');
-    vid.srcObject = scanStream;
-    await vid.play();
-
+    const vid = $('scanVideo'); vid.srcObject = scanStream; await vid.play();
     if('BarcodeDetector' in window){
       const detector = new BarcodeDetector({ formats: ['qr_code'] });
-      $('scanStatus').innerText = '📷 Camera ko dukaan ke QR code par rakhein...';
       scanTimer = setInterval(async ()=>{
         try{
           const codes = await detector.detect(vid);
-          if(codes && codes.length){
-            const raw = codes[0].rawValue || '';
-            stopScanner();
-            handleScannedValue(raw);
-          }
+          if(codes && codes.length){ stopScanner(); handleScannedValue(codes[0].rawValue || ''); }
         }catch(e){}
       }, 450);
-    } else {
-      $('scanStatus').innerText = '⚠️ Auto QR scan is browser mein nahi hai — mobile ke Google Lens / Camera se scan karein ya neeche link paste karein';
     }
-  }catch(e){
-    stopScanner();
-    notify('⚠️ Camera permission nahi mili — neeche link/ID paste karein');
-  }
+  }catch(e){ stopScanner(); notify('⚠️ Camera permission nahi mili'); }
 }
-
 function stopScanner(){
   if(scanTimer){ clearInterval(scanTimer); scanTimer = null; }
-  if(scanStream){
-    scanStream.getTracks().forEach(t=>t.stop());
-    scanStream = null;
-  }
+  if(scanStream){ scanStream.getTracks().forEach(t=>t.stop()); scanStream = null; }
   $('scannerArea').classList.add('hidden');
 }
-
 async function handleScannedValue(raw){
   let id = null;
   if(raw.includes('shop=')){
-    try{
-      const u = new URL(raw);
-      id = Number(u.searchParams.get('shop'));
-    }catch(e){
-      const m = raw.match(/shop=(\d+)/);
-      if(m) id = Number(m[1]);
-    }
-  } else if(/^\d+$/.test(raw.trim())){
-    id = Number(raw.trim());
-  }
-
-  if(!id) return notify('❌ Yeh ApniDukaan ka valid QR nahi hai');
-  notify('🔍 Dukaan load ho rahi hai...');
+    try{ id = Number(new URL(raw).searchParams.get('shop')); }
+    catch(e){ const m = raw.match(/shop=(\d+)/); if(m) id = Number(m[1]); }
+  } else if(/^\d+$/.test(raw.trim())) id = Number(raw.trim());
+  if(!id) return notify('❌ Valid QR nahi hai');
   await loadCloudData(id);
   const target = S.find(x=>Number(x.id)===id && x.on!==false);
-  if(target){
-    openShop(id);
-  } else {
-    notify('⚠️ Dukaan nahi mili ya band hai');
-  }
+  if(target) openShop(id); else notify('⚠️ Dukaan nahi mili ya band hai');
 }
-
-function openManualShop(){
-  const val = ($('manualShopInput').value||'').trim();
-  if(!val) return notify('⚠️ Dukaan ka link ya ID likhein');
-  handleScannedValue(val);
-}
-
+function openManualShop(){ handleScannedValue(($('manualShopInput').value||'').trim()); }
 function goHome(){
   stopScanner();
-  if(window.location.search.includes('shop=')){
-    window.location.href = window.location.origin + window.location.pathname;
-  } else {
-    show();
-  }
+  if(window.location.search.includes('shop=')) window.location.href = window.location.origin + window.location.pathname;
+  else show();
 }
 
 function handleImg(input){
-  const file = input.files[0];
-  if(!file) return;
+  const file = input.files[0]; if(!file) return;
   const reader = new FileReader();
-  reader.onload = function(e){
+  reader.onload = e=>{
     const img = new Image();
-    img.onload = function(){
+    img.onload = ()=>{
       const canvas = document.createElement('canvas');
       const maxSize = 220;
       let w = img.width, h = img.height;
-      if(w > h){
-        if(w > maxSize){ h *= maxSize/w; w = maxSize; }
-      } else {
-        if(h > maxSize){ w *= maxSize/h; h = maxSize; }
-      }
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      tempImg = canvas.toDataURL('image/jpeg', 0.65);
-      $('imgPrev').src = tempImg;
-      $('imgPrev').classList.remove('hidden');
-      notify('📸 Tasveer select ho gayi!');
+      if(w>h){ if(w>maxSize){ h*=maxSize/w; w=maxSize; } }
+      else { if(h>maxSize){ w*=maxSize/h; h=maxSize; } }
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      tempImg = canvas.toDataURL('image/jpeg',0.65);
+      $('imgPrev').src = tempImg; $('imgPrev').classList.remove('hidden');
     };
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
 }
 
-$('robot').addEventListener('change',()=>{
-  if($('robot').checked){
-    $('rTick').innerText='✅';
-    notify('✅ Security verified!');
-  } else {
-    $('rTick').innerText='';
-  }
-});
+$('robot').addEventListener('change',()=>{ $('rTick').innerText = $('robot').checked ? '✅' : ''; });
 
 async function go(){
-  let n=$('n').value.trim(),p=$('p').value.trim(),r=$('r').value,pin=$('pin').value.trim(),dPass=$('dukPass').value.trim();
-  if(!n||!p)return notify('⚠️ Naam aur Phone Number likhein!');
-  if(!$('robot').checked)return notify('⚠️ Pehle Security Verify tick karein!');
+  const n=$('n').value.trim(), p=$('p').value.trim(), r=$('r').value, pin=$('pin').value.trim(), dPass=$('dukPass').value.trim();
+  if(!n||!p) return notify('⚠️ Naam aur Phone Number likhein!');
+  if(!$('robot').checked) return notify('⚠️ Security Verify tick karein!');
 
   if(r==='admin'){
-    let adminPin=localStorage.getItem('adminPin')||'1234';
-    if(pin!==adminPin)return notify('❌ Admin PIN ghalat hai! (Default: '+adminPin+')');
-    U={name:n,phone:p,role:'admin',pin:pin||'1234'};
+    const adminPin = localStorage.getItem('adminPin') || '1234';
+    if(pin !== adminPin) return notify('❌ Admin PIN ghalat hai!');
+    U = { name:n, phone:p, role:'admin', pin:pin||'1234' };
   } else {
-    if(!dPass || dPass.length < 4)return notify('⚠️ Dukandaar Password / PIN kam az kam 4 characters ka likhein!');
+    if(!dPass || dPass.length < 4) return notify('⚠️ Password kam az kam 4 characters ka likhein!');
     await loadCloudData();
     const cleanP = normPhone(p);
     const existingShop = S.find(s=>normPhone(s.phone)===cleanP);
-    if(existingShop && existingShop.pass && existingShop.pass !== dPass){
-      return notify('🔒 Is dukaan ka password ghalat hai! Sirf asli dukandaar dakhil ho sakta hai.');
-    }
-    if(existingShop && !existingShop.pass){
-      existingShop.pass = dPass;
-      await syncShopToCloud(existingShop);
-    }
-    U={name:n,phone:p,role:'dukandar',pass:dPass};
+    if(authMode === 'signup' && existingShop) return notify('⚠️ Is number par dukaan pehle se hai — Login karein.');
+    if(existingShop && existingShop.pass && existingShop.pass !== dPass) return notify('🔒 Password ghalat hai!');
+    if(existingShop && !existingShop.pass){ existingShop.pass = dPass; await syncShopToCloud(existingShop); }
+    U = { name:n, phone:p, role:'dukandar', pass:dPass };
   }
 
-  localStorage.setItem('u',JSON.stringify(U));
+  localStorage.setItem('u', JSON.stringify(U));
+  closeAuthModal();
   stopScanner();
-  triggerLoginBurst();
   notify('🎉 Khush Amdeed, '+n+'!');
-  setTimeout(()=>{ show(); }, 450);
+  show();
 }
 
-function out(){localStorage.removeItem('u');location.reload()}
-function reset(){if(confirm('Local cache reset karna hai?')){localStorage.clear();location.reload()}}
+function out(){ localStorage.removeItem('u'); location.reload(); }
+function reset(){ if(confirm('Local cache reset karna hai?')){ localStorage.clear(); location.reload(); } }
 
 async function changeDukPass(){
   const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
-  let np = prompt('Naya Dukandaar Password / PIN likhein (kam az kam 4 characters):');
-  if(!np) return;
-  np = np.trim();
-  if(np.length < 4) return notify('⚠️ Password kam az kam 4 characters ka hona chahiye!');
-  U.pass = np;
-  localStorage.setItem('u', JSON.stringify(U));
-  if(my){
-    my.pass = np;
-    await syncShopToCloud(my);
-  }
-  notify('🔒 Dukandaar password save aur cloud sync ho gaya!');
+  let np = prompt('Naya Password (min 4 chars):');
+  if(!np || np.trim().length<4) return notify('⚠️ Kam az kam 4 characters!');
+  U.pass = np.trim(); localStorage.setItem('u', JSON.stringify(U));
+  if(my){ my.pass = U.pass; await syncShopToCloud(my); }
+  notify('🔒 Password update ho gaya!');
 }
 
 function changePin(){
-  let np=prompt('Naya PIN likhein (4 digits):');
-  if(!np)return;
-  if(np.length<4)return notify('⚠️ 4 number ka PIN likhein!');
-  U.pin=np;
-  localStorage.setItem('u',JSON.stringify(U));
-  if(U.role==='admin'){localStorage.setItem('adminPin',np)}
-  notify('✅ PIN tabdeel ho gaya: '+np);
+  let np = prompt('Naya Admin PIN (4 digits):');
+  if(!np || np.length<4) return notify('⚠️ 4 digits ka PIN likhein!');
+  U.pin = np; localStorage.setItem('u', JSON.stringify(U)); localStorage.setItem('adminPin', np);
+  notify('✅ PIN tabdeel ho gaya!');
 }
 
 async function show(){
   ['login','detail','duk','adm'].forEach(x=>$(x).classList.add('hidden'));
+  $('customerBottomNav').classList.add('hidden');
   updateHero();
 
   if(lockedShopId){
     await loadCloudData(lockedShopId);
     const targetShop = S.find(x=>Number(x.id)===lockedShopId && x.on!==false);
-    if(targetShop){
-      openShop(lockedShopId);
-      return;
-    } else {
-      $('login').classList.remove('hidden');
-      syncChatWidget();
-      trackVisit('Home Portal (Invalid Shop Link)');
-      notify('⚠️ Dukaan ka link inactive ya ghalat hai');
-      return;
-    }
+    if(targetShop){ openShop(lockedShopId); return; }
+    $('login').classList.remove('hidden'); syncChatWidget(); trackVisit('Home Portal (Invalid Link)'); return;
   }
 
   await loadCloudData();
   updateHero();
 
-  if(!U){
-    $('login').classList.remove('hidden');
-    syncChatWidget();
-    trackVisit('Home Portal');
-    return;
-  }
+  if(!U){ $('login').classList.remove('hidden'); syncChatWidget(); trackVisit('Home Portal'); return; }
 
   if(U.role==='dukandar'){
-    const cleanP = normPhone(U.phone);
-    const my = S.find(s=>normPhone(s.phone)===cleanP);
-    if(my && my.pass && U.pass !== my.pass){
-      localStorage.removeItem('u');
-      U = null;
-      $('login').classList.remove('hidden');
-      syncChatWidget();
-      trackVisit('Home Portal (Expired Session)');
-      notify('🔒 Session expire ho gaya — dobara sahi password ke sath login karein');
-      return;
-    }
-    $('duk').classList.remove('hidden');
-    $('dn2').innerText=U.name+' (Dukandaar)';
-    syncChatWidget();
-    trackVisit('Dukandaar Panel');
-    myShop();
+    const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+    if(my && my.pass && U.pass !== my.pass){ localStorage.removeItem('u'); U=null; $('login').classList.remove('hidden'); return; }
+    $('duk').classList.remove('hidden'); $('dn2').innerText = U.name+' (Dukandaar)';
+    syncChatWidget(); trackVisit('Dukandaar Panel'); myShop();
   } else {
-    $('adm').classList.remove('hidden');
-    syncChatWidget();
-    trackVisit('Admin Dashboard');
-    admin();
+    $('adm').classList.remove('hidden'); syncChatWidget(); trackVisit('Admin Dashboard'); admin();
   }
 }
 
 function openShop(id){
-  cur=id;cart=[];
-  let s=S.find(x=>Number(x.id)===Number(id));
+  cur = id; cart = []; selectedPill = 'All';
+  const s = S.find(x=>Number(x.id)===Number(id));
   if(!s) return;
   $('login').classList.add('hidden');
   $('detail').classList.remove('hidden');
+  $('customerBottomNav').classList.remove('hidden');
+  switchCustomerTab('shop');
 
-  $('dn').innerText=s.name;
-  $('di').innerText=s.type+' • '+s.area;
-  $('dp').innerText=s.sub||'FREE';
-  $('dl').innerText=s.logo||'🏪';
-  $('prodSearch').value='';
+  $('dn').innerText = s.name;
+  $('di').innerText = (s.type||'Shop')+' • '+(s.area||'');
+  $('dp').innerText = s.sub || 'FREE';
+  $('dl').innerText = s.logo || '🏪';
+  $('prodSearch').value = '';
+  buildCatPills(s.items||[]);
   renderShopProds(s.items||[]);
   rc();
   togglePayNote();
@@ -1965,316 +1233,238 @@ function openShop(id){
   trackVisit('Shop: ' + s.name);
 }
 
+function switchCustomerTab(tab){
+  $('secShop').classList.toggle('hidden', tab !== 'shop');
+  $('secCart').classList.toggle('hidden', tab !== 'cart');
+  $('bnavShop').classList.toggle('active', tab === 'shop');
+  $('bnavCart').classList.toggle('active', tab === 'cart');
+}
+
+function buildCatPills(items){
+  const quals = ['All', ...new Set((items||[]).map(p=>(p.q||'').trim()).filter(Boolean))];
+  $('catPills').innerHTML = quals.map(q=>`<button type="button" class="cat-pill ${selectedPill===q?'active':''}" onclick="selectPill(decodeURIComponent('${encodeURIComponent(q)}'))">${esc(q)}</button>`).join('');
+}
+function selectPill(q){
+  selectedPill = q;
+  const s = S.find(x=>Number(x.id)===Number(cur));
+  if(!s) return;
+  buildCatPills(s.items||[]);
+  filterShopProds();
+}
+
 function togglePayNote(){
-  const val = $('pay').value;
-  if(val.includes('Confirmed')){
-    $('payRef').classList.remove('hidden');
-  } else {
-    $('payRef').classList.add('hidden');
-    $('payRef').value = '';
-  }
+  const confirmed = $('pay').value.includes('Confirmed');
+  $('payRef').classList.toggle('hidden', !confirmed);
+  if(!confirmed) $('payRef').value = '';
 }
 
 function filterShopProds(){
-  let s=S.find(x=>Number(x.id)===Number(cur));
+  const s = S.find(x=>Number(x.id)===Number(cur));
   if(!s) return;
-  let q=($('prodSearch').value||'').toLowerCase();
-  renderShopProds(s.items||[], q);
+  renderShopProds(s.items||[], ($('prodSearch').value||'').toLowerCase().trim());
 }
 
 function renderShopProds(items, q=''){
   let html = '';
-  let visIdx = 0;
   items.forEach((p, idx)=>{
-    const searchStr = (p.n + ' ' + (p.u||'')).toLowerCase();
-    if(q && !searchStr.includes(q)) return;
-    const delay = Math.min(visIdx * 45, 360);
-    visIdx++;
-    let media = p.img
-      ? `<img src="${p.img}" class="prod-img" alt="${esc(p.n)}">`
-      : `<div class="prod-placeholder">🛍️</div>`;
-    let unitHtml = p.u ? `<span class="unit-tag">${esc(p.u)}</span>` : '';
-    html += `<div class="prod-card" style="animation-delay:${delay}ms">
-      ${media}
-      <div style="flex:1">
-        <b style="font-size:15px;display:block">${esc(p.n)}</b>
-        ${unitHtml}
-        <span class="price">Rs ${p.pr}</span>
+    const qual = (p.q||'').trim();
+    if(selectedPill !== 'All' && qual.toLowerCase() !== selectedPill.toLowerCase()) return;
+    const hay = `${p.n||''} ${p.u||''} ${qual}`.toLowerCase();
+    if(q && !hay.includes(q)) return;
+    const media = p.img
+      ? `<img src="${p.img}" class="grid-img" alt="${esc(p.n)}">`
+      : `<div class="grid-placeholder">🛍️</div>`;
+    html += `<div class="grid-card">
+      <div>
+        ${media}
+        <b style="font-size:14.5px;color:#062e20;display:block;margin-top:7px">${esc(p.n)}</b>
+        ${p.u?`<span class="unit-tag">${esc(p.u)}</span>`:''}
+        ${qual?`<span class="qual-tag">${esc(qual)}</span>`:''}
+        <span class="price">Rs ${Number(p.pr||0)}</span>
       </div>
-      <button style="width:auto;padding:8px 13px;margin:0" onclick="add(${idx})">+ Add</button>
+      <button class="wa" style="min-height:40px;font-size:13px;margin-top:8px" onclick="add(${idx})">WhatsApp Order +</button>
     </div>`;
   });
-  $('prods').innerHTML = html || '<p class="small" style="text-align:center;padding:10px">Koi product nahi mila</p>';
+  $('prods').innerHTML = html || '<p class="small" style="grid-column:1/-1;text-align:center;padding:12px">Koi product nahi mila</p>';
 }
 
 function add(i){
-  let s=S.find(x=>Number(x.id)===Number(cur));
-  cart.push(s.items[i]);
+  const s = S.find(x=>Number(x.id)===Number(cur));
+  const item = s.items[i];
+  const existing = cart.find(c=>c.idx===i);
+  if(existing) existing.qty += 1;
+  else cart.push({ idx:i, n:item.n, u:item.u||'', q:item.q||'', pr:Number(item.pr||0), qty:1 });
   rc();
-  notify('🛒 '+s.items[i].n+' cart mein add ho gaya!');
+  notify('🛒 '+item.n+' cart mein add ho gaya!');
+}
+
+function changeQty(pos, delta){
+  if(!cart[pos]) return;
+  cart[pos].qty += delta;
+  if(cart[pos].qty <= 0) cart.splice(pos, 1);
+  rc();
 }
 
 function rc(){
-  if(!cart.length){$('cart').innerHTML='🛒 Cart khaali hai';return}
-  let t=cart.reduce((a,b)=>a+ +b.pr,0);
-  $('cart').innerHTML=cart.map(c=>`• ${esc(c.n)}${c.u?' ('+esc(c.u)+')':''} — <b>Rs ${c.pr}</b>`).join('<br>')+`<hr style="border:0;border-top:1px dashed #10b981;margin:8px 0"><b style="color:#059669;font-size:16px">Total: Rs ${t}</b>`;
+  const totalQty = cart.reduce((a,b)=>a+b.qty, 0);
+  $('bnavCartCount').innerText = totalQty;
+  if(!cart.length){ $('cart').innerHTML = '🛒 Cart khaali hai'; return; }
+  const grandTotal = cart.reduce((sum,c)=>sum + (c.qty * c.pr), 0);
+  $('cart').innerHTML = cart.map((c,pos)=>`
+    <div class="cart-row">
+      <div>
+        <b>${esc(c.n)}</b> ${c.q?`<span class="qual-tag">${esc(c.q)}</span>`:''}
+        <div class="small">Rs ${c.pr} × ${c.qty} = <b>Rs ${c.pr*c.qty}</b></div>
+      </div>
+      <div class="qty-ctrl">
+        <button type="button" class="b qty-btn" onclick="changeQty(${pos},-1)">-</button>
+        <b>${c.qty}</b>
+        <button type="button" class="qty-btn" onclick="changeQty(${pos},1)">+</button>
+      </div>
+    </div>
+  `).join('') + `<div style="margin-top:10px;display:flex;justify-content:space-between;font-size:16px"><b>Grand Total (${totalQty} items):</b><b style="color:#047857">Rs ${grandTotal}</b></div>`;
 }
 
 async function order(){
-  let s=S.find(x=>Number(x.id)===Number(cur));
-  let custName = ($('cNameOrder').value || '').trim();
-  let custPhone = ($('cPhoneOrder').value || '').trim();
-  let a=$('addr').value.trim();
-  if(!cart.length)return notify('⚠️ Pehle Product Add karein!');
-  if(!custName)return notify('⚠️ Apna Naam likhein!');
-  if(!custPhone)return notify('⚠️ Apna Phone Number likhein!');
-  if(!a)return notify('⚠️ Ghar ka Address likhein!');
+  const s = S.find(x=>Number(x.id)===Number(cur));
+  const custName = ($('cNameOrder').value||'').trim(), custPhone = ($('cPhoneOrder').value||'').trim(), a = $('addr').value.trim();
+  if(!cart.length) return notify('⚠️ Pehle Product Add karein!');
+  if(!custName || !custPhone || !a) return notify('⚠️ Naam, Phone aur Address likhein!');
 
-  let orderNo = 'ORD-' + Date.now().toString().slice(-6);
-  let t=cart.reduce((x,y)=>x+ +y.pr,0);
-  let payStatus=$('pay').value;
-  let payNote=$('payRef').value.trim();
-  let payLine = payNote ? `${payStatus} (${payNote})` : payStatus;
+  const waNum = normPhone(s.whats);
+  if(!waNum) return notify('⚠️ Dukaan ka WhatsApp number valid nahi hai');
 
-  let msg=`*NEW ORDER - ${s.name}*%0A`
-      +`Order No: *${orderNo}*%0A`
-      +`Customer: ${custName}%0A`
-      +`Phone: ${custPhone}%0A`
-      +`Address: ${a}%0A%0A`
-      +`*Products Detail:*%0A`
-      +cart.map(c=>`• ${c.n}${c.u?' ['+c.u+']':''} — Rs ${c.pr}`).join('%0A')
-      +`%0A%0A*Total Amount: Rs ${t}*%0A`
-      +`Payment Status: *${payLine}*`;
+  const orderNo = 'ORD-' + Date.now().toString().slice(-6);
+  const grandTotal = cart.reduce((sum,c)=>sum + (c.qty * c.pr), 0);
+  const payLine = $('payRef').value.trim() ? `${$('pay').value} (${$('payRef').value.trim()})` : $('pay').value;
 
-  const ordObj = {no:orderNo,c:custName,ph:custPhone,addr:a,t:t,p:payLine,time:new Date().toLocaleString()};
-  let o=JSON.parse(localStorage.getItem('o'+s.id)||'[]');
-  o.push(ordObj);
-  localStorage.setItem('o'+s.id,JSON.stringify(o));
+  const lines = cart.map(c=>`• ${c.n}${c.q?' ['+c.q+']':''}${c.u?' ('+c.u+')':''} × ${c.qty} = Rs ${c.pr*c.qty}`).join('\n');
+  const msg = `*NEW ORDER - ${s.name}*\nOrder No: *${orderNo}*\nCustomer: ${custName}\nPhone: ${custPhone}\nAddress: ${a}\n\n*Items:*\n${lines}\n\n*Grand Total: Rs ${grandTotal}*\nPayment: *${payLine}*`;
+
+  const ordObj = { no:orderNo, c:custName, ph:custPhone, addr:a, t:grandTotal, p:payLine, items:cart, time:new Date().toLocaleString() };
+  const o = JSON.parse(localStorage.getItem('o'+s.id)||'[]'); o.push(ordObj);
+  localStorage.setItem('o'+s.id, JSON.stringify(o));
   await fbPut(`orders/${s.id}/${orderNo}`, ordObj);
 
-  window.open(`https://wa.me/${s.whats}?text=${msg}`,'_blank');
-  cart=[];rc();$('payRef').value='';
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
+  cart = []; rc(); $('payRef').value = '';
   notify('🚀 Order ' + orderNo + ' WhatsApp par bhej diya gaya!');
 }
 
-function getShopUrl(shopId){
-  const base = window.location.origin + window.location.pathname;
-  return `${base}?shop=${shopId}`;
+function shareCurrentShop(){ copyText(getShopUrl(cur), 'Shop Link'); }
+function chatCurrentShopWA(){
+  const s = S.find(x=>Number(x.id)===Number(cur));
+  const waNum = s && normPhone(s.whats);
+  if(waNum) window.open(`https://wa.me/${waNum}?text=${encodeURIComponent('Assalam-o-Alaikum ' + s.name)}`, '_blank');
 }
 
-function copyShopLink(){
-  copyText($('shopLinkBox').innerText, 'Dukaan QR Link');
-}
-
+function getShopUrl(shopId){ return `${window.location.origin}${window.location.pathname}?shop=${shopId}`; }
+function copyShopLink(){ copyText($('shopLinkBox').innerText, 'Dukaan QR Link'); }
 function shareShopWA(){
   const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
   if(!my) return;
   const link = getShopUrl(my.id);
-  const text = `━━━━━━━━━━━━━━━━━━━━%0A`
-      +`🏪 *${my.name}* — *ApniDukaan Card*%0A`
-      +`📂 Category: ${my.type || 'General'}%0A`
-      +`📍 Location: ${my.area || 'Pakistan'}%0A`
-      +`📲 Direct WhatsApp Order & QR Store%0A`
-      +`━━━━━━━━━━━━━━━━━━━━%0A`
-      +`🔖 Page save karein aur yahan se order dein:%0A`
-      +`${encodeURIComponent(link)}`;
-  window.open(`https://wa.me/?text=${text}`,'_blank');
+  window.open(`https://wa.me/?text=${encodeURIComponent('🏪 *'+my.name+'* — ApniDukaan\n'+link)}`, '_blank');
 }
 
 async function mk(){
-  let n=$('sn').value.trim(),w=$('sw').value.trim();
-  if(!n||!w)return notify('⚠️ Dukaan ka naam aur WhatsApp zaroori hai!');
-  if(!U.pass || U.pass.length < 4)return notify('⚠️ Password set hona zaroori hai!');
-  if(S.find(s=>normPhone(s.phone)===normPhone(U.phone)))return notify('⚠️ Aap ki dukaan pehle se maujood hai!');
-  const newShop = {
-    id:Date.now(),owner:U.name,phone:U.phone,pass:U.pass,name:n,
-    type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',
-    whats:w,logo:'🏪',on:true,sub:'FREE TRIAL',items:[]
-  };
+  const n=$('sn').value.trim(), w=normPhone($('sw').value.trim());
+  if(!n||!w) return notify('⚠️ Dukaan ka naam aur WhatsApp zaroori hai!');
+  if(S.find(s=>normPhone(s.phone)===normPhone(U.phone))) return notify('⚠️ Dukaan pehle se maujood hai!');
+  const newShop = { id:Date.now(), owner:U.name, phone:U.phone, pass:U.pass, name:n, type:$('st').value.trim()||'General', area:$('sa').value.trim()||'Lahore', whats:w, logo:'🏪', on:true, sub:'FREE TRIAL', items:[] };
   S.push(newShop);
   await syncShopToCloud(newShop);
-  notify('🎉 Mubarak Ho! Password-protected dukaan live ho gayi!');
+  notify('🎉 Dukaan live ho gayi!');
   myShop();
 }
 
 async function myShop(){
-  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
-  if(!my){$('create').classList.remove('hidden');$('mine').classList.add('hidden');return}
-  $('create').classList.add('hidden');$('mine').classList.remove('hidden');
-  $('mn').innerText=my.name;$('md').innerText=my.type+' • '+my.area;
-  $('ms').innerText=my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
-  $('ms').className='badge '+(my.on===false?'red':'');
+  const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  if(!my){ $('create').classList.remove('hidden'); $('mine').classList.add('hidden'); return; }
+  $('create').classList.add('hidden'); $('mine').classList.remove('hidden');
+  $('mn').innerText = my.name; $('md').innerText = my.type+' • '+my.area;
+  $('ms').innerText = my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
+  $('ms').className = 'badge '+(my.on===false?'red':'');
 
   const shopLink = getShopUrl(my.id);
-  $('shopLinkBox').innerText = shopLink;
-  $('qrShopTitle').innerText = my.name;
+  $('shopLinkBox').innerText = shopLink; $('qrShopTitle').innerText = my.name;
   $('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shopLink)}`;
 
   const feeInfo = calcSubscriptionFee((my.items||[]).length);
-  let accHtml = `<div class="fee-calc-box">
-    <b>📊 Aap Ki Jama Karwane Wali Raqam: Rs ${feeInfo.total}</b><br>
-    <span>Products: <b>${feeInfo.count}</b> | Base Charge: <b>Rs ${feeInfo.base}</b> | Extra (50+ slabs): <b>Rs ${feeInfo.addon}</b></span>
-    ${ADM_ACC && (ADM_ACC.bank || ADM_ACC.accNo) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(212,175,55,0.4);color:#ecfdf5">
-      <b>🏦 Admin Account (${esc(ADM_ACC.bank)}):</b><br>
-      • <b>Title:</b> ${esc(ADM_ACC.title)}<br>
-      • <b>Account / No:</b> <b>${esc(ADM_ACC.accNo)}</b>
-      ${ADM_ACC.fee ? `<div class="small" style="margin-top:3px">${esc(ADM_ACC.fee)}</div>` : ''}
-    </div>` : `<div class="small" style="color:#a7f3d0;margin-top:6px">Admin account details abhi save nahi huin.</div>`}
-  </div>`;
-  $('adminPayDisplay').innerHTML = accHtml;
+  $('adminPayDisplay').innerHTML = `<div class="fee-calc-box"><b>📊 Due: Rs ${feeInfo.total}</b> (${feeInfo.count} prods • Base Rs ${feeInfo.base} + Extra Rs ${feeInfo.addon})${ADM_ACC&&ADM_ACC.accNo?`<br><b>${esc(ADM_ACC.bank)}:</b> ${esc(ADM_ACC.accNo)} (${esc(ADM_ACC.title||'')})`:''}</div>`;
 
-  $('myP').innerHTML=(my.items||[]).map((p,i)=>{
-    const delay = Math.min(i * 45, 360);
-    let thumb = p.img
-      ? `<img src="${p.img}" style="width:46px;height:46px;border-radius:10px;object-fit:cover">`
-      : `<div style="width:46px;height:46px;border-radius:10px;background:#0d261d;display:flex;align-items:center;justify-content:center;font-size:20px">🛍️</div>`;
-    let unitHtml = p.u ? `<span class="unit-tag">${esc(p.u)}</span>` : '';
-    return `<div class="prod-card" style="padding:8px;animation-delay:${delay}ms">
-      ${thumb}
-      <div style="flex:1"><b>${esc(p.n)}</b> ${unitHtml}<div class="price">Rs ${p.pr}</div></div>
+  $('myP').innerHTML = (my.items||[]).map((p,i)=>`
+    <div class="prod-card" style="padding:8px">
+      ${p.img?`<img src="${p.img}" style="width:46px;height:46px;border-radius:10px;object-fit:cover">`:`<div class="logo" style="width:46px;height:46px;font-size:18px">🛍️</div>`}
+      <div style="flex:1"><b>${esc(p.n)}</b> ${p.u?`<span class="unit-tag">${esc(p.u)}</span>`:''} ${p.q?`<span class="qual-tag">${esc(p.q)}</span>`:''}<div class="price">Rs ${p.pr}</div></div>
       <button class="r sm" onclick="delP(${i})">X</button>
-    </div>`;
-  }).join('')||'<p class="small">Abhi koi product nahi</p>';
+    </div>
+  `).join('') || '<p class="small">Abhi koi product nahi</p>';
 
   const cloudOrders = await fbGet(`orders/${my.id}`);
-  let o = cloudOrders && typeof cloudOrders === 'object'
-    ? Object.values(cloudOrders)
-    : JSON.parse(localStorage.getItem('o'+my.id)||'[]');
+  const o = cloudOrders && typeof cloudOrders === 'object' ? Object.values(cloudOrders) : JSON.parse(localStorage.getItem('o'+my.id)||'[]');
+  $('myO').innerHTML = o.map(x=>`<div class="vis-card"><b>${esc(x.no||'ORDER')}</b> • <b>${esc(x.c)}</b> (${esc(x.ph||'')}) — <b>Rs ${x.t}</b> <span class="badge">${esc(x.p)}</span><div class="small">${esc(x.addr||'')}</div></div>`).join('') || '<p class="small">Koi order nahi aaya</p>';
 
-  $('myO').innerHTML=o.map(x=>`<div style="background:#071711;border:1px solid rgba(212,175,55,0.25);padding:10px;border-radius:12px;margin:6px 0"><b>${esc(x.no||'ORDER')}</b> • <b>${esc(x.c)}</b> (${esc(x.ph||'')}) — Rs ${x.t} <span class="badge">${esc(x.p)}</span><div class="small">${esc(x.addr||'')}</div></div>`).join('')||'<p class="small">Koi order nahi aaya</p>';
-
-  const mineReqs = P.filter(x=>Number(x.shopId)===Number(my.id));
-  $('myPayHistory').innerHTML = mineReqs.map(x=>`
-    <div style="background:#071711;border:1px solid rgba(212,175,55,0.25);padding:8px 10px;border-radius:11px;margin:5px 0;font-size:12px">
-      <b>Rs ${esc(x.amount||feeInfo.total)}</b> • ${esc(x.method)} • TID: <b>${esc(x.tid)}</b> — <span class="badge">${esc(x.status)}</span>
-    </div>
-  `).join('');
+  $('myPayHistory').innerHTML = P.filter(x=>Number(x.shopId)===Number(my.id)).map(x=>`<div class="vis-card"><b>Rs ${esc(x.amount||feeInfo.total)}</b> • ${esc(x.method)} • TID: <b>${esc(x.tid)}</b> — <span class="badge">${esc(x.status)}</span></div>`).join('');
 }
 
 async function addP(){
-  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
-  let pn=$('pn').value.trim(),pu=$('pu').value.trim(),pp=$('pp').value.trim();
-  if(!pn||!pp)return notify('⚠️ Product naam aur price likhein!');
+  const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  const pn=$('pn').value.trim(), pu=$('pu').value.trim(), pq=$('pq').value.trim(), pp=$('pp').value.trim();
+  if(!pn||!pp) return notify('⚠️ Product naam aur price likhein!');
   my.items = my.items || [];
-  my.items.push({n:pn,u:pu,pr:pp,img:tempImg||''});
+  my.items.push({ n:pn, u:pu, q:pq, pr:pp, img:tempImg||'' });
   await syncShopToCloud(my);
-  $('pn').value='';$('pu').value='';$('puPreset').value='';$('pp').value='';$('pimg').value='';
-  tempImg='';$('imgPrev').classList.add('hidden');
+  $('pn').value=''; $('pu').value=''; $('puPreset').value=''; $('pq').value=''; $('pp').value=''; $('pimg').value='';
+  tempImg=''; $('imgPrev').classList.add('hidden');
   myShop();
-  notify('✅ Product cloud par save ho gaya!');
+  notify('✅ Product save ho gaya!');
 }
 
 async function delP(i){
-  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
-  my.items.splice(i,1);
-  await syncShopToCloud(my);
-  myShop();
-  notify('🗑️ Product delete ho gaya');
+  const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  my.items.splice(i,1); await syncShopToCloud(my); myShop();
 }
 
 async function payR(){
-  let my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
-  let tid=$('tid').value.trim(),pm=$('pm').value;
-  if(!tid)return notify('⚠️ Transaction ID (TID) likhein!');
+  const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  const tid=$('tid').value.trim(); if(!tid) return notify('⚠️ TID likhein!');
   const feeInfo = calcSubscriptionFee((my.items||[]).length);
-  const reqObj = {
-    id:Date.now(),
-    shopId:my.id,
-    shopName:my.name,
-    prodCount:feeInfo.count,
-    amount:feeInfo.total,
-    tid:tid,
-    method:pm,
-    status:'Pending',
-    date:new Date().toLocaleString()
-  };
-  P.push(reqObj);
-  await syncPayReqToCloud(reqObj);
-  $('tid').value='';
-  myShop();
-  notify('💰 Rs '+feeInfo.total+' Jama Request Admin ko bhej di gayi!');
+  const reqObj = { id:Date.now(), shopId:my.id, shopName:my.name, prodCount:feeInfo.count, amount:feeInfo.total, tid, method:$('pm').value, status:'Pending', date:new Date().toLocaleString() };
+  P.push(reqObj); await syncPayReqToCloud(reqObj); $('tid').value=''; myShop();
+  notify('💰 Request bhej di gayi!');
 }
 
 async function saveAdminAccount(){
-  ADM_ACC = {
-    bank: $('admBank').value.trim(),
-    title: $('admTitle').value.trim(),
-    accNo: $('admAccNo').value.trim(),
-    fee: $('admFee').value.trim()
-  };
-  if(!ADM_ACC.bank || !ADM_ACC.accNo) return notify('⚠️ Bank/Wallet aur Account Number likhein!');
-  svLocal();
-  await fbPut('adminAccount', ADM_ACC);
-  notify('✅ Admin Account Details save ho gayin!');
+  ADM_ACC = { bank:$('admBank').value.trim(), title:$('admTitle').value.trim(), accNo:$('admAccNo').value.trim(), fee:$('admFee').value.trim() };
+  if(!ADM_ACC.bank || !ADM_ACC.accNo) return notify('⚠️ Bank aur Account Number likhein!');
+  svLocal(); await fbPut('adminAccount', ADM_ACC); notify('✅ Admin Account save ho gaya!');
 }
 
 function admin(){
-  $('s1').innerText=S.length;
-  $('s2').innerText=S.filter(s=>s.sub==='PAID').length;
-  $('s3').innerText=P.filter(p=>p.status==='Pending').length;
-
-  if(ADM_ACC){
-    $('admBank').value = ADM_ACC.bank || '';
-    $('admTitle').value = ADM_ACC.title || '';
-    $('admAccNo').value = ADM_ACC.accNo || '';
-    $('admFee').value = ADM_ACC.fee || '';
-  }
-
+  $('s1').innerText = S.length;
+  $('s2').innerText = S.filter(s=>s.sub==='PAID').length;
+  $('s3').innerText = P.filter(p=>p.status==='Pending').length;
+  if(ADM_ACC){ $('admBank').value=ADM_ACC.bank||''; $('admTitle').value=ADM_ACC.title||''; $('admAccNo').value=ADM_ACC.accNo||''; $('admFee').value=ADM_ACC.fee||''; }
   loadVisitorLogs();
-
-  let aq=($('aq').value||'').toLowerCase();
-  $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>{
+  const aq = ($('aq').value||'').toLowerCase();
+  $('alist').innerHTML = S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>{
     const f = calcSubscriptionFee((s.items||[]).length);
-    return `
-    <div style="background:#071711;border:1px solid rgba(212,175,55,0.28);padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:6px">
-      <div>
-        <b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span>
-        <div class="small">${esc(s.owner)} • ${esc(s.phone)} • ${f.count} Prods (Due: <b>Rs ${f.total}</b>)</div>
-      </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
-        <button class="g sm" onclick="setSub(${s.id},'PAID')">PAID</button>
-        <button class="o sm" onclick="resetShopPass(${s.id})">🔑 Pass</button>
-        <button class="r sm" onclick="togShop(${s.id})">${s.on===false?'ON':'OFF'}</button>
-      </div>
-    </div>`;
-  }).join('')||'<p class="small">Koi dukaan nahi</p>';
-
-  $('preq').innerHTML=P.map(p=>`
-    <div style="background:#071c15;border:1px solid rgba(212,175,55,0.32);padding:11px;border-radius:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <div>
-        <b>${esc(p.shopName)}</b> — <span class="badge">Rs ${esc(p.amount||'500')}</span> (${esc(p.method)})
-        <div class="small">TID: <b>${esc(p.tid)}</b> • Prods: ${esc(p.prodCount||0)} • <b>${p.status}</b></div>
-      </div>
-      ${p.status==='Pending'?`<button class="g sm" onclick="appPay(${p.id},${p.shopId})">Confirm</button>`:'✅'}
-    </div>
-  `).join('')||'<p class="small">Koi payment request nahi</p>';
+    return `<div class="vis-card" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div><b>${esc(s.name)}</b> <span class="badge ${s.on===false?'red':''}">${s.sub}</span><div class="small">${esc(s.owner)} • ${f.count} Prods (Due: <b>Rs ${f.total}</b>)</div></div><div style="display:flex;gap:5px"><button class="g sm" onclick="setSub(${s.id},'PAID')">PAID</button><button class="r sm" onclick="togShop(${s.id})">${s.on===false?'ON':'OFF'}</button></div></div>`;
+  }).join('') || '<p class="small">Koi dukaan nahi</p>';
+  $('preq').innerHTML = P.map(p=>`<div class="vis-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${esc(p.shopName)}</b> — Rs ${esc(p.amount||'500')} (${esc(p.method)})<div class="small">TID: <b>${esc(p.tid)}</b> • <b>${p.status}</b></div></div>${p.status==='Pending'?`<button class="g sm" onclick="appPay(${p.id},${p.shopId})">Confirm</button>`:'✅'}</div>`).join('') || '<p class="small">Koi request nahi</p>';
 }
 
-async function resetShopPass(shopId){
-  const s = S.find(x=>Number(x.id)===Number(shopId));
-  if(!s) return;
-  const np = prompt(s.name + ' ke liye naya password likhein (min 4 characters):');
-  if(!np || np.trim().length < 4) return notify('⚠️ Kam az kam 4 characters ka password likhein');
-  s.pass = np.trim();
-  await syncShopToCloud(s);
-  notify('🔑 ' + s.name + ' ka password update ho gaya!');
-}
-
-async function setSub(id,st){let s=S.find(x=>Number(x.id)===Number(id));if(s){s.sub=st;await syncShopToCloud(s);admin();notify('✅ Status updated: '+st)}}
-async function togShop(id){let s=S.find(x=>Number(x.id)===Number(id));if(s){s.on=(s.on===false);await syncShopToCloud(s);admin();notify(s.on?'🟢 Dukaan ON':'🔴 Dukaan OFF')}}
+async function setSub(id,st){ const s=S.find(x=>Number(x.id)===Number(id)); if(s){ s.sub=st; await syncShopToCloud(s); admin(); } }
+async function togShop(id){ const s=S.find(x=>Number(x.id)===Number(id)); if(s){ s.on=(s.on===false); await syncShopToCloud(s); admin(); } }
 async function appPay(pid,sid){
-  let p=P.find(x=>Number(x.id)===Number(pid));
-  if(p){ p.status='Approved'; await syncPayReqToCloud(p); }
-  let s=S.find(x=>Number(x.id)===Number(sid));
-  if(s){ s.sub='PAID'; s.on=true; await syncShopToCloud(s); }
-  admin();
-  notify('✅ Payment Confirm aur Dukaan PAID ho gayi!');
+  const p=P.find(x=>Number(x.id)===Number(pid)); if(p){ p.status='Approved'; await syncPayReqToCloud(p); }
+  const s=S.find(x=>Number(x.id)===Number(sid)); if(s){ s.sub='PAID'; s.on=true; await syncShopToCloud(s); }
+  admin(); notify('✅ Payment Confirm!');
 }
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(err => console.warn('SW error:', err));
-  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
 }
 
 show();
