@@ -30,8 +30,8 @@
   --mint-border:#c6ebd9;
   --mint-text:#062e20;
   --muted:#4b6b5e;
-  --glass:rgba(255,255,255,0.82);
-  --glass-border:rgba(5,150,105,0.22);
+  --glass:rgba(6,78,59,0.58);
+  --glass-border:rgba(255,255,255,0.34);
 }
 
 body{
@@ -105,22 +105,40 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
 
 /* GLASS SIDEBAR DRAWER */
 .drawer-backdrop{
-  position:fixed;inset:0;background:rgba(6,46,32,0.34);
-  backdrop-filter:blur(4px);z-index:65;
+  position:fixed;inset:0;background:rgba(4,28,20,0.28);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:65;
 }
 .glass-drawer{
-  position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);
-  background:rgba(255,255,255,0.86);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
+  position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);
+  background:rgba(6,78,59,0.62);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
   border-right:1px solid var(--glass-border);
-  box-shadow:14px 0 38px rgba(6,78,59,0.16);
-  z-index:70;padding:18px 14px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:14px 0 38px rgba(4,28,20,0.28);
+  z-index:70;padding:18px 14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;
+  color:#ecfdf5;
 }
+.drawer-meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0;
+}
+.drawer-stat{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.24);
+  border-radius:12px;padding:8px;text-align:center;
+}
+.drawer-stat b{display:block;font-size:15px;color:#fff}
+.drawer-stat span{font-size:10.5px;color:#a7f3d0}
+.drawer-lbl{font-size:10.5px;font-weight:800;color:#a7f3d0;letter-spacing:0.5px;margin-top:4px}
 .drawer-item{
   width:100%;text-align:left;padding:11px 13px;border-radius:13px;
-  background:rgba(230,246,238,0.85);color:#064e3b;border:1px solid var(--mint-border);
+  background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.26);
   font-weight:800;font-size:13.5px;margin:0;box-shadow:none;
+}
+.drawer-item:hover{background:rgba(255,255,255,0.26)}
+.drawer-foot{
+  margin-top:auto;padding:10px 12px;border-radius:13px;
+  background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.18);
+  font-size:11.5px;color:#d1fae5;line-height:1.45;
 }
 
 .wrap{
@@ -129,6 +147,20 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
   padding:12px 12px 98px;
   position:relative;
   z-index:20;
+}
+
+@media (min-width:860px){
+  .head-inner,.wrap{max-width:1160px}
+  #login{
+    display:grid;
+    grid-template-columns:1.25fr 0.75fr;
+    gap:14px;
+    align-items:start;
+  }
+  .hero-banner{grid-column:1 / -1;margin-bottom:0}
+  .cat-showcase{margin:0}
+  #login > .card{margin:0}
+  .shop-grid{grid-template-columns:repeat(3,1fr)}
 }
 
 .hero-banner{
@@ -264,17 +296,33 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   font-size:11px;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;margin-top:3px;
 }
 
-/* SHOP BANNER & CATEGORY PILLS */
 .shop-hero-card{
   background:linear-gradient(135deg,#e8f8f0 0%,#f7fcfa 60%,#e3f5ec 100%);
   border:1.5px solid var(--mint-border);
   border-radius:20px;
   padding:14px;
   margin-bottom:10px;
+  overflow:hidden;
 }
-.pill-row{
-  display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;
+.shop-banner-img{
+  width:100%;
+  max-height:220px;
+  object-fit:cover;
+  border-radius:14px;
+  display:block;
+  margin-bottom:12px;
+  border:1.5px solid var(--mint-border);
+  background:#d1fae5;
 }
+.banner-preview{
+  width:100%;
+  max-height:150px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-top:8px;
+  border:2px solid #059669;
+}
+.pill-row{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
 .pill-row::-webkit-scrollbar{display:none}
 .cat-pill{
   width:auto;margin:0;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;
@@ -282,18 +330,13 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 }
 .cat-pill.active{background:#059669;color:#fff;border-color:#059669}
 
-/* 2-COLUMN CUSTOMER PRODUCT GRID */
-.shop-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 12px;
-}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 12px}
 .grid-card{
   background:#fff;border:1.5px solid var(--mint-border);border-radius:16px;padding:9px;
   display:flex;flex-direction:column;justify-content:space-between;
   box-shadow:0 6px 16px rgba(6,78,59,0.05);
 }
-.grid-img{
-  width:100%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;background:#ecfdf5;display:block;
-}
+.grid-img{width:100%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;background:#ecfdf5;display:block}
 .grid-placeholder{
   width:100%;aspect-ratio:1/1;border-radius:12px;background:#e6f6ee;
   display:flex;align-items:center;justify-content:center;font-size:34px;
@@ -310,9 +353,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 }
 .preview-thumb{width:76px;height:76px;border-radius:12px;object-fit:cover;margin-top:8px;border:2px solid #059669}
 
-.share-box{
-  background:#f3fbf7;border:1.5px solid var(--mint-border);border-radius:18px;padding:14px;margin:12px 0;
-}
+.share-box{background:#f3fbf7;border:1.5px solid var(--mint-border);border-radius:18px;padding:14px;margin:12px 0}
 .qr-wrap{background:#fff;border:1.5px solid var(--mint-border);border-radius:16px;padding:14px;margin:10px 0;text-align:center}
 .qr-img{width:190px;height:190px;border-radius:12px;border:2px solid #059669;padding:6px;background:#fff}
 .link-text{
@@ -338,37 +379,38 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 .cart-box{
   background:#e6f7ee;border:2px dashed #059669;color:#064e3b;font-size:14px;padding:14px;border-radius:16px;margin-top:10px;
 }
-.cart-row{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #c6ebd9;
-}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #c6ebd9}
 .qty-ctrl{display:inline-flex;align-items:center;gap:5px}
-.qty-btn{
-  width:auto;margin:0;padding:3px 9px;font-size:13px;border-radius:8px;box-shadow:none;
-}
+.qty-btn{width:auto;margin:0;padding:3px 9px;font-size:13px;border-radius:8px;box-shadow:none}
 
 /* GLASS LOGIN / SIGNUP MODAL */
 .modal-backdrop{
-  position:fixed;inset:0;background:rgba(6,46,32,0.45);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  position:fixed;inset:0;background:rgba(4,28,20,0.34);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   z-index:80;display:flex;align-items:center;justify-content:center;padding:14px;
 }
 .glass-modal{
   width:100%;max-width:430px;
-  background:rgba(255,255,255,0.88);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1.5px solid rgba(255,255,255,0.9);
+  background:rgba(6,78,59,0.66);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  border:1.5px solid var(--glass-border);
   border-radius:24px;padding:20px;
-  box-shadow:0 24px 60px rgba(6,78,59,0.28);
-  color:#062e20;
+  box-shadow:0 24px 60px rgba(4,28,20,0.38);
+  color:#ecfdf5;
+}
+.glass-modal .small{color:#d1fae5}
+.glass-modal input{
+  background:rgba(255,255,255,0.88);
+  border-color:rgba(255,255,255,0.45);
 }
 .mode-switch{
   display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  background:#e6f6ee;padding:4px;border-radius:13px;margin-bottom:10px;
+  background:rgba(255,255,255,0.14);padding:4px;border-radius:13px;margin-bottom:10px;
 }
-.mode-btn{margin:0;padding:9px;border-radius:10px;font-size:13px;background:transparent;color:#064e3b;box-shadow:none}
+.mode-btn{margin:0;padding:9px;border-radius:10px;font-size:13px;background:transparent;color:#ecfdf5;box-shadow:none}
 .mode-btn.active{background:#059669;color:#fff}
 
-/* CUSTOMER BOTTOM BAR */
 .bottom-nav{
   position:fixed;left:0;right:0;bottom:0;z-index:42;
   background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);
@@ -376,13 +418,9 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;gap:4px;
   box-shadow:0 -6px 20px rgba(6,78,59,0.08);
 }
-.bnav-btn{
-  margin:0;padding:6px 4px;border-radius:11px;font-size:11px;font-weight:800;
-  background:transparent;color:#064e3b;box-shadow:none;
-}
+.bnav-btn{margin:0;padding:6px 4px;border-radius:11px;font-size:11px;font-weight:800;background:transparent;color:#064e3b;box-shadow:none}
 .bnav-btn.active{background:#d1fae5;color:#047857}
 
-/* CHAT WIDGET */
 .chat-fab{
   position:fixed;right:14px;bottom:72px;z-index:45;width:auto;margin:0;
   padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:800;
@@ -409,10 +447,10 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   padding:10px 6px;border-radius:14px;font-size:12px;font-weight:800;color:#064e3b;
 }
 .robot{
-  display:flex;gap:10px;align-items:center;background:#f3fbf7;
-  border:1.5px solid var(--mint-border);padding:11px;border-radius:13px;margin:7px 0;color:#062e20;
+  display:flex;gap:10px;align-items:center;background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.28);padding:11px;border-radius:13px;margin:7px 0;color:#fff;
 }
-.robot input{width:20px;height:20px;margin:0;accent-color:#059669}
+.robot input{width:20px;height:20px;margin:0;accent-color:#10b981}
 
 .toast{
   position:fixed;bottom:24px;left:50%;
@@ -438,17 +476,40 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 <!-- GLASS SIDEBAR DRAWER -->
 <div id="drawerBackdrop" class="drawer-backdrop hidden no-print" onclick="toggleDrawer(false)"></div>
 <aside id="glassDrawer" class="glass-drawer hidden no-print">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--mint-border)">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.24)">
     <div style="display:flex;align-items:center;gap:8px">
       <div class="brand-logo" style="width:36px;height:36px;font-size:15px">AD</div>
-      <div><b style="color:#064e3b;font-size:15px">ApniDukaan</b><div class="small">Glass Menu</div></div>
+      <div><b style="color:#fff;font-size:15px">ApniDukaan</b><div class="small" style="color:#a7f3d0">Glass Menu</div></div>
     </div>
     <button class="b sm" onclick="toggleDrawer(false)">✖</button>
   </div>
+
+  <div class="drawer-meta">
+    <div class="drawer-stat"><b id="drawerShops">0</b><span>Dukaanein</span></div>
+    <div class="drawer-stat"><b id="drawerProds">0</b><span>Products</span></div>
+  </div>
+
+  <div class="drawer-lbl">MENU</div>
   <button class="drawer-item" onclick="toggleDrawer(false);goHome()">🏠 Home / Portal</button>
   <button class="drawer-item" onclick="toggleDrawer(false);openAuthModal('login')">🔐 Login / Sign Up Popup</button>
   <button class="drawer-item" onclick="toggleDrawer(false);toggleScanner()">📷 Scan Dukaan QR</button>
+
+  <div class="drawer-lbl">QUICK CATEGORIES</div>
+  <div class="row">
+    <button class="drawer-item" style="padding:8px 10px;font-size:12px" onclick="toggleDrawer(false);pickCat('Grocery')">🛒 Grocery</button>
+    <button class="drawer-item" style="padding:8px 10px;font-size:12px" onclick="toggleDrawer(false);pickCat('Shoes')">👟 Shoes</button>
+  </div>
+  <div class="row">
+    <button class="drawer-item" style="padding:8px 10px;font-size:12px" onclick="toggleDrawer(false);pickCat('Clothes')">👕 Clothes</button>
+    <button class="drawer-item" style="padding:8px 10px;font-size:12px" onclick="toggleDrawer(false);pickCat('Stationery & Bags')">🎒 Bags</button>
+  </div>
+
   <button class="drawer-item" onclick="toggleDrawer(false);reset()">🗑️ Local Cache Reset</button>
+
+  <div class="drawer-foot">
+    <b>Plan:</b> Rs 500 base + har 50 products par +Rs 200.<br>
+    <b>QR Links:</b> Unique slug + collision safe.
+  </div>
 </aside>
 
 <!-- GLASS LOGIN / SIGN UP POPUP MODAL -->
@@ -456,7 +517,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <div class="glass-modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <div>
-        <b id="authModalTitle" style="font-size:18px;color:#064e3b">🔐 ApniDukaan Login</b>
+        <b id="authModalTitle" style="font-size:18px;color:#fff">🔐 ApniDukaan Login</b>
         <div class="small">Dukandaar ya Admin account access</div>
       </div>
       <button class="b sm" onclick="closeAuthModal()">✖</button>
@@ -550,35 +611,37 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- MAIN PAGE QR SCANNER FOR CUSTOMERS -->
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-        <div>
-          <b style="font-size:15px;color:#064e3b">📷 Customer Hain? Dukaan QR Scan Karein</b>
-          <div class="small">QR code scan karein ya dukaan link/naam/ID paste karein</div>
+    <div>
+      <!-- MAIN PAGE QR SCANNER FOR CUSTOMERS -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <b style="font-size:15px;color:#064e3b">📷 Customer Hain? Dukaan QR Scan Karein</b>
+            <div class="small">QR code scan karein ya dukaan link/naam/ID paste karein</div>
+          </div>
+          <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
         </div>
-        <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
+
+        <div id="scannerArea" class="scanner-box hidden">
+          <video id="scanVideo" playsinline></video>
+          <div class="small" style="color:#a7f3d0;margin-top:6px" id="scanStatus">Camera ko QR code ke samne rakhein...</div>
+          <button class="r sm" style="margin-top:8px" onclick="stopScanner()">✖ Camera Band Karein</button>
+        </div>
+
+        <div class="row" style="margin-top:8px">
+          <input id="manualShopInput" placeholder="🔗 Ya Dukaan Link / Naam / ID paste karein" style="margin:0;font-size:13px">
+          <button class="b sm" onclick="openManualShop()">Khollo →</button>
+        </div>
       </div>
 
-      <div id="scannerArea" class="scanner-box hidden">
-        <video id="scanVideo" playsinline></video>
-        <div class="small" style="color:#a7f3d0;margin-top:6px" id="scanStatus">Camera ko QR code ke samne rakhein...</div>
-        <button class="r sm" style="margin-top:8px" onclick="stopScanner()">✖ Camera Band Karein</button>
-      </div>
-
-      <div class="row" style="margin-top:8px">
-        <input id="manualShopInput" placeholder="🔗 Ya Dukaan Link / Naam / ID paste karein" style="margin:0;font-size:13px">
-        <button class="b sm" onclick="openManualShop()">Khollo →</button>
-      </div>
-    </div>
-
-    <!-- QUICK AUTH TRIGGER CARD -->
-    <div class="card" style="text-align:center">
-      <b style="font-size:15.5px;color:#064e3b;display:block">🏪 Dukandaar / Admin Account</b>
-      <div class="small" style="margin:4px 0 10px">Glass popup se Login ya New Sign Up karein</div>
-      <div class="row">
-        <button onclick="openAuthModal('login')">🔐 Login</button>
-        <button class="b" onclick="openAuthModal('signup')">✨ New Sign Up</button>
+      <!-- QUICK AUTH TRIGGER CARD -->
+      <div class="card" style="text-align:center">
+        <b style="font-size:15.5px;color:#064e3b;display:block">🏪 Dukandaar / Admin Account</b>
+        <div class="small" style="margin:4px 0 10px">Glass popup se Login ya New Sign Up karein</div>
+        <div class="row">
+          <button onclick="openAuthModal('login')">🔐 Login</button>
+          <button class="b" onclick="openAuthModal('signup')">✨ New Sign Up</button>
+        </div>
       </div>
     </div>
   </div>
@@ -587,6 +650,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   <div id="detail" class="hidden">
     <div class="card" id="secShop">
       <div class="shop-hero-card">
+        <img id="dbanner" class="shop-banner-img hidden" alt="Dukaan Banner">
         <div style="display:flex;gap:12px;align-items:center">
           <div class="logo" id="dl">🏪</div>
           <div style="flex:1">
@@ -655,6 +719,20 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
           <b id="mn" style="font-size:18px;color:#064e3b"></b>
           <div class="small" id="md"></div>
           <span class="badge" id="ms"></span>
+        </div>
+      </div>
+
+      <!-- DUKAAN ADVERTISING / HEADER BANNER -->
+      <div class="share-box" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <b style="font-size:14px;color:#064e3b">🖼️ Dukaan Advertising / Header Banner</b>
+          <button type="button" id="removeBannerBtn" class="r sm hidden" onclick="removeShopBanner()">🗑️ Remove</button>
+        </div>
+        <div class="img-upload-box" onclick="$('sbanner').click()">
+          <div style="font-weight:700;color:#047857;font-size:13px">📢 Header / Bio Picture Lagayein (Tap Karein)</div>
+          <div class="small">Customer ko dukaan ke top par advertising banner nazar aayega</div>
+          <input type="file" id="sbanner" accept="image/*" class="hidden" onchange="handleBannerImg(this)">
+          <img id="bannerPrev" class="banner-preview hidden" alt="Banner Preview">
         </div>
       </div>
 
@@ -1111,8 +1189,12 @@ function setRole(role, el){
   $('dukPass').classList.toggle('hidden', role === 'admin');
 }
 function updateHero(){
-  $('statShops').innerText = S.length;
-  $('statProds').innerText = S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
+  const shops = S.length;
+  const prods = S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
+  $('statShops').innerText = shops;
+  $('statProds').innerText = prods;
+  if($('drawerShops')) $('drawerShops').innerText = shops;
+  if($('drawerProds')) $('drawerProds').innerText = prods;
 }
 
 async function toggleScanner(){
@@ -1155,6 +1237,43 @@ function goHome(){
   stopScanner();
   if(window.location.search.includes('shop=')) window.location.href = window.location.origin + window.location.pathname;
   else show();
+}
+
+function handleBannerImg(input){
+  const file = input.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async e=>{
+    const img = new Image();
+    img.onload = async ()=>{
+      const canvas = document.createElement('canvas');
+      const maxW = 720, maxH = 360;
+      let w = img.width, h = img.height;
+      const ratio = Math.min(maxW / w, maxH / h, 1);
+      w = Math.round(w * ratio); h = Math.round(h * ratio);
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      const bannerData = canvas.toDataURL('image/jpeg', 0.72);
+      const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+      if(my){
+        my.banner = bannerData;
+        await syncShopToCloud(my);
+        myShop();
+        notify('🖼️ Dukaan advertising banner save ho gaya!');
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function removeShopBanner(){
+  const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+  if(!my) return;
+  delete my.banner;
+  if($('sbanner')) $('sbanner').value = '';
+  await syncShopToCloud(my);
+  myShop();
+  notify('🗑️ Banner remove ho gaya!');
 }
 
 function handleImg(input){
@@ -1262,6 +1381,8 @@ function openShop(id){
   $('customerBottomNav').classList.remove('hidden');
   switchCustomerTab('shop');
 
+  if(s.banner){ $('dbanner').src = s.banner; $('dbanner').classList.remove('hidden'); }
+  else { $('dbanner').removeAttribute('src'); $('dbanner').classList.add('hidden'); }
   $('dn').innerText = s.name;
   $('di').innerText = (s.type||'Shop')+' • '+(s.area||'');
   $('dp').innerText = s.sub || 'FREE';
@@ -1437,6 +1558,16 @@ async function myShop(){
   $('mn').innerText = my.name; $('md').innerText = my.type+' • '+my.area;
   $('ms').innerText = my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
   $('ms').className = 'badge '+(my.on===false?'red':'');
+
+  if(my.banner){
+    $('bannerPrev').src = my.banner;
+    $('bannerPrev').classList.remove('hidden');
+    $('removeBannerBtn').classList.remove('hidden');
+  } else {
+    $('bannerPrev').removeAttribute('src');
+    $('bannerPrev').classList.add('hidden');
+    $('removeBannerBtn').classList.add('hidden');
+  }
 
   const shopLink = getShopUrl(my);
   $('shopLinkBox').innerText = shopLink; $('qrShopTitle').innerText = my.name;
