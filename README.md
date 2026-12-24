@@ -1,8 +1,8 @@
-# 🏪 ApniDukaan (V16.8) — Cloud QR Storefront & Direct WhatsApp Ordering
+# 🏪 TapBazar (V16.8) — Cloud QR Storefront & Direct WhatsApp Ordering
 
 **Live Website:** [https://apnidukanpk-omega.vercel.app](https://apnidukanpk-omega.vercel.app)
 
-**ApniDukaan** ek lightweight, mobile-first digital storefront aur QR ordering platform hai jo local dukandaaron (grocery, pharmacy, footwear, school bags, general stores) ko un ki apni online dukaan aur QR code deta hai. Customers counter par laga QR code scan kar ke dukaan ka page save kar sakte hain aur ghar baithe seedha **WhatsApp** par order bhej sakte hain.
+**TapBazar** ek lightweight, mobile-first digital storefront aur QR ordering platform hai jo local dukandaaron (grocery, pharmacy, footwear, school bags, general stores) ko un ki apni online dukaan aur QR code deta hai. Customers counter par laga QR code scan kar ke dukaan ka page save kar sakte hain aur ghar baithe seedha **WhatsApp** par order bhej sakte hain.
 
 ---
 
