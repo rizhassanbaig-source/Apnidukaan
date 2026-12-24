@@ -5,211 +5,690 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TapBazar - Cloud QR Shop & WhatsApp Order</title>
 <meta name="description" content="Scan QR, save shop page, and place direct WhatsApp orders with TapBazar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TapBazar">
+<meta property="og:title" content="TapBazar — Cloud QR Shop & Direct WhatsApp Order">
+<meta property="og:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
+<meta property="og:url" content="https://apnidukanpk-omega.vercel.app/">
+<meta property="og:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TapBazar — Cloud QR Shop & Direct WhatsApp Order">
+<meta name="twitter:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
+<meta name="twitter:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
+<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#059669">
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:rgba(5,150,105,0.18)}
+
 :root{
-  --primary:#059669;--mint-bg:#f3fbf7;--mint-card:#ffffff;--mint-border:#c6ebd9;
-  --mint-text:#062e20;--muted:#4b6b5e;--glass-border:rgba(255,255,255,0.34);--footer-bg:#071326;
+  --primary:#059669;
+  --primary-dark:#047857;
+  --accent:#10b981;
+  --mint-bg:#f3fbf7;
+  --mint-soft:#e6f6ee;
+  --mint-card:#ffffff;
+  --mint-border:#c6ebd9;
+  --mint-text:#062e20;
+  --muted:#4b6b5e;
+  --glass:rgba(6,78,59,0.58);
+  --glass-border:rgba(255,255,255,0.34);
+  --footer-bg:#071326;
 }
-body{margin:0;min-height:100vh;color:var(--mint-text);overflow-x:hidden;background:linear-gradient(180deg,#f5fcf8 0%,#eaf7f0 100%)}
-header{background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--mint-border);padding:12px 16px;position:sticky;top:0;z-index:30}
-.head-inner{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--mint-text);
+  overflow-x:hidden;
+  background:
+    radial-gradient(at 10% 0%, rgba(16,185,129,0.14) 0px, transparent 48%),
+    radial-gradient(at 92% 6%, rgba(5,150,105,0.12) 0px, transparent 52%),
+    linear-gradient(180deg,#f5fcf8 0%,#eaf7f0 100%);
+}
+
+header{
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--mint-border);
+  padding:12px 16px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-shadow:0 4px 20px rgba(6,78,59,0.06);
+}
+.head-inner{max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand-box{display:flex;align-items:center;gap:10px}
-.brand-logo{width:42px;height:42px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+.brand-logo{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,#059669,#10b981);
+  color:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;box-shadow:0 6px 16px rgba(5,150,105,0.24);
+}
 header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:6px;color:#064e3b}
 .ver-pill{font-size:10px;background:#d1fae5;color:#047857;padding:2px 8px;border-radius:20px;font-weight:900}
+.head-actions{display:flex;align-items:center;gap:6px}
 .live-dot{display:inline-flex;align-items:center;gap:5px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
 .pulse{width:7px;height:7px;border-radius:50%;background:#10b981;animation:pulseRing 1.6s infinite}
-@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(16,185,129,0.75)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,0.75)}
+  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
 
-.wrap{max-width:1160px;margin:auto;padding:12px 12px 120px}
-.card{background:var(--mint-card);border:1.5px solid var(--mint-border);border-radius:22px;padding:16px;margin:0 0 12px;box-shadow:0 10px 28px rgba(6,78,59,0.06)}
-.small{font-size:12.5px;color:var(--muted);line-height:1.45}
-.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#d1fae5;color:#047857;border:1px solid #6ee7b7}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
-input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--mint-border);border-radius:12px;margin:5px 0;font-size:14px;background:#f9fefb;color:var(--mint-text);outline:none}
-button{width:100%;padding:11px 13px;border:0;border-radius:12px;font-weight:800;font-size:13.5px;cursor:pointer;margin:5px 0;color:#fff;background:linear-gradient(135deg,#059669,#10b981)}
-button.b{background:#e6f6ee;color:#064e3b;border:1px solid var(--mint-border)}
-button.wa{background:linear-gradient(135deg,#16a34a,#15803d)}
-button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
+/* GOOGLE MAPS STYLE ACTION STRIP */
+.action-strip{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:6px;
+  background:#fff;border:1.5px solid var(--mint-border);border-radius:18px;
+  padding:10px 8px;margin:10px 0;box-shadow:0 6px 18px rgba(6,78,59,0.05);
+}
+.act-btn{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 2px;border-radius:12px}
+.act-btn:hover{background:#ecfdf5}
+.act-ico{width:40px;height:40px;border-radius:999px;border:1.5px solid #93c5fd;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.act-ico.wa-ico{border-color:#86efac;background:#dcfce7;color:#15803d}
+.act-ico.saved{background:#059669;border-color:#059669;color:#fff}
+.act-lbl{font-size:10.5px;font-weight:800;color:#1e40af;line-height:1.1}
+@media (max-width:480px){.action-strip{grid-template-columns:repeat(3,1fr)}}
+
+/* GLASS SIDEBAR DRAWER */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(4,28,20,0.28);backdrop-filter:blur(3px);z-index:65}
+.glass-drawer{
+  position:fixed;top:0;left:0;bottom:0;width:min(350px,90vw);
+  background:rgba(6,78,59,0.72);backdrop-filter:blur(18px) saturate(150%);
+  border-right:1px solid var(--glass-border);box-shadow:14px 0 38px rgba(4,28,20,0.28);
+  z-index:70;padding:18px 14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;color:#ecfdf5;
+}
+.drawer-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.drawer-stat{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);border-radius:12px;padding:8px;text-align:center}
+.drawer-stat b{display:block;font-size:15px;color:#fff}
+.drawer-stat span{font-size:10.5px;color:#a7f3d0}
+.drawer-lbl{font-size:10.5px;font-weight:800;color:#a7f3d0;letter-spacing:0.5px;margin-top:6px}
+.drawer-item{width:100%;text-align:left;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.26);font-weight:800;font-size:13px;margin:0;box-shadow:none}
+.drawer-item:hover{background:rgba(255,255,255,0.26)}
+.drawer-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%}
+.drawer-cat-btn{width:100%;margin:0;padding:8px 9px;border-radius:11px;background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.24);font-size:11.5px;font-weight:700;text-align:left;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer-cat-btn:hover{background:rgba(16,185,129,0.45)}
+.drawer-foot{margin-top:10px;padding:10px 12px;border-radius:13px;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.18);font-size:11.5px;color:#d1fae5;line-height:1.45}
+
+.wrap{max-width:560px;margin:auto;padding:12px 12px 120px;position:relative;z-index:20}
+@media (min-width:860px){
+  .head-inner,.wrap{max-width:1160px}
+  #login{display:grid;grid-template-columns:1.25fr 0.75fr;gap:14px;align-items:start}
+  .hero-banner,.ad-publish-hero,.flash-deals-box,.shops-showcase,.cat-showcase,.readme-card{grid-column:1 / -1;margin:0}
+  #login > .portal-side{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .shop-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+.hero-banner{background:linear-gradient(135deg,#065f46 0%,#059669 65%,#10b981 100%);border-radius:22px;padding:18px;color:#fff;margin-bottom:12px;box-shadow:0 12px 28px rgba(5,150,105,0.22)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.h-stat{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:14px;padding:9px 6px;text-align:center}
+.h-stat b{display:block;font-size:15px;color:#fff}
+.h-stat span{font-size:10.5px;color:#d1fae5}
 
 /* PUBLISH / ADVISING HERO (2nd Screenshot Style) */
-.ad-hero{background:linear-gradient(135deg,#172554 0%,#1e3a8a 60%,#0f766e 100%);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:0 14px 30px rgba(23,37,84,0.22)}
+.ad-publish-hero{background:linear-gradient(135deg,#172554 0%,#1e3a8a 60%,#0f766e 100%);color:#fff;border-radius:22px;padding:18px;margin:10px 0 12px;box-shadow:0 14px 30px rgba(23,37,84,0.22)}
 .ad-pill-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .ad-step{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700}
-.ad-publish-box{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:16px;padding:12px;margin-top:12px}
+.ad-publish-box{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:16px;padding:12px;margin-top:10px}
 .ad-publish-box input,.ad-publish-box textarea{background:rgba(255,255,255,0.95);color:#062e20;margin:4px 0}
 
-/* FLASH DEALS & PUBLISHED ADS */
+/* FLASH DEALS & ADS */
+.flash-deals-box{background:var(--mint-card);border:1.5px solid var(--mint-border);border-radius:20px;padding:13px;margin:10px 0 12px;box-shadow:0 8px 24px rgba(6,78,59,0.06)}
 .flash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 @media (max-width:760px){.flash-grid{grid-template-columns:repeat(2,1fr)}}
 .flash-card{background:#f8fdf9;border:1.5px solid var(--mint-border);border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.flash-img{width:100%;aspect-ratio:4/3;border-radius:11px;object-fit:cover;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
+.flash-img{width:100%;aspect-ratio:4/3;border-radius:11px;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
 .flash-img img{width:100%;height:100%;object-fit:cover}
 .ad-tag{font-size:10px;font-weight:900;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;width:fit-content}
 
-/* SHOPS + FULL RIGHT-SIDE CATEGORIES */
-.shops-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.shop-hero-tile{min-width:255px;flex:1.4 0 255px;height:165px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(135deg,#064e3b,#059669);color:#fff;cursor:pointer}
+/* SHOPS ON TAPBAZAR SHOWCASE */
+.shops-showcase{background:var(--mint-card);border:1.5px solid var(--mint-border);border-radius:20px;padding:13px;margin:10px 0 12px;box-shadow:0 8px 24px rgba(6,78,59,0.06);width:100%}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.sec-head b{font-size:16px;color:#062e20;display:block}
+.sec-head .sub{font-size:12px;color:var(--muted)}
+.view-all-link{font-size:12.5px;font-weight:800;color:#047857;cursor:pointer;text-decoration:none;white-space:nowrap}
+.shops-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.shop-hero-tile{min-width:255px;max-width:300px;flex:1.4 0 255px;height:182px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(135deg,#064e3b,#059669);color:#fff;cursor:pointer;border:1.5px solid var(--mint-border)}
+.shop-hero-tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.85}
 .shop-hero-overlay{position:absolute;inset:0;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,transparent 25%,rgba(4,28,20,0.88) 100%)}
-.shop-spine-tile{width:60px;flex:0 0 60px;height:165px;border-radius:14px;background:linear-gradient(180deg,#065f46,#062e20);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.shop-spine-title{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800}
+.shop-spine-tile{width:64px;flex:0 0 64px;height:182px;border-radius:14px;position:relative;overflow:hidden;cursor:pointer;border:1.5px solid var(--mint-border);background:linear-gradient(180deg,#065f46,#062e20);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px}
+.shop-spine-badge{width:30px;height:30px;border-radius:999px;background:rgba(255,255,255,0.92);color:#064e3b;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.shop-spine-title{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:126px}
+.shop-name-ticker{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 2px;font-size:12px;font-weight:800;color:#064e3b;white-space:nowrap}
+.shop-name-ticker span{cursor:pointer}
 
+/* 20 CATEGORIES SHOWCASE — FULL RIGHT SIDE */
+.cat-showcase{background:var(--mint-card);border:1.5px solid var(--mint-border);border-radius:20px;padding:13px;margin:10px 0 12px;box-shadow:0 8px 24px rgba(6,78,59,0.06);width:100%}
+.cat-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cat-head b{font-size:15px;color:#064e3b}
+.cat-head span{font-size:11px;color:var(--muted)}
+.cat-toggle{width:auto;margin:0;padding:5px 11px;font-size:11px;border-radius:999px}
 .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
 @media (max-width:700px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:440px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
-.cat-tile{background:var(--mint-bg);border:1px solid var(--mint-border);border-radius:14px;padding:8px;text-align:center;cursor:pointer;font-size:11.5px;font-weight:800;color:#064e3b}
+.cat-tile{background:var(--mint-bg);border:1px solid var(--mint-border);border-radius:14px;padding:5px;text-align:center;cursor:pointer;user-select:none;overflow:hidden}
+.cat-photo{width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;display:block;background:#d1fae5}
+.cat-art{width:100%;aspect-ratio:1/1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#d1fae5}
+.cat-name{display:block;font-size:10.5px;font-weight:800;color:#064e3b;line-height:1.2;margin-top:5px}
 
-/* README BOX */
-.readme-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:18px;padding:16px;color:#0f172a}
-.readme-box h3,.readme-box h4{margin:12px 0 6px;color:#064e3b}
-.readme-box ul{margin:4px 0 10px;padding-left:18px;font-size:13px;line-height:1.55}
+/* README CARD */
+.readme-card{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:20px;padding:16px;color:#0f172a}
+.readme-card h4{margin:10px 0 4px;color:#064e3b}
+.readme-card ul{margin:4px 0 8px;padding-left:18px;font-size:13px;line-height:1.55}
 
-/* GLASS DRAWER */
-.drawer-backdrop{position:fixed;inset:0;background:rgba(4,28,20,0.28);backdrop-filter:blur(3px);z-index:65}
-.glass-drawer{position:fixed;top:0;left:0;bottom:0;width:min(350px,90vw);background:rgba(6,78,59,0.78);backdrop-filter:blur(18px);border-right:1px solid var(--glass-border);z-index:70;padding:18px 14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;color:#ecfdf5}
-.drawer-item{width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.26);font-weight:800;font-size:13px;margin:0}
-.drawer-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.drawer-cat-btn{width:100%;margin:0;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.24);font-size:11.5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--mint-card);color:var(--mint-text);border:1.5px solid var(--mint-border);border-radius:22px;padding:16px;margin:0 0 12px;box-shadow:0 10px 28px rgba(6,78,59,0.06);position:relative;z-index:20}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--mint-border);border-radius:13px;margin:6px 0;font-size:14.5px;background:#f9fefb;color:var(--mint-text);outline:none}
+input::placeholder{color:#6b8f80}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(16,185,129,0.16);background:#fff}
 
-.tb-footer{background:var(--footer-bg);color:#cbd5e1;padding:28px 18px 48px;border-top:3px solid #059669}
-.tb-footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px}
+button{width:100%;padding:12px 14px;border:0;border-radius:13px;font-weight:800;font-size:14px;cursor:pointer;margin:6px 0;color:#fff;background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 6px 16px rgba(5,150,105,0.22);transition:transform 0.14s ease;touch-action:manipulation}
+button:active{transform:scale(0.97)}
+button.b{background:#e6f6ee;color:#064e3b;border:1px solid var(--mint-border);box-shadow:none}
+button.g{background:linear-gradient(135deg,#16a34a,#059669);color:#fff}
+button.o{background:#064e3b;color:#ecfdf5;box-shadow:none}
+button.r{background:#dc2626;color:#fff;box-shadow:none}
+button.wa{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,0.28)}
+button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
+
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button,.row input,.row select{flex:1;min-width:120px}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border:1.5px solid #6ee7b7;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;color:#064e3b;font-weight:900}
+.small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#d1fae5;color:#047857;border:1px solid #6ee7b7}
+.badge.red{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.badge.warn{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.unit-tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;background:#e6f6ee;color:#047857;margin-top:3px;margin-right:4px}
+.qual-tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;margin-top:3px}
+
+.shop-hero-card{background:linear-gradient(135deg,#e8f8f0 0%,#f7fcfa 60%,#e3f5ec 100%);border:1.5px solid var(--mint-border);border-radius:20px;padding:14px;margin-bottom:10px;overflow:hidden}
+.shop-banner-img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;border:1.5px solid var(--mint-border);background:#d1fae5}
+.banner-preview{width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-top:8px;border:2px solid #059669}
+.pill-row{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.pill-row::-webkit-scrollbar{display:none}
+.cat-pill{width:auto;margin:0;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;background:#e6f6ee;color:#064e3b;border:1px solid var(--mint-border);box-shadow:none}
+.cat-pill.active{background:#059669;color:#fff;border-color:#059669}
+
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 12px}
+.grid-card{background:#fff;border:1.5px solid var(--mint-border);border-radius:16px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 16px rgba(6,78,59,0.05)}
+.grid-img{width:100%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;background:#ecfdf5;display:block}
+.grid-placeholder{width:100%;aspect-ratio:1/1;border-radius:12px;background:#e6f6ee;display:flex;align-items:center;justify-content:center;font-size:34px}
+.price{color:#047857;font-weight:900;font-size:15.5px;display:block;margin-top:4px}
+
+.prod-card{display:flex;gap:11px;align-items:center;padding:10px;margin:8px 0;background:#f8fdf9;border:1.5px solid var(--mint-border);border-radius:16px}
+.img-upload-box{border:2px dashed #34d399;background:#f3fbf7;border-radius:14px;padding:11px;margin:7px 0;text-align:center;cursor:pointer}
+.preview-thumb{width:76px;height:76px;border-radius:12px;object-fit:cover;margin-top:8px;border:2px solid #059669}
+.share-box{background:#f3fbf7;border:1.5px solid var(--mint-border);border-radius:18px;padding:14px;margin:12px 0}
+.qr-wrap{background:#fff;border:1.5px solid var(--mint-border);border-radius:16px;padding:14px;margin:10px 0;text-align:center}
+.qr-img{width:190px;height:190px;border-radius:12px;border:2px solid #059669;padding:6px;background:#fff}
+.link-text{background:#fff;border:1px solid var(--mint-border);padding:8px 10px;border-radius:10px;font-size:11.5px;color:#047857;word-break:break-all;margin:6px 0;font-family:monospace}
+.scanner-box{background:#062e20;color:#fff;border-radius:16px;padding:12px;margin:10px 0;text-align:center}
+#scanVideo{width:100%;max-height:240px;border-radius:12px;background:#000;object-fit:cover}
+.admin-pay-box,.vis-box{background:#f3fbf7;border:1.5px solid var(--mint-border);border-radius:15px;padding:12px;margin:10px 0}
+.fee-calc-box{background:#e6f6ee;border:1px solid #6ee7b7;border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#064e3b}
+.vis-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.vis-mini{background:#fff;border:1px solid var(--mint-border);border-radius:11px;padding:8px 6px;text-align:center}
+.vis-mini b{display:block;font-size:14px;color:#047857}
+.vis-mini span{font-size:10.5px;color:var(--muted);font-weight:700}
+.vis-card{background:#fff;border:1px solid var(--mint-border);border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px}
+.cart-box{background:#e6f7ee;border:2px dashed #059669;color:#064e3b;font-size:14px;padding:14px;border-radius:16px;margin-top:10px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #c6ebd9}
+.qty-ctrl{display:inline-flex;align-items:center;gap:5px}
+.qty-btn{width:auto;margin:0;padding:3px 9px;font-size:13px;border-radius:8px;box-shadow:none}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,28,20,0.34);backdrop-filter:blur(6px);z-index:80;display:flex;align-items:center;justify-content:center;padding:14px}
+.glass-modal{width:100%;max-width:430px;background:rgba(6,78,59,0.66);backdrop-filter:blur(20px) saturate(150%);border:1.5px solid var(--glass-border);border-radius:24px;padding:20px;box-shadow:0 24px 60px rgba(4,28,20,0.38);color:#ecfdf5}
+.glass-modal .small{color:#d1fae5}
+.glass-modal input{background:rgba(255,255,255,0.88);border-color:rgba(255,255,255,0.45)}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,0.14);padding:4px;border-radius:13px;margin-bottom:10px}
+.mode-btn{margin:0;padding:9px;border-radius:10px;font-size:13px;background:transparent;color:#ecfdf5;box-shadow:none}
+.mode-btn.active{background:#059669;color:#fff}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:42;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--mint-border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;gap:4px}
+.bnav-btn{margin:0;padding:6px 4px;border-radius:11px;font-size:11px;font-weight:800;background:transparent;color:#064e3b;box-shadow:none}
+.bnav-btn.active{background:#d1fae5;color:#047857}
+
+.chat-fab{position:fixed;right:14px;bottom:72px;z-index:45;width:auto;margin:0;padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:800;background:#064e3b;color:#fff}
+.chat-panel{position:fixed;right:12px;bottom:122px;width:min(360px,calc(100vw - 24px));max-height:66vh;background:#fff;border:1.5px solid #34d399;border-radius:20px;box-shadow:0 20px 44px rgba(6,78,59,0.22);z-index:50;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:11px 13px;display:flex;align-items:center;justify-content:space-between}
+.chat-body{padding:10px;overflow-y:auto;flex:1;background:#f3fbf7;display:flex;flex-direction:column;gap:8px}
+.msg-b{background:#fff;border:1px solid #bbf7d0;color:#0f172a;padding:9px 11px;border-radius:14px 14px 14px 4px;font-size:12.5px;white-space:pre-line;max-width:90%}
+.msg-u{align-self:flex-end;background:#059669;color:#fff;padding:8px 11px;border-radius:14px 14px 4px 14px;font-size:12.5px;max-width:85%}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;background:#e6f6ee;border-top:1px solid #a7f3d0}
+.chip-btn{width:auto;margin:0;padding:5px 9px;font-size:11px;border-radius:999px;background:#d1fae5;color:#065f46;box-shadow:none}
+.chat-foot{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #d1fae5}
+.chat-foot input{margin:0;padding:9px 11px;font-size:13px}
+
+.tb-footer{background:var(--footer-bg);color:#cbd5e1;padding:32px 18px 92px;border-top:3px solid #059669;position:relative;z-index:20}
+.tb-footer-inner{max-width:1160px;margin:auto}
+.tb-footer-top{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,0.12)}
+.tb-app-box{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:12px}
+.tb-app-qr{width:84px;height:84px;border-radius:10px;background:#fff;padding:4px;flex-shrink:0}
+.tb-social-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tb-soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.1);color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;font-weight:700}
+.tb-footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
+.tb-footer-cols h4{margin:0 0 10px;font-size:12px;letter-spacing:0.6px;color:#34d399;text-transform:uppercase}
+.tb-footer-cols a{display:block;color:#cbd5e1;text-decoration:none;font-size:13px;margin:6px 0;cursor:pointer}
+.tb-footer-cols a:hover{color:#fff}
+.tb-footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:16px;font-size:12px;color:#94a3b8}
+@media (max-width:760px){.tb-footer-top{grid-template-columns:1fr}.tb-footer-cols{grid-template-columns:repeat(2,1fr)}}
+
+.cookie-banner{position:fixed;right:14px;bottom:68px;z-index:60;width:min(360px,calc(100vw - 28px));background:rgba(232,245,238,0.97);border:1.5px solid #86efac;border-radius:18px;padding:14px 16px;box-shadow:0 16px 38px rgba(4,28,20,0.28);color:#062e20}
+.cookie-btns{display:flex;gap:8px;margin-top:10px}
+.cookie-btns button{margin:0;padding:9px 12px;font-size:12.5px;border-radius:10px}
+.cookie-ess{background:#fff !important;color:#064e3b !important;border:1px solid #86efac !important;box-shadow:none !important}
+
 .hidden{display:none !important}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#064e3b;color:#fff;padding:11px 20px;border-radius:30px;font-size:13px;font-weight:700;z-index:99;opacity:0;transition:all 0.3s ease}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pill{flex:1;text-align:center;background:#f3fbf7;border:1.5px solid var(--mint-border);padding:10px 6px;border-radius:14px;font-size:12px;font-weight:800;color:#064e3b}
+.robot{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);padding:11px;border-radius:13px;margin:7px 0;color:#fff}
+.robot input{width:20px;height:20px;margin:0;accent-color:#10b981}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#064e3b;color:#fff;padding:11px 20px;border-radius:30px;font-size:13px;font-weight:700;z-index:99;opacity:0;transition:all 0.3s ease;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  body{background:#fff !important}
+  header,.no-print,.chat-fab,.chat-panel,.bottom-nav,.drawer-backdrop,.glass-drawer,.tb-footer,.cookie-banner{display:none !important}
+  .wrap{padding:0 !important;max-width:100% !important}
+}
 </style>
 </head>
 <body>
 
 <div id="toast" class="toast">✨ Ready!</div>
 
-<!-- GLASS SIDEBAR DRAWER -->
-<div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
-<aside id="glassDrawer" class="glass-drawer hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <b>TapBazar Glass Menu</b>
+<!-- GLASS SIDEBAR DRAWER (FULL CATEGORIES + README) -->
+<div id="drawerBackdrop" class="drawer-backdrop hidden no-print" onclick="toggleDrawer(false)"></div>
+<aside id="glassDrawer" class="glass-drawer hidden no-print">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.24)">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="brand-logo" style="width:36px;height:36px;font-size:15px">TB</div>
+      <div><b style="color:#fff;font-size:15px">TapBazar</b><div class="small" style="color:#a7f3d0">Glass Menu</div></div>
+    </div>
     <button class="b sm" onclick="toggleDrawer(false)">✖</button>
   </div>
+
+  <div class="drawer-meta">
+    <div class="drawer-stat"><b id="drawerShops">0</b><span>Dukaanein</span></div>
+    <div class="drawer-stat"><b id="drawerProds">0</b><span>Products</span></div>
+  </div>
+
+  <div class="drawer-lbl">MENU</div>
+  <button class="drawer-item" onclick="toggleDrawer(false);goHome()">🏠 Home / Portal</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);openAuthModal('login')">🔐 Login / Sign Up Popup</button>
   <button class="drawer-item" onclick="toggleDrawer(false);scrollToId('adPublishSection')">📢 Publish Ad / List</button>
-  <button class="drawer-item" onclick="toggleDrawer(false);scrollToId('shopsSection')">🏪 Shops on TapBazar</button>
-  <button class="drawer-item" onclick="toggleDrawer(false);scrollToId('catsSection')">🛍️ All 20 Categories</button>
   <button class="drawer-item" onclick="toggleDrawer(false);scrollToId('readmeSection')">📘 README.md</button>
-  <div style="font-size:11px;color:#a7f3d0;margin-top:4px">ALL 20 CATEGORIES</div>
+  <button class="drawer-item" onclick="toggleDrawer(false);toggleScanner()">📷 Scan Dukaan QR</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);showSavedShops()">🔖 Saved Dukaanein (<span id="savedCount">0</span>)</button>
+
+  <div class="drawer-lbl">ALL 20 CATEGORIES (FULL)</div>
   <div id="drawerCatGrid" class="drawer-cat-grid"></div>
-  <div style="margin-top:auto;font-size:11.5px;color:#d1fae5">Support: +923216556089</div>
+
+  <button class="drawer-item" style="margin-top:6px" onclick="toggleDrawer(false);reset()">🗑️ Local Cache Reset</button>
+
+  <div class="drawer-foot">
+    <b>Plan:</b> Rs 500 base + har 50 products par +Rs 200.<br>
+    <b>Support:</b> +923216556089
+  </div>
 </aside>
+
+<!-- GLASS LOGIN / SIGN UP POPUP MODAL -->
+<div id="authModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeAuthModal()">
+  <div class="glass-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div><b id="authModalTitle" style="font-size:18px;color:#fff">🔐 TapBazar Login</b><div class="small">Dukandaar ya Admin account access</div></div>
+      <button class="b sm" onclick="closeAuthModal()">✖</button>
+    </div>
+    <div class="mode-switch">
+      <button type="button" id="modeLoginBtn" class="mode-btn active" onclick="switchAuthMode('login')">Login</button>
+      <button type="button" id="modeSignupBtn" class="mode-btn" onclick="switchAuthMode('signup')">New Sign Up</button>
+    </div>
+    <div class="mode-switch" id="roleTabs">
+      <button type="button" class="mode-btn active" data-role="dukandar" onclick="setRole('dukandar',this)">🏪 Dukandaar</button>
+      <button type="button" class="mode-btn" data-role="admin" onclick="setRole('admin',this)">👑 Admin</button>
+    </div>
+    <input type="hidden" id="r" value="dukandar">
+    <input id="n" placeholder="👤 Apna Naam (e.g. Rizwan)">
+    <input id="p" placeholder="📞 Phone / WhatsApp Number (0321...)">
+    <input id="dukPass" type="password" placeholder="🔒 Dukandaar Password / PIN (min 4 chars)">
+    <input id="pin" class="hidden" placeholder="🔑 Admin PIN (Default: 1234)" type="password">
+    <div class="robot">
+      <input type="checkbox" id="robot">
+      <span>🛡️ <b>Security Verify — I'm not a robot</b></span>
+      <span id="rTick" style="margin-left:auto;font-size:18px"></span>
+    </div>
+    <button id="authSubmitBtn" onclick="go()">🚀 Panel Mein Dakhil Ho Jayein →</button>
+  </div>
+</div>
 
 <header>
   <div class="head-inner">
     <div class="brand-box">
-      <button type="button" class="b sm" onclick="toggleDrawer(true)">☰</button>
+      <button type="button" class="b sm no-print" onclick="toggleDrawer(true)">☰</button>
       <div class="brand-logo">TB</div>
       <div>
         <h1>TapBazar <span class="ver-pill">V16.8</span></h1>
-        <div class="small">QR Store • Publish Ads • WhatsApp Order</div>
+        <p style="margin:1px 0 0;color:#4b6b5e;font-size:11px">QR Store • WhatsApp Order • Maps</p>
       </div>
     </div>
-    <div class="live-dot"><span class="pulse"></span> LIVE</div>
+    <div class="head-actions no-print">
+      <button type="button" class="sm" onclick="openAuthModal('login')">Login</button>
+      <div class="live-dot"><span class="pulse"></span> LIVE</div>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
-  <!-- 1. ADVISING / PUBLISH HERO (2nd Screenshot Style) -->
-  <section id="adPublishSection" class="ad-hero">
-    <span class="badge">● Shops taking orders in Lahore right now</span>
-    <h2 style="margin:8px 0 4px;font-size:21px">One list. Nearby shops send you their best price.</h2>
-    <div class="small" style="color:#dbeafe">Apna Ad ya Buying List publish karein — direct WhatsApp par share ya local feed mein live karein.</div>
-    <div class="ad-pill-bar">
-      <span class="ad-step">1 Send your list / Ad</span>
-      <span class="ad-step">2 Shops send prices</span>
-      <span class="ad-step">3 You pick one</span>
-    </div>
+  <!-- GOOGLE MAPS STYLE QUICK ACTION STRIP -->
+  <div id="quickActions" class="action-strip no-print">
+    <button type="button" class="act-btn" onclick="actionCall()"><span class="act-ico">📞</span><span class="act-lbl">Call</span></button>
+    <button type="button" class="act-btn" onclick="actionDirections()"><span class="act-ico">↱</span><span class="act-lbl">Directions</span></button>
+    <button type="button" class="act-btn" onclick="actionWhatsApp()"><span class="act-ico wa-ico">💬</span><span class="act-lbl">WhatsApp</span></button>
+    <button type="button" class="act-btn" onclick="actionShare()"><span class="act-ico">🔗</span><span class="act-lbl">Share</span></button>
+    <button type="button" class="act-btn" onclick="actionWebsite()"><span class="act-ico">🌐</span><span class="act-lbl">Website</span></button>
+    <button type="button" class="act-btn" onclick="actionSave()"><span id="saveActionIco" class="act-ico">🔖</span><span id="saveActionLbl" class="act-lbl">Save</span></button>
+  </div>
 
-    <div class="ad-publish-box">
-      <b style="font-size:13.5px;display:block;margin-bottom:4px">📢 Publish Ad / Offer / List</b>
-      <div class="row">
-        <input id="adTitle" placeholder="Ad / Offer Title (e.g. Winter Shoes 20% Off)">
-        <input id="adPrice" placeholder="Price / Offer (e.g. Rs 1,800)">
-        <input id="adShop" placeholder="Shop / Name (e.g. SM FootWear)">
-      </div>
-      <textarea id="adDesc" rows="2" placeholder="Details ya items list likhein..."></textarea>
-      <div class="row">
-        <input type="file" id="adImgInput" accept="image/*" onchange="previewAdImg(this)" style="background:#fff;padding:7px">
-        <button type="button" onclick="publishAd(false)">🚀 Publish to Front Panel</button>
-        <button type="button" class="wa" onclick="publishAd(true)">📲 Publish & WhatsApp</button>
+  <!-- MAIN PORTAL -->
+  <div id="login">
+    <div class="hero-banner">
+      <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:3px 9px;border-radius:20px;font-weight:700">⚡ CLOUD QR STOREFRONT & WHATSAPP ORDERS</span>
+      <h2 style="margin:8px 0 4px;font-size:20px">Apni Dukaan Ka QR Lagayein!</h2>
+      <p style="margin:0;font-size:12.5px;color:#ecfdf5">Customer QR scan karke page save karein aur ghar baithe WhatsApp par order dein.</p>
+      <div class="hero-stats">
+        <div class="h-stat"><b id="statShops">0</b><span>Active Dukaanein</span></div>
+        <div class="h-stat"><b id="statProds">0</b><span>Total Products</span></div>
+        <div class="h-stat"><b>Rs 500+</b><span>Tiered Plan</span></div>
       </div>
     </div>
-  </section>
 
-  <!-- 2. FLASH DEALS & PUBLISHED ADS -->
-  <section class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <b style="font-size:16px">⚡ Flash Deals & Published Ads</b>
-        <div class="small">Ending soon — grab them fast</div>
+    <!-- ADVISING / PUBLISH AREA (2nd Screenshot Style) -->
+    <section id="adPublishSection" class="ad-publish-hero">
+      <span class="badge">● Shops taking orders in Lahore right now</span>
+      <h3 style="margin:8px 0 4px;font-size:19px">One list. Nearby shops send you their best price.</h3>
+      <div class="ad-pill-bar">
+        <span class="ad-step">1 Send your list / Ad</span>
+        <span class="ad-step">2 Shops send prices</span>
+        <span class="ad-step">3 You pick one</span>
       </div>
-      <span class="badge" id="adCountBadge">2 Ads</span>
-    </div>
-    <div id="flashAdsGrid" class="flash-grid"></div>
-  </section>
-
-  <!-- 3. SHOPS ON TAPBAZAR -->
-  <section id="shopsSection" class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <div>
-        <b style="font-size:16px">Shops on TapBazar</b>
-        <div class="small">Order from local stores near you</div>
+      <div class="ad-publish-box">
+        <div class="row">
+          <input id="adTitle" placeholder="Ad / Offer Title (e.g. Winter Shoes 20% Off)">
+          <input id="adPrice" placeholder="Price / Offer (e.g. Rs 1,800)">
+          <input id="adShop" placeholder="Shop / Name (e.g. SM FootWear)">
+        </div>
+        <textarea id="adDesc" rows="2" placeholder="Details ya items list likhein..."></textarea>
+        <div class="row">
+          <input type="file" id="adImgInput" accept="image/*" onchange="previewAdImg(this)" style="background:#fff;padding:7px">
+          <button type="button" onclick="publishAd(false)">🚀 Publish Ad</button>
+          <button type="button" class="wa" onclick="publishAd(true)">📲 Publish & WhatsApp</button>
+        </div>
       </div>
-      <span class="small" id="shopCountLbl">0 Shops</span>
-    </div>
-    <div id="shopsStrip" class="shops-strip"></div>
-  </section>
+    </section>
 
-  <!-- 4. FULL RIGHT-SIDE CATEGORIES -->
-  <section id="catsSection" class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <b>🛍️ Browse Categories (Full Width)</b>
-      <span class="small">Tap to select</span>
-    </div>
-    <div id="catGrid" class="cat-grid"></div>
-  </section>
+    <!-- FLASH DEALS & PUBLISHED ADS -->
+    <section class="flash-deals-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><b style="font-size:15.5px;color:#064e3b">⚡ Flash Deals & Published Ads</b><div class="small">Ending soon — grab them fast</div></div>
+        <span class="badge" id="adCountBadge">4 Ads</span>
+      </div>
+      <div id="flashAdsGrid" class="flash-grid"></div>
+    </section>
 
-  <!-- 5. EMBEDDED README.md SECTION -->
-  <section id="readmeSection" class="readme-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <b style="font-size:16px;color:#064e3b">📘 README.md — TapBazar (V16.8)</b>
-      <button type="button" class="b sm" onclick="copyReadmeMd()">📋 Copy README.md</button>
+    <!-- SHOPS ON TAPBAZAR SHOWCASE -->
+    <div class="shops-showcase" id="shopsShowcase">
+      <div class="sec-head">
+        <div><b>Shops on TapBazar</b><span class="sub">Order from local stores near you</span></div>
+        <a class="view-all-link" onclick="toggleAllShopsModal()">View all →</a>
+      </div>
+      <div id="shopsStrip" class="shops-strip"></div>
+      <div id="shopsTicker" class="shop-name-ticker"></div>
+      <div id="allShopsGrid" class="shop-grid hidden" style="margin-top:10px"></div>
     </div>
-    <p class="small" style="margin:6px 0"><b>Live Website:</b> https://apnidukanpk-omega.vercel.app</p>
-    <p class="small">TapBazar ek lightweight, mobile-first digital storefront aur QR ordering platform hai jo local dukandaaron (grocery, pharmacy, footwear, school bags, general stores) ko un ki apni online dukaan aur QR code deta hai.</p>
-    <h4>✨ Key Features</h4>
-    <ul>
-      <li><b>Direct QR Code & Shop Link (?shop=ID):</b> Auto-generated QR code aur built-in QR scanner.</li>
-      <li><b>Vendor Password / PIN Privacy:</b> Har dukandaar ka panel password/PIN se lock.</li>
-      <li><b>Product Units & Photos:</b> Custom units (mg, ml, 1 kg, 500 gram, 1 Piece, 1 Pack / Box) aur compressed photos.</li>
-      <li><b>Structured WhatsApp Order Receipts:</b> Naam, phone, address, items, total aur payment status.</li>
-      <li><b>Tiered Subscription & Admin Approval:</b> Rs 500 base + har 50 products par Rs 200 add-on aur TID verification.</li>
-      <li><b>Real-Time Cloud Sync & PWA Ready:</b> HTML/CSS/JS + Firebase Realtime Database + Vercel.</li>
-    </ul>
-    <h4>🛠️ Tech Stack</h4>
-    <ul>
-      <li><b>Frontend:</b> Single-file HTML5, CSS3, Vanilla JavaScript</li>
-      <li><b>Database:</b> Firebase Realtime Database</li>
-      <li><b>QR & Scanning:</b> QR API + Browser BarcodeDetector / Camera API</li>
-      <li><b>Hosting:</b> Vercel</li>
-    </ul>
-  </section>
+
+    <!-- 20 CATEGORIES SHOWCASE (FULL RIGHT SIDE) -->
+    <div class="cat-showcase">
+      <div class="cat-head">
+        <b>🛍️ Browse Categories (20 Ready)</b>
+        <span>Full Width • Tap to Select</span>
+        <button type="button" id="catToggleBtn" class="cat-toggle" onclick="toggleCatGrid()">Compact</button>
+      </div>
+      <div id="catGrid" class="cat-grid expanded">
+        <div class="cat-tile" onclick="pickCat('Grocery')"><img class="cat-photo" src="/cats/grocery.jpg" alt="Grocery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🛒</div><span class="cat-name">Grocery</span></div>
+        <div class="cat-tile" onclick="pickCat('Shoes')"><img class="cat-photo" src="/cats/shoes.jpg" alt="Shoes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">👟</div><span class="cat-name">Shoes</span></div>
+        <div class="cat-tile" onclick="pickCat('Mobile')"><img class="cat-photo" src="/cats/mobile.jpg" alt="Mobile" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">📱</div><span class="cat-name">Mobile</span></div>
+        <div class="cat-tile" onclick="pickCat('Clothes')"><img class="cat-photo" src="/cats/clothes.jpg" alt="Clothes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">👕</div><span class="cat-name">Clothes</span></div>
+        <div class="cat-tile" onclick="pickCat('Bakery')"><img class="cat-photo" src="/cats/bakery.jpg" alt="Bakery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🍰</div><span class="cat-name">Bakery</span></div>
+        <div class="cat-tile" onclick="pickCat('Sweets')"><img class="cat-photo" src="/cats/sweets.jpg" alt="Sweets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🍬</div><span class="cat-name">Sweets</span></div>
+        <div class="cat-tile" onclick="pickCat('Dairy')"><img class="cat-photo" src="/cats/dairy.jpg" alt="Dairy" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🥛</div><span class="cat-name">Dairy</span></div>
+        <div class="cat-tile" onclick="pickCat('Sabzi')"><img class="cat-photo" src="/cats/sabzi.jpg" alt="Sabzi" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🥦</div><span class="cat-name">Sabzi</span></div>
+        <div class="cat-tile" onclick="pickCat('Meat')"><img class="cat-photo" src="/cats/meat.jpg" alt="Meat" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🥩</div><span class="cat-name">Meat</span></div>
+        <div class="cat-tile" onclick="pickCat('Restaurant')"><img class="cat-photo" src="/cats/restaurant.jpg" alt="Food" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🍔</div><span class="cat-name">Food</span></div>
+        <div class="cat-tile" onclick="pickCat('Cosmetics')"><img class="cat-photo" src="/cats/cosmetics.jpg" alt="Cosmetics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">💄</div><span class="cat-name">Cosmetics</span></div>
+        <div class="cat-tile" onclick="pickCat('Salon')"><img class="cat-photo" src="/cats/salon.jpg" alt="Salon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">💇</div><span class="cat-name">Salon</span></div>
+        <div class="cat-tile" onclick="pickCat('Electronics')"><img class="cat-photo" src="/cats/electronics.jpg" alt="Electronics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">📺</div><span class="cat-name">Electronics</span></div>
+        <div class="cat-tile" onclick="pickCat('Hardware')"><img class="cat-photo" src="/cats/hardware.jpg" alt="Hardware" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🔧</div><span class="cat-name">Hardware</span></div>
+        <div class="cat-tile" onclick="pickCat('Stationery & Bags')"><img class="cat-photo" src="/cats/stationery-bags.jpg" alt="Bags" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🎒</div><span class="cat-name">Bags</span></div>
+        <div class="cat-tile" onclick="pickCat('Stationery')"><img class="cat-photo" src="/cats/stationery-pens.jpg" alt="Stationery" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">✏️</div><span class="cat-name">Stationery</span></div>
+        <div class="cat-tile" onclick="pickCat('Kids Toys')"><img class="cat-photo" src="/cats/toys.jpg" alt="Toys" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🧸</div><span class="cat-name">Toys</span></div>
+        <div class="cat-tile" onclick="pickCat('Pet Shop')"><img class="cat-photo" src="/cats/pet.jpg" alt="Pets" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">🐾</div><span class="cat-name">Pets</span></div>
+        <div class="cat-tile" onclick="pickCat('Grocery Packs')"><img class="cat-photo" src="/cats/grocery-packs.jpg" alt="Packs" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">📦</div><span class="cat-name">Packs</span></div>
+        <div class="cat-tile" onclick="pickCat('Perfumes')"><img class="cat-photo" src="/cats/cosmetics-alt.jpg" alt="Perfumes" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="cat-art" style="display:none">✨</div><span class="cat-name">Perfumes</span></div>
+      </div>
+    </div>
+
+    <div class="portal-side">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div><b style="font-size:15px;color:#064e3b">📷 Customer Hain? Dukaan QR Scan Karein</b><div class="small">QR code scan karein ya dukaan link/naam/ID paste karein</div></div>
+          <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
+        </div>
+        <div id="scannerArea" class="scanner-box hidden">
+          <video id="scanVideo" playsinline></video>
+          <div class="small" style="color:#a7f3d0;margin-top:6px" id="scanStatus">Camera ko QR code ke samne rakhein...</div>
+          <button class="r sm" style="margin-top:8px" onclick="stopScanner()">✖ Camera Band Karein</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="manualShopInput" placeholder="🔗 Ya Dukaan Link / Naam / ID paste karein" style="margin:0;font-size:13px">
+          <button class="b sm" onclick="openManualShop()">Khollo →</button>
+        </div>
+      </div>
+
+      <div id="savedShopsCard" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b style="font-size:15px;color:#064e3b">🔖 Saved Dukaanein</b>
+          <button class="b sm" onclick="$('savedShopsCard').classList.add('hidden')">✖</button>
+        </div>
+        <div id="savedShopsList" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card" style="text-align:center">
+        <b style="font-size:15.5px;color:#064e3b;display:block">🏪 Dukandaar / Admin Account</b>
+        <div class="small" style="margin:4px 0 10px">Glass popup se Login ya New Sign Up karein</div>
+        <div class="row">
+          <button onclick="openAuthModal('login')">🔐 Login</button>
+          <button class="b" onclick="openAuthModal('signup')">✨ New Sign Up</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMBEDDED README.md SECTION -->
+    <section id="readmeSection" class="readme-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <b style="font-size:16px;color:#064e3b">📘 README.md — TapBazar (V16.8)</b>
+        <button type="button" class="b sm" onclick="copyReadmeMd()">📋 Copy README.md</button>
+      </div>
+      <p class="small" style="margin:6px 0"><b>Live Website:</b> https://apnidukanpk-omega.vercel.app</p>
+      <p class="small">TapBazar ek lightweight, mobile-first digital storefront aur QR ordering platform hai jo local dukandaaron (grocery, pharmacy, footwear, school bags, general stores) ko un ki apni online dukaan aur QR code deta hai.</p>
+      <h4>✨ Key Features</h4>
+      <ul>
+        <li><b>Direct QR Code & Shop Link (?shop=ID):</b> Auto-generated QR code aur built-in QR scanner.</li>
+        <li><b>Vendor Password / PIN Privacy:</b> Har dukandaar ka panel password/PIN se lock.</li>
+        <li><b>Product Units & Photos:</b> Custom units (mg, ml, 1 kg, 500 gram, 1 Piece, 1 Pack / Box) aur compressed photos.</li>
+        <li><b>Structured WhatsApp Order Receipts:</b> Naam, phone, address, items, total aur payment status.</li>
+        <li><b>Tiered Subscription & Admin Approval:</b> Rs 500 base + har 50 products par Rs 200 add-on aur TID verification.</li>
+        <li><b>Real-Time Cloud Sync & PWA Ready:</b> HTML/CSS/JS + Firebase Realtime Database + Vercel.</li>
+      </ul>
+      <h4>🛠️ Tech Stack</h4>
+      <ul>
+        <li><b>Frontend:</b> Single-file HTML5, CSS3, Vanilla JavaScript</li>
+        <li><b>Database:</b> Firebase Realtime Database</li>
+        <li><b>QR & Scanning:</b> QR API + Browser BarcodeDetector / Camera API</li>
+        <li><b>Hosting:</b> Vercel</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- CUSTOMER DIRECT SHOP PAGE -->
+  <div id="detail" class="hidden">
+    <div class="card" id="secShop">
+      <div class="shop-hero-card">
+        <img id="dbanner" class="shop-banner-img hidden" alt="Dukaan Banner">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="logo" id="dl">🏪</div>
+          <div style="flex:1">
+            <b id="dn" style="font-size:20px;color:#064e3b;display:block"></b>
+            <div class="small" id="di"></div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px"><span class="badge" id="dp"></span><span class="badge">⭐ 4.9 • Open Now</span></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px;flex-wrap:wrap">
+          <button class="b sm" style="flex:1" onclick="shareCurrentShop()">🔗 Share Shop</button>
+          <button class="o sm" style="flex:1" onclick="openShopMap()">🗺️ Shop Location</button>
+          <button class="wa sm" style="flex:1" onclick="chatCurrentShopWA()">💬 Chat on WhatsApp</button>
+        </div>
+      </div>
+      <input id="prodSearch" placeholder="🔍 Search items or quality..." oninput="filterShopProds()">
+      <div class="pill-row" id="catPills"></div>
+      <div id="prods" class="shop-grid"></div>
+    </div>
+
+    <div class="card hidden" id="secCart">
+      <h3 style="margin:0 0 8px;color:#064e3b">🛒 Aap Ka Cart & Total</h3>
+      <div id="cart" class="cart-box">🛒 Cart khaali hai</div>
+      <input id="cNameOrder" placeholder="👤 Aap ka Naam"><input id="cPhoneOrder" placeholder="📞 Aap ka Phone Number"><input id="addr" placeholder="📍 Ghar ka Mukammal Address">
+      <div class="share-box" style="margin:8px 0;padding:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:13px;color:#064e3b">🧭 Customer Location (GPS / Map Link)</b><button type="button" class="g sm" onclick="detectCustomerGPS()">📍 Meri GPS Location</button></div>
+        <input id="custLocUrl" placeholder="Google Maps link ya lat,lng (optional)" style="margin:6px 0 0;font-size:13px" oninput="updateCustomerNavPreview()">
+        <div class="small" id="custLocStatus" style="margin-top:4px">Location add karein taake rider/dukandar aasani se pohanch sake.</div>
+        <div class="row" style="margin-top:6px"><button type="button" class="b sm" onclick="openCustomerMap()">🗺️ Check Map</button><button type="button" class="o sm" onclick="openRouteToShop()">🧭 Route to Shop</button></div>
+      </div>
+      <label class="small" style="font-weight:800;color:#064e3b;display:block;margin-top:8px">💳 Payment Status:</label>
+      <select id="pay" onchange="togglePayNote()"><option value="Cash on Delivery">💵 Cash on Delivery (COD)</option><option value="Payment Confirmed (Online Paid)">✅ Payment Confirmed / Online Paid</option></select>
+      <input id="payRef" class="hidden" placeholder="📝 Payment Confirmation / TID Note (Optional)">
+      <button class="wa" onclick="order()">📲 WhatsApp Pe Order Bhejein</button>
+    </div>
+  </div>
+
+  <!-- DUKANDAAR PANEL -->
+  <div id="duk" class="hidden">
+    <div class="top">
+      <h2 style="margin:0;font-size:18px;color:#064e3b" id="dn2"></h2>
+      <div style="display:flex;gap:6px"><button style="width:auto;padding:7px 10px" onclick="changeDukPass()">🔒 Password</button><button style="width:auto;padding:7px 10px" class="b" onclick="out()">Logout</button></div>
+    </div>
+    <div id="create" class="card">
+      <h3 style="margin:0 0 6px;color:#064e3b">🏪 Apni Digital Dukaan Banayein 🚀</h3>
+      <input id="sn" placeholder="Dukaan ka Naam (e.g. SM FootWear)"><input id="st" placeholder="Category (e.g. Shoes, Grocery, Pharmacy)"><input id="sa" placeholder="Area / Real Dukaan Address (e.g. Walton Road, Lahore)"><input id="sw" placeholder="WhatsApp Number (923001234567)">
+      <button onclick="mk()">🚀 Dukaan Launch Karein!</button>
+    </div>
+    <div id="mine" class="card hidden">
+      <div style="display:flex;gap:12px;align-items:center"><div class="logo" id="ml">🏪</div><div><b id="mn" style="font-size:18px;color:#064e3b"></b><div class="small" id="md"></div><span class="badge" id="ms"></span></div></div>
+      <div class="share-box" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px;color:#064e3b">🧭 Dukaan Navigation & Location</b><button type="button" class="g sm" onclick="detectShopGPS()">📍 Meri GPS Location Set Karein</button></div>
+        <input id="sareaEdit" placeholder="Dukaan Area / Address"><input id="slocUrl" placeholder="Google Maps Link ya lat,lng">
+        <div class="small" id="shopLocStatus">Saved location customer ko map button mein dikhegi.</div>
+        <div class="row" style="margin-top:8px"><button type="button" class="o sm" onclick="saveShopLocation()">💾 Location Save</button><button type="button" class="b sm" onclick="openMyShopMap()">🗺️ Google Maps Mein Kholhein</button></div>
+      </div>
+      <div class="share-box" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:14px;color:#064e3b">🖼️ Dukaan Advertising / Header Banner</b><button type="button" id="removeBannerBtn" class="r sm hidden" onclick="removeShopBanner()">🗑️ Remove</button></div>
+        <div class="img-upload-box" onclick="$('sbanner').click()">
+          <div style="font-weight:700;color:#047857;font-size:13px">📢 Header / Bio Picture Lagayein (Tap Karein)</div>
+          <input type="file" id="sbanner" accept="image/*" class="hidden" onchange="handleBannerImg(this)">
+          <img id="bannerPrev" class="banner-preview hidden" alt="Banner Preview">
+        </div>
+      </div>
+      <div class="share-box">
+        <b style="font-size:14px;color:#064e3b">📱 Real Dukaan Ka QR Code & Link:</b>
+        <div class="qr-wrap"><img id="qrImg" class="qr-img" src="" alt="Dukaan QR Code"><div style="font-weight:800;font-size:14px;color:#064e3b;margin-top:6px" id="qrShopTitle"></div></div>
+        <div class="link-text" id="shopLinkBox"></div>
+        <div class="row no-print"><button style="padding:9px;font-size:12px" class="b" onclick="copyShopLink()">📋 Link Copy</button><button style="padding:9px;font-size:12px" class="o" onclick="window.print()">🖨️ Print QR</button><button style="padding:9px;font-size:12px" class="wa" onclick="shareShopWA()">📲 WA Share</button></div>
+      </div>
+      <h3 style="margin:14px 0 6px;color:#064e3b">➕ Naya Product Add Karein</h3>
+      <input id="pn" placeholder="Product ka Naam">
+      <div class="row"><input id="pu" placeholder="Detail / Unit"><select id="puPreset" onchange="if(this.value) $('pu').value=this.value"><option value="">⚡ Quick Unit</option><option value="mg">mg</option><option value="ml">ml</option><option value="1 kg">1 kg</option><option value="500 gram">500 gram</option><option value="1 Piece">1 Piece</option><option value="1 Pack / Box">1 Pack / Box</option></select></div>
+      <div class="row"><input id="pq" placeholder="Quality"><input id="pp" placeholder="Price Rs" type="number"></div>
+      <div class="img-upload-box" onclick="$('pimg').click()"><div style="font-weight:700;color:#047857;font-size:13.5px">📸 Product ki Tasveer Lagayein</div><input type="file" id="pimg" accept="image/*" class="hidden" onchange="handleImg(this)"><img id="imgPrev" class="preview-thumb hidden" alt="Preview"></div>
+      <button onclick="addP()">✅ Product Save Karein</button>
+      <h3 style="margin:14px 0 6px;color:#064e3b">🛍️ Mere Products</h3><div id="myP"></div>
+      <h3 style="margin:14px 0 6px;color:#064e3b">📦 Aaye Hue Orders</h3><div id="myO"></div>
+      <h3 style="margin:14px 0 6px;color:#064e3b">💳 Subscription Jama Karwayein</h3>
+      <div id="adminPayDisplay" class="admin-pay-box"></div>
+      <input id="tid" placeholder="Transaction ID (TID) likhein"><select id="pm"><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select>
+      <button class="g" onclick="payR()">💰 Raqam Jama Karwa Di (TID Bhejein)</button>
+      <div id="myPayHistory" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="adm" class="hidden">
+    <div class="top"><h2 style="margin:0;font-size:18px;color:#064e3b">👑 Admin Dashboard</h2><div style="display:flex;gap:6px"><button style="width:auto;padding:7px 10px" onclick="changePin()">🔑 PIN</button><button style="width:auto;padding:7px 10px" class="b" onclick="out()">Logout</button></div></div>
+    <div class="card">
+      <div class="row" style="margin-bottom:8px"><div class="pill">🏪 Dukaanein<br><span id="s1" style="font-size:18px;color:#047857">0</span></div><div class="pill">✅ PAID<br><span id="s2" style="font-size:18px;color:#047857">0</span></div><div class="pill">⏳ Pending<br><span id="s3" style="font-size:18px;color:#b45309">0</span></div></div>
+      <div class="admin-pay-box"><b style="font-size:14px;color:#064e3b">🏦 Admin Payment Account</b><input id="admBank" placeholder="Bank / Wallet"><input id="admTitle" placeholder="Account Title"><input id="admAccNo" placeholder="Account / Mobile / IBAN Number"><input id="admFee" placeholder="Extra Note"><button class="o" onclick="saveAdminAccount()">💾 Admin Account Save Karein</button></div>
+      <div class="vis-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px;color:#064e3b">👀 Website Visitor Logs</b><button class="r sm" onclick="clearVisitorLogs()">🗑️ Clear Logs</button></div>
+        <div class="vis-mini-grid"><div class="vis-mini"><b id="vTotal">0</b><span>Total Visits</span></div><div class="vis-mini"><b id="vUnique">0</b><span>Unique Devices</span></div><div class="vis-mini"><b id="vReturn">0</b><span>Returning</span></div></div>
+        <input id="vq" placeholder="🔍 Filter city, source, device, ya page..." oninput="renderVisitorLogs()"><div id="vlist"></div>
+      </div>
+      <input id="aq" placeholder="🔍 Search Dukaan..." oninput="admin()"><div id="alist"></div>
+      <h3 style="color:#064e3b">💰 Jama Shuda Payments</h3><div id="preq"></div>
+    </div>
+  </div>
 </div>
 
-<footer class="tb-footer">
+<footer id="tbFooter" class="tb-footer no-print">
   <div class="tb-footer-inner">
-    <div><b>TAPBAZAR</b> • Walton Road, Lahore Cantt, Lahore</div>
-    <div>Support: <a href="tel:+923216556089" style="color:#34d399;text-decoration:none">+923216556089</a> • support@tapbazar.pk</div>
+    <div class="tb-footer-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="brand-logo" style="width:38px;height:38px;font-size:16px">TB</div><b style="font-size:18px;color:#fff">TAPBAZAR</b></div>
+        <p class="small" style="color:#cbd5e1;margin:0 0 10px">Pakistan's hyper-local QR storefront — order products and locate nearby stores directly on WhatsApp.</p>
+        <div class="small" style="color:#94a3b8"><b style="color:#e2e8f0">HEAD OFFICE</b><br>Walton Road, Lahore Cantt, Lahore, Pakistan</div>
+        <div class="tb-social-row"><a class="tb-soc" href="#login" onclick="goHome()">f</a><a class="tb-soc" href="#login" onclick="goHome()">ig</a><a class="tb-soc" href="https://wa.me/923216556089" target="_blank" rel="noopener">WA</a><a class="tb-soc" href="#login" onclick="actionShare()">↗</a></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="tb-app-box"><img class="tb-app-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Fapnidukanpk-omega.vercel.app%2F" alt="TapBazar QR"><div><b style="color:#fff;font-size:14px;display:block">Get the TapBazar QR App</b><div class="small" style="color:#cbd5e1">Scan to open instant storefront & save to home screen.</div></div></div>
+        <div class="small" style="color:#cbd5e1"><b style="color:#34d399;font-size:11px;display:block">CONTACT US</b>EMAIL: <span style="color:#fff">support@tapbazar.pk</span> • PHONE: <a href="tel:+923216556089" style="color:#fff;text-decoration:none">+923216556089</a></div>
+      </div>
+    </div>
+    <div class="tb-footer-cols">
+      <div><h4>Shop</h4><a onclick="goHome()">Products</a><a onclick="toggleScanner()">Nearby QR Shops</a><a onclick="showSavedShops()">Saved Shops</a></div>
+      <div><h4>Shop by City</h4><a onclick="notify('📍 Lahore stores active')">Lahore</a><a onclick="notify('📍 Islamabad stores active')">Islamabad</a><a onclick="notify('📍 Karachi stores active')">Karachi</a></div>
+      <div><h4>Company</h4><a onclick="goHome()">About TapBazar</a><a onclick="openAuthModal('signup')">Register your business</a></div>
+      <div><h4>Help & Legal</h4><a href="https://wa.me/923216556089" target="_blank" rel="noopener">Support WhatsApp</a><a onclick="openCookieBanner()">Privacy & Cookies</a></div>
+    </div>
+    <div class="tb-footer-bottom"><span>© 2026 TapBazar. All rights reserved.</span><span>Support: +923216556089 • Rs 500 + Rs 200 / 50 prods</span></div>
   </div>
 </footer>
 
+<div id="cookieBanner" class="cookie-banner hidden no-print">
+  <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:20px">🍪</span><div><b style="font-size:13.5px;color:#064e3b">Cookies, the short version</b><div class="small" style="color:#334155;font-size:11.5px;margin-top:2px">Cart, saved shops aur session preferences ke liye local storage/cookies istemal hoti hain.</div></div></div>
+  <div class="cookie-btns"><button type="button" onclick="setCookieConsent('all')">Accept all</button><button type="button" class="cookie-ess" onclick="setCookieConsent('essential')">Essential only</button></div>
+</div>
+
+<nav id="customerBottomNav" class="bottom-nav hidden no-print">
+  <button type="button" class="bnav-btn" onclick="goHome()">🏠 Home</button>
+  <button type="button" id="bnavShop" class="bnav-btn active" onclick="switchCustomerTab('shop')">🛍️ Shop</button>
+  <button type="button" id="bnavCart" class="bnav-btn" onclick="switchCustomerTab('cart')">🛒 Cart (<span id="bnavCartCount">0</span>)</button>
+  <button type="button" class="bnav-btn" onclick="chatCurrentShopWA()">💬 WhatsApp</button>
+</nav>
+
+<button id="chatFab" class="chat-fab hidden no-print" onclick="toggleChatBox()">💬 Guide</button>
+<div id="chatPanel" class="chat-panel hidden no-print">
+  <div class="chat-head"><div><b id="chatTitle" style="font-size:13.5px;display:block">💬 TapBazar Assistant</b><span id="chatModeTag" style="font-size:10.5px;color:#a7f3d0">Guide Mode</span></div><button class="b sm" onclick="toggleChatBox()">✖</button></div>
+  <div id="chatBody" class="chat-body"></div><div id="chatChips" class="chat-chips"></div>
+  <div class="chat-foot"><input id="chatInput" placeholder="Apna sawaal likhein..." onkeydown="if(event.key==='Enter') sendChatMsg()"><button class="sm" onclick="sendChatMsg()">Send</button></div>
+</div>
+
 <script>
+const FIREBASE_DB_URL = 'https://apnidukan-ba200-default-rtdb.asia-southeast1.firebasedatabase.app';
 const SUPPORT_PHONE = '923216556089';
 const CATS_20 = [
   ['Grocery','🛒'],['Shoes','👟'],['Mobile','📱'],['Clothes','👕'],['Bakery','🍰'],
@@ -218,94 +697,225 @@ const CATS_20 = [
   ['Stationery','✏️'],['Kids Toys','🧸'],['Pet Shop','🐾'],['Grocery Packs','📦'],['Perfumes','✨']
 ];
 
-let ADS = JSON.parse(localStorage.getItem('tb_published_ads') || 'null') || [
-  { id:1, title:'Talbina Mix', price:'Rs 305', shop:'SA Store', desc:'Healthy daily pack', img:'' },
-  { id:2, title:'Mobile Cover', price:'Rs 450', shop:'Al Mobiles', desc:'Shockproof case', img:'' },
-  { id:3, title:'Mobile Battery', price:'Rs 450', shop:'Al Mobiles', desc:'Fast backup', img:'' },
-  { id:4, title:'FZ Charger', price:'Rs 450', shop:'Tech Hub', desc:'Quick charge', img:'' }
-];
-let S = JSON.parse(localStorage.getItem('s') || '[]');
-let tempAdImg = '';
+let U = JSON.parse(localStorage.getItem('u')||'null'),
+    S = JSON.parse(localStorage.getItem('s')||'[]'),
+    P = JSON.parse(localStorage.getItem('pr')||'[]'),
+    ADM_ACC = JSON.parse(localStorage.getItem('adm_acc')||'null'),
+    SAVED_SHOPS = JSON.parse(localStorage.getItem('tb_saved_shops')||'[]'),
+    ADS = JSON.parse(localStorage.getItem('tb_published_ads')||'null') || [
+      { id:1, title:'Talbina Mix', price:'Rs 305', shop:'SA Store', desc:'Healthy daily pack', img:'' },
+      { id:2, title:'Mobile Cover', price:'Rs 450', shop:'Al Mobiles', desc:'Shockproof case', img:'' },
+      { id:3, title:'Mobile Battery', price:'Rs 450', shop:'Al Mobiles', desc:'Fast backup', img:'' },
+      { id:4, title:'FZ Charger', price:'Rs 450', shop:'Tech Hub', desc:'Quick charge', img:'' }
+    ],
+    VISITOR_LOGS = [], cur = null, cart = [], tempImg = '', tempAdImg = '', scanStream = null, scanTimer = null,
+    selectedPill = 'All', authMode = 'login', customerCoords = null;
 
-const $ = id => document.getElementById(id);
-const esc = v => String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-function notify(msg){ const t=$('toast'); t.innerText=msg; t.classList.add('show'); clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),2400); }
-function toggleDrawer(open){ $('drawerBackdrop').classList.toggle('hidden',!open); $('glassDrawer').classList.toggle('hidden',!open); }
+let currentGeo = { city: 'Unknown', region: '', country: 'Unknown' }, activeVisitKey = null, activeChatMode = null;
+
+const $ = i => document.getElementById(i),
+      esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),
+      normPhone = ph => { let d = String(ph||'').replace(/\D/g,''); if(d.startsWith('03') && d.length===11) d = '92' + d.slice(1); return d; };
+
 function scrollToId(id){ const el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
-
-function previewAdImg(inp){
-  const f=inp.files[0]; if(!f) return;
-  const r=new FileReader();
-  r.onload=e=>{ tempAdImg=e.target.result; notify('🖼️ Ad image ready'); };
-  r.readAsDataURL(f);
-}
-
-function publishAd(sendWA){
-  const title=($('adTitle').value||'').trim(), price=($('adPrice').value||'').trim()||'Best Price', shop=($('adShop').value||'').trim()||'TapBazar Seller', desc=($('adDesc').value||'').trim();
-  if(!title) return notify('⚠️ Ad / List title likhein');
-  const item={ id:Date.now(), title, price, shop, desc, img:tempAdImg };
-  ADS.unshift(item);
-  localStorage.setItem('tb_published_ads', JSON.stringify(ADS));
-  $('adTitle').value=''; $('adPrice').value=''; $('adDesc').value=''; $('adImgInput').value=''; tempAdImg='';
-  renderAds();
-  notify('✅ Ad front panel par publish ho gaya!');
-  if(sendWA){
-    const txt=`*TapBazar Ad / List*\nTitle: ${title}\nPrice: ${price}\nShop: ${shop}\nDetails: ${desc}`;
-    window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent(txt)}`, '_blank');
-  }
-}
-
-function renderAds(){
-  $('adCountBadge').innerText = `${ADS.length} Ads`;
-  $('flashAdsGrid').innerHTML = ADS.slice(0,8).map(a=>`
-    <div class="flash-card">
-      <div>
-        <span class="ad-tag">AD / DEAL</span>
-        <div class="flash-img" style="margin-top:6px">${a.img?`<img src="${a.img}" alt="${esc(a.title)}">`:'🏷️'}</div>
-        <b style="font-size:13.5px;display:block;margin-top:6px">${esc(a.title)}</b>
-        <div class="small">${esc(a.shop)} • ${esc(a.desc||'')}</div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
-        <b style="color:#047857">${esc(a.price)}</b>
-        <button type="button" class="wa sm" onclick="orderAdWA('${esc(a.title)}','${esc(a.price)}')">Order</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function orderAdWA(title, price){
-  const msg=`Assalam-o-Alaikum TapBazar Support (+923216556089), mujhe is ad ka order/price chahiye: ${title} (${price})`;
-  window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-}
-
-function renderShops(){
-  const active = S.filter(x=>x && x.on !== false);
-  $('shopCountLbl').innerText = `${active.length} Shops`;
-  if(!active.length){
-    $('shopsStrip').innerHTML = '<div class="small">Abhi koi live dukaan nahi hai.</div>';
-    return;
-  }
-  const lead = active[0];
-  let html = `<div class="shop-hero-tile" onclick="notify('🏪 ${esc(lead.name)}')"><div class="shop-hero-overlay"><span class="badge" style="width:fit-content">${esc(lead.type||'Shop')}</span><b style="font-size:15px">${esc(lead.name)}</b><span class="small" style="color:#d1fae5">${esc(lead.area||'Lahore')}</span></div></div>`;
-  active.slice(1,7).forEach(sh=>{
-    html += `<div class="shop-spine-tile" onclick="notify('🏪 ${esc(sh.name)}')"><span class="shop-spine-title">${esc(sh.name)}</span></div>`;
-  });
-  $('shopsStrip').innerHTML = html;
-}
-
-function renderCats(){
-  $('catGrid').innerHTML = CATS_20.map(([n,i])=>`<div class="cat-tile" onclick="notify('✅ Category: ${esc(n)}')">${i} ${esc(n)}</div>`).join('');
-  $('drawerCatGrid').innerHTML = CATS_20.map(([n,i])=>`<button type="button" class="drawer-cat-btn" onclick="toggleDrawer(false);notify('✅ Category: ${esc(n)}')">${i} ${esc(n)}</button>`).join('');
-}
-
 function copyReadmeMd(){
   const md = `# TapBazar (V16.8) — Cloud QR Storefront & Direct WhatsApp Ordering\nLive Website: https://apnidukanpk-omega.vercel.app\nSupport: +923216556089`;
   if(navigator.clipboard) navigator.clipboard.writeText(md).then(()=>notify('📋 README.md copy ho gaya!'));
 }
+function previewAdImg(inp){ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{tempAdImg=e.target.result;notify('🖼️ Ad image ready');}; r.readAsDataURL(f); }
+function publishAd(sendWA){
+  const title=($('adTitle').value||'').trim(), price=($('adPrice').value||'').trim()||'Best Price', shop=($('adShop').value||'').trim()||'TapBazar Seller', desc=($('adDesc').value||'').trim();
+  if(!title) return notify('⚠️ Ad / List title likhein');
+  ADS.unshift({id:Date.now(),title,price,shop,desc,img:tempAdImg});
+  localStorage.setItem('tb_published_ads',JSON.stringify(ADS));
+  $('adTitle').value='';$('adPrice').value='';$('adDesc').value='';$('adImgInput').value='';tempAdImg='';
+  renderAds(); notify('✅ Ad publish ho gaya!');
+  if(sendWA) window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent(`*TapBazar Ad*\n${title} (${price}) - ${shop}\n${desc}`)}`,'_blank');
+}
+function renderAds(){
+  if(!$('flashAdsGrid')) return;
+  $('adCountBadge').innerText = `${ADS.length} Ads`;
+  $('flashAdsGrid').innerHTML = ADS.slice(0,8).map(a=>`<div class="flash-card"><div><span class="ad-tag">AD / DEAL</span><div class="flash-img" style="margin-top:6px">${a.img?`<img src="${a.img}" alt="${esc(a.title)}">`:'🏷️'}</div><b style="font-size:13.5px;display:block;margin-top:6px">${esc(a.title)}</b><div class="small">${esc(a.shop)} • ${esc(a.desc||'')}</div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><b style="color:#047857">${esc(a.price)}</b><button type="button" class="wa sm" onclick="window.open('https://wa.me/${SUPPORT_PHONE}?text='+encodeURIComponent('Order: ${esc(a.title)} (${esc(a.price)})'),'_blank')">Order</button></div></div>`).join('');
+}
 
-renderAds();
-renderShops();
-renderCats();
+function renderDrawerCategories(){ if($('drawerCatGrid')) $('drawerCatGrid').innerHTML = CATS_20.map(([n,i])=>`<button type="button" class="drawer-cat-btn" onclick="toggleDrawer(false);pickCat('${esc(n)}')">${i} ${esc(n)}</button>`).join(''); }
+function renderShopsShowcase(){
+  const active = S.filter(x=>x && x.on !== false), strip = $('shopsStrip'), ticker = $('shopsTicker'), grid = $('allShopsGrid');
+  if(!strip) return;
+  if(!active.length){ strip.innerHTML='<div class="small">Abhi koi live dukaan nahi hai.</div>'; ticker.innerHTML=''; grid.innerHTML=''; return; }
+  const lead = active[0];
+  let html = `<div class="shop-hero-tile" onclick="openShop(${lead.id})">${lead.banner?`<img src="${lead.banner}" alt="${esc(lead.name)}">`:''}<div class="shop-hero-overlay"><span class="badge" style="width:fit-content;margin-bottom:4px">${esc(lead.type||'Shop')}</span><b style="font-size:16px">${esc(lead.name)}</b><span class="small" style="color:#d1fae5">${esc(lead.area||'Lahore')}</span></div></div>`;
+  active.slice(1,7).forEach(sh=>{ const ini=(sh.name||'TB').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(); html+=`<div class="shop-spine-tile" onclick="openShop(${sh.id})"><div class="shop-spine-badge">${esc(ini)}</div><div class="shop-spine-title">${esc(sh.name)}</div></div>`; });
+  strip.innerHTML = html;
+  ticker.innerHTML = active.slice(0,12).map(sh=>`<span onclick="openShop(${sh.id})">${esc(sh.name)}</span>`).join('');
+  grid.innerHTML = active.map(sh=>`<div class="grid-card" onclick="openShop(${sh.id})" style="cursor:pointer"><div>${sh.banner?`<img src="${sh.banner}" class="grid-img">`:`<div class="grid-placeholder">🏪</div>`}<b style="font-size:14px;display:block;margin-top:6px">${esc(sh.name)}</b><div class="small">${esc(sh.type||'Shop')} • ${esc(sh.area||'')}</div></div><span class="badge" style="width:fit-content;margin-top:6px">${(sh.items||[]).length} Items</span></div>`).join('');
+}
+function toggleAllShopsModal(){ $('allShopsGrid').classList.toggle('hidden'); }
+function initCookieBanner(){ if(!localStorage.getItem('tb_cookie_consent')) $('cookieBanner').classList.remove('hidden'); }
+function openCookieBanner(){ $('cookieBanner').classList.remove('hidden'); }
+function setCookieConsent(v){ localStorage.setItem('tb_cookie_consent',v); $('cookieBanner').classList.add('hidden'); }
+
+function getActiveShopForActions(){ if(cur) return S.find(x=>Number(x.id)===Number(cur))||null; if(U&&U.role==='dukandar') return S.find(s=>normPhone(s.phone)===normPhone(U.phone))||null; return null; }
+function syncSavedUI(){ if($('savedCount')) $('savedCount').innerText=SAVED_SHOPS.length; const sh=getActiveShopForActions(),key=sh?String(sh.id):'PORTAL',isSaved=SAVED_SHOPS.some(x=>String(x.id)===key); if($('saveActionIco')) $('saveActionIco').classList.toggle('saved',isSaved); if($('saveActionLbl')) $('saveActionLbl').innerText=isSaved?'Saved':'Save'; }
+function actionCall(){ const sh=getActiveShopForActions(); window.location.href=`tel:+${normPhone((sh&&(sh.whats||sh.phone))||SUPPORT_PHONE)}`; }
+function actionDirections(){ const sh=getActiveShopForActions(); window.open(sh?buildMapsUrl(sh.geo,`${sh.name} ${sh.area||''}`):'https://www.google.com/maps/search/?api=1&query=Walton+Road+Lahore','_blank'); }
+function actionWhatsApp(){ const sh=getActiveShopForActions(); if(sh) chatCurrentShopWA(); else window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent('Assalam-o-Alaikum TapBazar Support')}`,'_blank'); }
+function actionShare(){ const sh=getActiveShopForActions(),url=sh?getShopUrl(sh):window.location.href; if(navigator.share) navigator.share({title:sh?sh.name:'TapBazar',url}).catch(()=>copyText(url)); else copyText(url); }
+function actionWebsite(){ const sh=getActiveShopForActions(); window.open(sh?getShopUrl(sh):(window.location.origin+window.location.pathname),'_blank'); }
+function actionSave(){ const sh=getActiveShopForActions(),entry=sh?{id:String(sh.id),name:sh.name,area:sh.area||'',url:getShopUrl(sh)}:{id:'PORTAL',name:'TapBazar Portal',area:'Lahore',url:window.location.origin+window.location.pathname}; const idx=SAVED_SHOPS.findIndex(x=>String(x.id)===String(entry.id)); if(idx>=0)SAVED_SHOPS.splice(idx,1); else SAVED_SHOPS.unshift(entry); localStorage.setItem('tb_saved_shops',JSON.stringify(SAVED_SHOPS)); syncSavedUI(); renderSavedShopsList(); notify('🔖 Updated!'); }
+function renderSavedShopsList(){ if($('savedShopsList')) $('savedShopsList').innerHTML=SAVED_SHOPS.map(x=>`<div class="vis-card" style="display:flex;justify-content:space-between;align-items:center"><div><b>${esc(x.name)}</b><div class="small">${esc(x.area||'')}</div></div><button class="g sm" onclick="${x.id==='PORTAL'?'goHome()':`openShop(${Number(x.id)})`}">Khollo</button></div>`).join('')||'<p class="small">Koi dukaan save nahi hai.</p>'; }
+function showSavedShops(){ goHome(); renderSavedShopsList(); $('savedShopsCard').classList.remove('hidden'); }
+
+function parseCoords(v){ const m=String(v||'').match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/); return m?{lat:Number(m[1]),lng:Number(m[2])}:null; }
+function buildMapsUrl(l,fb){ if(l&&l.mapUrl&&/^https?:\/\//i.test(l.mapUrl.trim())) return l.mapUrl.trim(); const c=(l&&l.lat!=null&&l.lng!=null)?{lat:l.lat,lng:l.lng}:parseCoords(l&&l.mapUrl); return c?`https://www.google.com/maps?q=${c.lat},${c.lng}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fb||'Pakistan')}`; }
+function getCurrentGPS(){ return new Promise((res,rej)=>{ if(!navigator.geolocation) return rej(); navigator.geolocation.getCurrentPosition(p=>res({lat:Number(p.coords.latitude.toFixed(6)),lng:Number(p.coords.longitude.toFixed(6))}),rej,{enableHighAccuracy:true,timeout:9000}); }); }
+async function detectShopGPS(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone)); if(!my) return; try{ const c=await getCurrentGPS(),u=`https://www.google.com/maps?q=${c.lat},${c.lng}`; my.geo={lat:c.lat,lng:c.lng,mapUrl:u}; $('slocUrl').value=u; await syncShopToCloud(my); notify('✅ GPS set!'); }catch(e){ notify('⚠️ GPS permission dein'); } }
+async function saveShopLocation(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone)); if(!my) return; const area=($('sareaEdit').value||'').trim(),raw=($('slocUrl').value||'').trim(),c=parseCoords(raw),u=/^https?:\/\//i.test(raw)?raw:(c?`https://www.google.com/maps?q=${c.lat},${c.lng}`:''); my.area=area||my.area||'Lahore'; my.geo={lat:c?c.lat:(my.geo&&my.geo.lat),lng:c?c.lng:(my.geo&&my.geo.lng),mapUrl:u}; await syncShopToCloud(my); notify('✅ Saved!'); }
+function openMyShopMap(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone)); if(my) window.open(buildMapsUrl(my.geo,`${my.name} ${my.area||''}`),'_blank'); }
+function openShopMap(){ const s=S.find(x=>Number(x.id)===Number(cur)); if(s) window.open(buildMapsUrl(s.geo,`${s.name} ${s.area||''}`),'_blank'); }
+async function detectCustomerGPS(){ try{ const c=await getCurrentGPS(),u=`https://www.google.com/maps?q=${c.lat},${c.lng}`; customerCoords=c; $('custLocUrl').value=u; $('custLocStatus').innerText=`✅ GPS: ${c.lat}, ${c.lng}`; }catch(e){ notify('⚠️ GPS permission dein'); } }
+function updateCustomerNavPreview(){ const v=($('custLocUrl').value||'').trim(),c=parseCoords(v); if(c)customerCoords=c; $('custLocStatus').innerText=v?`✅ ${v}`:'Location add karein.'; }
+function openCustomerMap(){ const v=($('custLocUrl').value||'').trim(),a=($('addr').value||'').trim(); window.open(buildMapsUrl(customerCoords?{...customerCoords,mapUrl:/^https?:\/\//i.test(v)?v:''}:{mapUrl:v},a),'_blank'); }
+function openRouteToShop(){ const s=S.find(x=>Number(x.id)===Number(cur)); if(!s) return; const dest=(s.geo&&s.geo.lat!=null)?`${s.geo.lat},${s.geo.lng}`:`${s.name} ${s.area||''}`,ov=($('custLocUrl').value||'').trim(),oc=customerCoords||parseCoords(ov),orig=oc?`${oc.lat},${oc.lng}`:($('addr').value||'').trim(); window.open(orig?`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig)}&destination=${encodeURIComponent(dest)}`:buildMapsUrl(s.geo,`${s.name} ${s.area||''}`),'_blank'); }
+
+function makeSlug(n){ return String(n||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+function getShopSlug(s){ return s?(s.slug||makeSlug(s.name)||String(s.id)):''; }
+function makeUniqueSlug(n,id,list=S){ const base=makeSlug(n)||String(id),taken=new Set((list||[]).filter(x=>Number(x.id)!==Number(id)).map(x=>getShopSlug(x).toLowerCase())); if(!taken.has(base))return base; let c=`${base}-${String(id).slice(-3)}`,k=2; while(taken.has(c))c=`${base}-${k++}`; return c; }
+function findShopByKey(k){ const q=String(k||'').trim().toLowerCase(); return q?(S.find(x=>String(x.id)===q||String(x.slug||'').toLowerCase()===q||makeSlug(x.name)===q||String(x.name||'').toLowerCase()===q)||null):null; }
+
+function toggleDrawer(o){ $('drawerBackdrop').classList.toggle('hidden',!o); $('glassDrawer').classList.toggle('hidden',!o); }
+function openAuthModal(m){ switchAuthMode(m||'login'); $('authModal').classList.remove('hidden'); }
+function closeAuthModal(){ $('authModal').classList.add('hidden'); }
+function switchAuthMode(m){ authMode=m; $('modeLoginBtn').classList.toggle('active',m==='login'); $('modeSignupBtn').classList.toggle('active',m==='signup'); $('authModalTitle').innerText=m==='signup'?'✨ New Sign Up':'🔐 TapBazar Login'; }
+function pickCat(l){ if($('st'))$('st').value=l; notify('✅ Category: '+l); }
+function toggleCatGrid(){ const g=$('catGrid'),b=$('catToggleBtn'),e=g.classList.toggle('expanded'); b.innerText=e?'Compact':'Full Width'; }
+function calcSubscriptionFee(c){ const n=Number(c||0),base=500,addon=(n>50?Math.floor((n-1)/50):0)*200; return {count:n,base,addon,total:base+addon}; }
+function svLocal(){ try{ localStorage.setItem('s',JSON.stringify(S)); localStorage.setItem('pr',JSON.stringify(P)); if(ADM_ACC)localStorage.setItem('adm_acc',JSON.stringify(ADM_ACC)); }catch(e){} }
+async function fbPut(p,d){ try{ await fetch(`${FIREBASE_DB_URL}/${p}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); }catch(e){} }
+async function fbDelete(p){ try{ await fetch(`${FIREBASE_DB_URL}/${p}.json`,{method:'DELETE'}); }catch(e){} }
+async function fbGet(p){ try{ const r=await fetch(`${FIREBASE_DB_URL}/${p}.json`); return r.ok?await r.json():null; }catch(e){ return null; } }
+
+function getVisitorIdentity(){ let vid=localStorage.getItem('ad_vid'),vc=parseInt(localStorage.getItem('ad_vcount')||'0',10),ret=Boolean(vid)&&vc>0; if(!vid){vid='V-'+Math.random().toString(36).substring(2,8).toUpperCase();localStorage.setItem('ad_vid',vid);} let sid=sessionStorage.getItem('ad_sid'); if(!sid){vc+=1;localStorage.setItem('ad_vcount',String(vc));sid='S-'+Date.now().toString(36).toUpperCase();sessionStorage.setItem('ad_sid',sid);} return {visitorId:vid,sessionId:sid,visitCount:vc,visitorType:ret?'RETURNING':'NEW'}; }
+async function trackVisit(lbl){ const id=getVisitorIdentity(); if(!activeVisitKey){activeVisitKey=`${id.sessionId}_${Date.now()}`;await fbPut(`visitorLogs/${activeVisitKey}`,{key:activeVisitKey,ts:Date.now(),visitorId:id.visitorId,visitorType:id.visitorType,visitCount:id.visitCount,location:'Lahore, PK',source:document.referrer||'Direct',device:navigator.userAgent.slice(0,32),page:lbl||'Home'});}else await fbPut(`visitorLogs/${activeVisitKey}/page`,lbl||'Home'); }
+async function loadVisitorLogs(){ const d=await fbGet('visitorLogs'); VISITOR_LOGS=d?Object.values(d).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0)):[]; renderVisitorLogs(); }
+function renderVisitorLogs(){ if(!$('vlist'))return; $('vTotal').innerText=VISITOR_LOGS.length; $('vUnique').innerText=new Set(VISITOR_LOGS.map(x=>x.visitorId)).size; $('vReturn').innerText=VISITOR_LOGS.filter(x=>x.visitorType==='RETURNING').length; const q=(($('vq')&&$('vq').value)||'').toLowerCase().trim(); $('vlist').innerHTML=VISITOR_LOGS.filter(x=>!q||`${x.location||''} ${x.page||''}`.toLowerCase().includes(q)).slice(0,25).map(x=>`<div class="vis-card"><b>📍 ${esc(x.location||'Unknown')}</b> • ${esc(x.page||'')}</div>`).join('')||'<p class="small">Koi log nahi</p>'; }
+async function clearVisitorLogs(){ await fbDelete('visitorLogs'); VISITOR_LOGS=[]; renderVisitorLogs(); }
+
+function getCurrentChatMode(){ if(!$('duk').classList.contains('hidden'))return 'dukandar'; if(!$('detail').classList.contains('hidden')&&cur)return 'customer'; return null; }
+function syncChatWidget(){ const m=getCurrentChatMode(),f=$('chatFab'),p=$('chatPanel'); if(!m){f.classList.add('hidden');p.classList.add('hidden');activeChatMode=null;return;} f.classList.remove('hidden'); if(m!==activeChatMode){activeChatMode=m;$('chatBody').innerHTML='';$('chatChips').innerHTML=`<button class="chip-btn" onclick="quickChat('Support?')">📞 Support</button>`;appendChatMsg('bot','Support: +923216556089');} }
+function toggleChatBox(){ $('chatPanel').classList.toggle('hidden'); }
+function appendChatMsg(s,t){ const d=document.createElement('div');d.className=s==='user'?'msg-u':'msg-b';d.innerText=t;$('chatBody').appendChild(d);$('chatBody').scrollTop=$('chatBody').scrollHeight; }
+function quickChat(q){ $('chatPanel').classList.remove('hidden');$('chatInput').value=q;sendChatMsg(); }
+function sendChatMsg(){ const raw=($('chatInput').value||'').trim();if(!raw)return;appendChatMsg('user',raw);$('chatInput').value='';setTimeout(()=>appendChatMsg('bot','Support: +923216556089 • Base fee Rs 500 + Rs 200 / 50 prods.'),100); }
+
+async function syncShopToCloud(o){ svLocal(); if(o&&o.id)await fbPut(`shops/${o.id}`,o); }
+async function syncPayReqToCloud(o){ svLocal(); if(o&&o.id)await fbPut(`payRequests/${o.id}`,o); }
+async function loadCloudData(){ const [sh,rq,ac]=await Promise.all([fbGet('shops'),fbGet('payRequests'),fbGet('adminAccount')]); if(sh)S=Object.values(sh).filter(Boolean).map(x=>({...x,items:Array.isArray(x.items)?x.items:[]})); if(rq)P=Object.values(rq).filter(Boolean); if(ac)ADM_ACC=ac; svLocal(); }
+
+const urlParams=new URLSearchParams(window.location.search), lockedShopKey=(urlParams.get('shop')||'').trim()||null;
+function notify(m){ const t=$('toast');t.innerText=m;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2500); }
+function copyText(txt,lbl='Link'){ if(!txt)return; if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>notify('📋 '+lbl+' copy ho gaya!'));else prompt('Copy:',txt); }
+function setRole(r){ $('r').value=r;document.querySelectorAll('#roleTabs .mode-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('data-role')===r));$('pin').classList.toggle('hidden',r!=='admin');$('dukPass').classList.toggle('hidden',r==='admin'); }
+function updateHero(){ $('statShops').innerText=S.length;$('statProds').innerText=S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);if($('drawerShops'))$('drawerShops').innerText=S.length;if($('drawerProds'))$('drawerProds').innerText=S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);renderShopsShowcase();renderAds();syncSavedUI(); }
+
+async function toggleScanner(){ if(!$('scannerArea').classList.contains('hidden')){stopScanner();return;} try{$('scannerArea').classList.remove('hidden');scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('scanVideo');v.srcObject=scanStream;await v.play();}catch(e){stopScanner();notify('⚠️ Camera permission nahi mili');} }
+function stopScanner(){ if(scanTimer){clearInterval(scanTimer);scanTimer=null;}if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}$('scannerArea').classList.add('hidden'); }
+async function handleScannedValue(raw){ let k=(raw||'').trim();if(!k)return;if(k.includes('shop='))try{k=new URL(k).searchParams.get('shop')||k;}catch(e){}await loadCloudData();const t=findShopByKey(k);if(t&&t.on!==false)openShop(t.id);else notify('⚠️ Dukaan nahi mili'); }
+function openManualShop(){ handleScannedValue(($('manualShopInput').value||'').trim()); }
+function goHome(){ stopScanner();cur=null;if(window.location.search.includes('shop='))window.location.href=window.location.origin+window.location.pathname;else show(); }
+
+function handleBannerImg(inp){ const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=async()=>{const c=document.createElement('canvas'),rat=Math.min(720/img.width,360/img.height,1);c.width=Math.round(img.width*rat);c.height=Math.round(img.height*rat);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));if(my){my.banner=c.toDataURL('image/jpeg',0.72);await syncShopToCloud(my);myShop();notify('🖼️ Banner save!');}};img.src=e.target.result;};r.readAsDataURL(f); }
+async function removeShopBanner(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));if(!my)return;delete my.banner;await syncShopToCloud(my);myShop(); }
+function handleImg(inp){ const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=220;let w=img.width,h=img.height;if(w>h){if(w>m){h*=m/w;w=m;}}else{if(h>m){w*=m/h;h=m;}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);tempImg=c.toDataURL('image/jpeg',0.65);$('imgPrev').src=tempImg;$('imgPrev').classList.remove('hidden');};img.src=e.target.result;};r.readAsDataURL(f); }
+
+$('robot').addEventListener('change',()=>{$('rTick').innerText=$('robot').checked?'✅':'';});
+
+async function go(){
+  const n=$('n').value.trim(),p=$('p').value.trim(),r=$('r').value,pin=$('pin').value.trim(),dPass=$('dukPass').value.trim();
+  if(!n||!p)return notify('⚠️ Naam aur Phone likhein!');if(!$('robot').checked)return notify('⚠️ Security Verify tick karein!');
+  if(r==='admin'){if(pin!==(localStorage.getItem('adminPin')||'1234'))return notify('❌ PIN ghalat!');U={name:n,phone:p,role:'admin',pin:pin||'1234'};}
+  else{if(!dPass||dPass.length<4)return notify('⚠️ Password min 4 chars!');await loadCloudData();const ex=S.find(s=>normPhone(s.phone)===normPhone(p));if(authMode==='signup'&&ex)return notify('⚠️ Dukaan pehle se hai!');if(ex&&ex.pass&&ex.pass!==dPass)return notify('🔒 Password ghalat!');U={name:n,phone:p,role:'dukandar',pass:dPass};}
+  localStorage.setItem('u',JSON.stringify(U));closeAuthModal();stopScanner();show();
+}
+function out(){ localStorage.removeItem('u');location.reload(); }
+function reset(){ if(confirm('Reset?')){localStorage.clear();location.reload();} }
+async function changeDukPass(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));let np=prompt('New password:');if(!np||np.trim().length<4)return;U.pass=np.trim();localStorage.setItem('u',JSON.stringify(U));if(my){my.pass=U.pass;await syncShopToCloud(my);}notify('🔒 Updated!'); }
+function changePin(){ let np=prompt('New PIN:');if(!np||np.length<4)return;U.pin=np;localStorage.setItem('u',JSON.stringify(U));localStorage.setItem('adminPin',np);notify('✅ Updated!'); }
+
+async function show(){
+  ['login','detail','duk','adm'].forEach(x=>$(x).classList.add('hidden'));$('customerBottomNav').classList.add('hidden');
+  await loadCloudData();updateHero();
+  if(lockedShopKey){const t=findShopByKey(lockedShopKey);if(t&&t.on!==false){openShop(t.id);return;}$('login').classList.remove('hidden');trackVisit('Home');return;}
+  if(!U){$('login').classList.remove('hidden');syncChatWidget();trackVisit('Home');return;}
+  if(U.role==='dukandar'){$('duk').classList.remove('hidden');$('dn2').innerText=U.name+' (Dukandaar)';syncChatWidget();myShop();}
+  else{$('adm').classList.remove('hidden');syncChatWidget();admin();}
+}
+
+function openShop(id){
+  cur=id;cart=[];selectedPill='All';customerCoords=null;
+  const s=S.find(x=>Number(x.id)===Number(id));if(!s)return;
+  $('login').classList.add('hidden');$('detail').classList.remove('hidden');$('customerBottomNav').classList.remove('hidden');switchCustomerTab('shop');
+  if(s.banner){$('dbanner').src=s.banner;$('dbanner').classList.remove('hidden');}else{$('dbanner').classList.add('hidden');}
+  $('dn').innerText=s.name;$('di').innerText=(s.type||'Shop')+' • '+(s.area||'');$('dp').innerText=s.sub||'FREE';$('dl').innerText=s.logo||'🏪';
+  buildCatPills(s.items||[]);renderShopProds(s.items||[]);rc();syncSavedUI();syncChatWidget();
+}
+function switchCustomerTab(t){ $('secShop').classList.toggle('hidden',t!=='shop');$('secCart').classList.toggle('hidden',t!=='cart');$('bnavShop').classList.toggle('active',t==='shop');$('bnavCart').classList.toggle('active',t==='cart'); }
+function buildCatPills(items){ const qs=['All',...new Set((items||[]).map(p=>(p.q||'').trim()).filter(Boolean))];$('catPills').innerHTML=qs.map(q=>`<button type="button" class="cat-pill ${selectedPill===q?'active':''}" onclick="selectPill(decodeURIComponent('${encodeURIComponent(q)}'))">${esc(q)}</button>`).join(''); }
+function selectPill(q){ selectedPill=q;const s=S.find(x=>Number(x.id)===Number(cur));if(s){buildCatPills(s.items||[]);filterShopProds();} }
+function togglePayNote(){ $('payRef').classList.toggle('hidden',!$('pay').value.includes('Confirmed')); }
+function filterShopProds(){ const s=S.find(x=>Number(x.id)===Number(cur));if(s)renderShopProds(s.items||[],($('prodSearch').value||'').toLowerCase().trim()); }
+function renderShopProds(items,q=''){
+  let h='';items.forEach((p,i)=>{const qual=(p.q||'').trim();if(selectedPill!=='All'&&qual.toLowerCase()!==selectedPill.toLowerCase())return;if(q&&!`${p.n||''} ${p.u||''} ${qual}`.toLowerCase().includes(q))return;h+=`<div class="grid-card"><div>${p.img?`<img src="${p.img}" class="grid-img">`:`<div class="grid-placeholder">🛍️</div>`}<b style="font-size:14.5px;display:block;margin-top:7px">${esc(p.n)}</b>${qual?`<span class="qual-tag">${esc(qual)}</span>`:''}<span class="price">Rs ${Number(p.pr||0)}</span></div><button class="wa" onclick="add(${i})">WhatsApp Order +</button></div>`;});
+  $('prods').innerHTML=h||'<p class="small">Koi product nahi</p>';
+}
+function add(i){ const s=S.find(x=>Number(x.id)===Number(cur)),item=s.items[i],ex=cart.find(c=>c.idx===i);if(ex)ex.qty+=1;else cart.push({idx:i,n:item.n,u:item.u||'',q:item.q||'',pr:Number(item.pr||0),qty:1});rc();notify('🛒 Added!'); }
+function changeQty(pos,d){ if(!cart[pos])return;cart[pos].qty+=d;if(cart[pos].qty<=0)cart.splice(pos,1);rc(); }
+function rc(){ $('bnavCartCount').innerText=cart.reduce((a,b)=>a+b.qty,0);if(!cart.length){$('cart').innerHTML='🛒 Cart khaali hai';return;}const gt=cart.reduce((a,c)=>a+c.qty*c.pr,0);$('cart').innerHTML=cart.map((c,p)=>`<div class="cart-row"><div><b>${esc(c.n)}</b> — Rs ${c.pr*c.qty}</div><div class="qty-ctrl"><button class="b qty-btn" onclick="changeQty(${p},-1)">-</button><b>${c.qty}</b><button class="qty-btn" onclick="changeQty(${p},1)">+</button></div></div>`).join('')+`<div style="margin-top:8px"><b>Total: Rs ${gt}</b></div>`; }
+async function order(){
+  const s=S.find(x=>Number(x.id)===Number(cur)),cn=($('cNameOrder').value||'').trim(),cp=($('cPhoneOrder').value||'').trim(),a=$('addr').value.trim();
+  if(!cart.length||!cn||!cp||!a)return notify('⚠️ Details mukammal karein!');
+  const wa=normPhone(s.whats),gt=cart.reduce((x,c)=>x+c.qty*c.pr,0),msg=`*NEW ORDER - ${s.name}*\nCustomer: ${cn} (${cp})\nAddress: ${a}\nTotal: Rs ${gt}`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank');cart=[];rc();
+}
+function shareCurrentShop(){ copyText(getShopUrl(cur),'Shop Link'); }
+function chatCurrentShopWA(){ const s=S.find(x=>Number(x.id)===Number(cur));if(s&&normPhone(s.whats))window.open(`https://wa.me/${normPhone(s.whats)}`,'_blank'); }
+function getShopUrl(s){ const o=typeof s==='object'?s:S.find(x=>Number(x.id)===Number(s));return `${window.location.origin}${window.location.pathname}?shop=${encodeURIComponent(o?getShopSlug(o):String(s))}`; }
+function copyShopLink(){ copyText($('shopLinkBox').innerText,'QR Link'); }
+function shareShopWA(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));if(my)window.open(`https://wa.me/?text=${encodeURIComponent(getShopUrl(my))}`,'_blank'); }
+
+async function mk(){
+  const n=$('sn').value.trim(),w=normPhone($('sw').value.trim());if(!n||!w)return notify('⚠️ Naam aur WhatsApp zaroori!');
+  const id=Date.now(),ns={id,slug:makeUniqueSlug(n,id,S),owner:U.name,phone:U.phone,pass:U.pass,name:n,type:$('st').value.trim()||'General',area:$('sa').value.trim()||'Lahore',whats:w,logo:'🏪',on:true,sub:'FREE TRIAL',items:[],geo:{}};
+  S.push(ns);await syncShopToCloud(ns);myShop();
+}
+async function myShop(){
+  const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));if(!my){$('create').classList.remove('hidden');$('mine').classList.add('hidden');return;}
+  $('create').classList.add('hidden');$('mine').classList.remove('hidden');
+  $('mn').innerText=my.name;$('md').innerText=my.type+' • '+my.area;$('ms').innerText=my.sub;
+  $('sareaEdit').value=my.area||'';$('slocUrl').value=(my.geo&&my.geo.mapUrl)||'';
+  if(my.banner){$('bannerPrev').src=my.banner;$('bannerPrev').classList.remove('hidden');$('removeBannerBtn').classList.remove('hidden');}else{$('bannerPrev').classList.add('hidden');$('removeBannerBtn').classList.add('hidden');}
+  const link=getShopUrl(my);$('shopLinkBox').innerText=link;$('qrShopTitle').innerText=my.name;$('qrImg').src=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(link)}`;
+  const f=calcSubscriptionFee((my.items||[]).length);$('adminPayDisplay').innerHTML=`<b>Due: Rs ${f.total}</b> (${f.count} prods)`;
+  $('myP').innerHTML=(my.items||[]).map((p,i)=>`<div class="prod-card"><div style="flex:1"><b>${esc(p.n)}</b> — Rs ${p.pr}</div><button class="r sm" onclick="delP(${i})">X</button></div>`).join('');
+}
+async function addP(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone)),pn=$('pn').value.trim(),pp=$('pp').value.trim();if(!pn||!pp)return;my.items.push({n:pn,u:$('pu').value.trim(),q:$('pq').value.trim(),pr:pp,img:tempImg||''});await syncShopToCloud(my);$('pn').value='';$('pp').value='';tempImg='';$('imgPrev').classList.add('hidden');myShop(); }
+async function delP(i){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));my.items.splice(i,1);await syncShopToCloud(my);myShop(); }
+async function payR(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone)),tid=$('tid').value.trim();if(!tid)return;const f=calcSubscriptionFee((my.items||[]).length);const r={id:Date.now(),shopId:my.id,shopName:my.name,amount:f.total,tid,method:$('pm').value,status:'Pending'};P.push(r);await syncPayReqToCloud(r);$('tid').value='';notify('💰 Sent!'); }
+async function saveAdminAccount(){ ADM_ACC={bank:$('admBank').value.trim(),title:$('admTitle').value.trim(),accNo:$('admAccNo').value.trim(),fee:$('admFee').value.trim()};svLocal();await fbPut('adminAccount',ADM_ACC);notify('✅ Saved!'); }
+function admin(){
+  $('s1').innerText=S.length;$('s2').innerText=S.filter(s=>s.sub==='PAID').length;$('s3').innerText=P.filter(p=>p.status==='Pending').length;
+  loadVisitorLogs();const aq=($('aq').value||'').toLowerCase();
+  $('alist').innerHTML=S.filter(s=>s.name.toLowerCase().includes(aq)).map(s=>`<div class="vis-card" style="display:flex;justify-content:space-between;align-items:center"><b>${esc(s.name)}</b><div style="display:flex;gap:4px"><button class="g sm" onclick="setSub(${s.id},'PAID')">PAID</button><button class="r sm" onclick="togShop(${s.id})">ON/OFF</button></div></div>`).join('');
+  $('preq').innerHTML=P.map(p=>`<div class="vis-card" style="display:flex;justify-content:space-between;align-items:center"><b>${esc(p.shopName)}</b> TID:${esc(p.tid)} ${p.status==='Pending'?`<button class="g sm" onclick="appPay(${p.id},${p.shopId})">Confirm</button>`:'✅'}</div>`).join('');
+}
+async function setSub(id,st){ const s=S.find(x=>Number(x.id)===Number(id));if(s){s.sub=st;await syncShopToCloud(s);admin();} }
+async function togShop(id){ const s=S.find(x=>Number(x.id)===Number(id));if(s){s.on=s.on===false;await syncShopToCloud(s);admin();} }
+async function appPay(pid,sid){ const p=P.find(x=>Number(x.id)===Number(pid));if(p){p.status='Approved';await syncPayReqToCloud(p);}const s=S.find(x=>Number(x.id)===Number(sid));if(s){s.sub='PAID';s.on=true;await syncShopToCloud(s);}admin(); }
+
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+renderDrawerCategories();
+initCookieBanner();
+show();
 </script>
 </body>
 </html>
