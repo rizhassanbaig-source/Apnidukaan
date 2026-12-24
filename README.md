@@ -1,4 +1,4 @@
-# 🏪 ApniDukaan (V16.4) — Cloud QR Storefront & Direct WhatsApp Ordering
+# 🏪 ApniDukaan (V16.5) — Cloud QR Storefront & Direct WhatsApp Ordering
 
 **Live Website:** [https://apnidukanpk-omega.vercel.app](https://apnidukanpk-omega.vercel.app)
 
