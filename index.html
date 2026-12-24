@@ -555,7 +555,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
         <div>
           <b style="font-size:15px;color:#064e3b">📷 Customer Hain? Dukaan QR Scan Karein</b>
-          <div class="small">QR code scan karein ya dukaan link/ID paste karein</div>
+          <div class="small">QR code scan karein ya dukaan link/naam/ID paste karein</div>
         </div>
         <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
       </div>
@@ -567,7 +567,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
 
       <div class="row" style="margin-top:8px">
-        <input id="manualShopInput" placeholder="🔗 Ya Dukaan Link / ID paste karein" style="margin:0;font-size:13px">
+        <input id="manualShopInput" placeholder="🔗 Ya Dukaan Link / Naam / ID paste karein" style="margin:0;font-size:13px">
         <button class="b sm" onclick="openManualShop()">Khollo →</button>
       </div>
     </div>
@@ -818,6 +818,49 @@ const $ = i => document.getElementById(i),
         return d;
       };
 
+function makeSlug(name){
+  return String(name||'')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function getShopSlug(shop){
+  if(!shop) return '';
+  return shop.slug || makeSlug(shop.name) || String(shop.id);
+}
+
+function makeUniqueSlug(name, shopId, existingList = S){
+  const base = makeSlug(name) || String(shopId);
+  const taken = new Set(
+    (existingList || [])
+      .filter(s => Number(s.id) !== Number(shopId))
+      .map(s => getShopSlug(s).toLowerCase())
+  );
+  if(!taken.has(base)) return base;
+
+  const shortId = String(shopId || Date.now()).slice(-3);
+  let candidate = `${base}-${shortId}`;
+  let n = 2;
+  while(taken.has(candidate)){
+    candidate = `${base}-${shortId}-${n}`;
+    n++;
+  }
+  return candidate;
+}
+
+function findShopByKey(key){
+  const k = String(key||'').trim().toLowerCase();
+  if(!k) return null;
+  return S.find(x =>
+    String(x.id) === k ||
+    String(x.slug||'').toLowerCase() === k ||
+    makeSlug(x.name) === k ||
+    String(x.name||'').toLowerCase() === k
+  ) || null;
+}
+
 function toggleDrawer(open){
   $('drawerBackdrop').classList.toggle('hidden', !open);
   $('glassDrawer').classList.toggle('hidden', !open);
@@ -1033,15 +1076,13 @@ function sendChatMsg(){
 async function syncShopToCloud(shopObj){ svLocal(); if(shopObj && shopObj.id) await fbPut(`shops/${shopObj.id}`, shopObj); }
 async function syncPayReqToCloud(reqObj){ svLocal(); if(reqObj && reqObj.id) await fbPut(`payRequests/${reqObj.id}`, reqObj); }
 
-async function loadCloudData(targetShopId){
-  if(targetShopId){
-    const single = await fbGet(`shops/${targetShopId}`);
-    if(single){
-      single.items = Array.isArray(single.items) ? single.items : [];
-      const idx = S.findIndex(x=>Number(x.id)===Number(targetShopId));
-      if(idx >= 0) S[idx] = single; else S.push(single);
-      svLocal();
-    }
+async function loadCloudData(targetShopKey){
+  if(targetShopKey){
+    const [shopsData, reqsData, accData] = await Promise.all([fbGet('shops'), fbGet('payRequests'), fbGet('adminAccount')]);
+    if(shopsData && typeof shopsData === 'object') S = Object.values(shopsData).filter(Boolean).map(x=>({...x, items:Array.isArray(x.items)?x.items:[]}));
+    if(reqsData && typeof reqsData === 'object') P = Object.values(reqsData).filter(Boolean);
+    if(accData && typeof accData === 'object') ADM_ACC = accData;
+    svLocal();
     return;
   }
   const [shopsData, reqsData, accData] = await Promise.all([fbGet('shops'), fbGet('payRequests'), fbGet('adminAccount')]);
@@ -1052,7 +1093,7 @@ async function loadCloudData(targetShopId){
 }
 
 const urlParams = new URLSearchParams(window.location.search);
-const lockedShopId = urlParams.get('shop') ? Number(urlParams.get('shop')) : null;
+const lockedShopKey = (urlParams.get('shop') || '').trim() || null;
 
 function notify(msg){
   const t = $('toast'); t.innerText = msg; t.classList.add('show');
@@ -1098,15 +1139,16 @@ function stopScanner(){
   $('scannerArea').classList.add('hidden');
 }
 async function handleScannedValue(raw){
-  let id = null;
-  if(raw.includes('shop=')){
-    try{ id = Number(new URL(raw).searchParams.get('shop')); }
-    catch(e){ const m = raw.match(/shop=(\d+)/); if(m) id = Number(m[1]); }
-  } else if(/^\d+$/.test(raw.trim())) id = Number(raw.trim());
-  if(!id) return notify('❌ Valid QR nahi hai');
-  await loadCloudData(id);
-  const target = S.find(x=>Number(x.id)===id && x.on!==false);
-  if(target) openShop(id); else notify('⚠️ Dukaan nahi mili ya band hai');
+  let key = (raw || '').trim();
+  if(!key) return notify('⚠️ Dukaan ka link, naam ya ID likhein');
+  if(key.includes('shop=')){
+    try{ key = (new URL(key).searchParams.get('shop') || '').trim(); }
+    catch(e){ const m = key.match(/shop=([^&]+)/); if(m) key = decodeURIComponent(m[1]).trim(); }
+  }
+  await loadCloudData(key);
+  const target = findShopByKey(key);
+  if(target && target.on !== false) openShop(target.id);
+  else notify('⚠️ Dukaan nahi mili ya band hai');
 }
 function openManualShop(){ handleScannedValue(($('manualShopInput').value||'').trim()); }
 function goHome(){
@@ -1189,10 +1231,10 @@ async function show(){
   $('customerBottomNav').classList.add('hidden');
   updateHero();
 
-  if(lockedShopId){
-    await loadCloudData(lockedShopId);
-    const targetShop = S.find(x=>Number(x.id)===lockedShopId && x.on!==false);
-    if(targetShop){ openShop(lockedShopId); return; }
+  if(lockedShopKey){
+    await loadCloudData(lockedShopKey);
+    const targetShop = findShopByKey(lockedShopKey);
+    if(targetShop && targetShop.on!==false){ openShop(targetShop.id); return; }
     $('login').classList.remove('hidden'); syncChatWidget(); trackVisit('Home Portal (Invalid Link)'); return;
   }
 
@@ -1358,12 +1400,16 @@ function chatCurrentShopWA(){
   if(waNum) window.open(`https://wa.me/${waNum}?text=${encodeURIComponent('Assalam-o-Alaikum ' + s.name)}`, '_blank');
 }
 
-function getShopUrl(shopId){ return `${window.location.origin}${window.location.pathname}?shop=${shopId}`; }
+function getShopUrl(shopOrId){
+  const s = typeof shopOrId === 'object' ? shopOrId : S.find(x=>Number(x.id)===Number(shopOrId));
+  const key = s ? getShopSlug(s) : String(shopOrId);
+  return `${window.location.origin}${window.location.pathname}?shop=${encodeURIComponent(key)}`;
+}
 function copyShopLink(){ copyText($('shopLinkBox').innerText, 'Dukaan QR Link'); }
 function shareShopWA(){
   const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
   if(!my) return;
-  const link = getShopUrl(my.id);
+  const link = getShopUrl(my);
   window.open(`https://wa.me/?text=${encodeURIComponent('🏪 *'+my.name+'* — ApniDukaan\n'+link)}`, '_blank');
 }
 
@@ -1371,7 +1417,9 @@ async function mk(){
   const n=$('sn').value.trim(), w=normPhone($('sw').value.trim());
   if(!n||!w) return notify('⚠️ Dukaan ka naam aur WhatsApp zaroori hai!');
   if(S.find(s=>normPhone(s.phone)===normPhone(U.phone))) return notify('⚠️ Dukaan pehle se maujood hai!');
-  const newShop = { id:Date.now(), owner:U.name, phone:U.phone, pass:U.pass, name:n, type:$('st').value.trim()||'General', area:$('sa').value.trim()||'Lahore', whats:w, logo:'🏪', on:true, sub:'FREE TRIAL', items:[] };
+  const id = Date.now();
+  const slug = makeUniqueSlug(n, id, S);
+  const newShop = { id, slug, owner:U.name, phone:U.phone, pass:U.pass, name:n, type:$('st').value.trim()||'General', area:$('sa').value.trim()||'Lahore', whats:w, logo:'🏪', on:true, sub:'FREE TRIAL', items:[] };
   S.push(newShop);
   await syncShopToCloud(newShop);
   notify('🎉 Dukaan live ho gayi!');
@@ -1381,12 +1429,16 @@ async function mk(){
 async function myShop(){
   const my = S.find(s=>normPhone(s.phone)===normPhone(U.phone));
   if(!my){ $('create').classList.remove('hidden'); $('mine').classList.add('hidden'); return; }
+  if(!my.slug){
+    my.slug = makeUniqueSlug(my.name, my.id, S);
+    await syncShopToCloud(my);
+  }
   $('create').classList.add('hidden'); $('mine').classList.remove('hidden');
   $('mn').innerText = my.name; $('md').innerText = my.type+' • '+my.area;
   $('ms').innerText = my.sub+' • '+(my.on===false?'BAND':'CHAL RAHI');
   $('ms').className = 'badge '+(my.on===false?'red':'');
 
-  const shopLink = getShopUrl(my.id);
+  const shopLink = getShopUrl(my);
   $('shopLinkBox').innerText = shopLink; $('qrShopTitle').innerText = my.name;
   $('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shopLink)}`;
 
