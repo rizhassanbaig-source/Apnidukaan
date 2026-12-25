@@ -209,10 +209,9 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
     align-items:start;
   }
   .hero-banner{grid-column:1 / -1;margin-bottom:0}
-  .ad-publish-card{grid-column:1 / -1;margin:0}
   .shops-showcase{grid-column:1 / -1;margin:0}
   .cat-showcase{grid-column:1 / -1;margin:0}
-  #login > .portal-side{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .ad-publish-card{grid-column:1 / -1;margin:0}
   .readme-card{grid-column:1 / -1;margin:0}
   .shop-grid{grid-template-columns:repeat(3,1fr)}
 }
@@ -241,22 +240,28 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
 .h-stat b{display:block;font-size:15px;color:#fff}
 .h-stat span{font-size:10.5px;color:#d1fae5}
 
-/* AD / PUBLISH & README CARDS */
+/* AD BOARD & README CARDS */
 .ad-publish-card{
   background:linear-gradient(135deg,#064e3b 0%,#0f766e 100%);
   color:#fff;
   border-color:transparent;
 }
 .ad-publish-card .small{color:#d1fae5}
-.ad-chips{display:flex;gap:8px;overflow-x:auto;padding-top:8px}
-.ad-chip{
-  background:rgba(255,255,255,0.16);
-  border:1px solid rgba(255,255,255,0.28);
-  border-radius:12px;
-  padding:8px 11px;
-  min-width:170px;
-  font-size:12px;
+.ad-board-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:8px;
+  margin-top:10px;
 }
+.ad-board-item{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.26);
+  border-radius:14px;
+  padding:10px 12px;
+  font-size:12.5px;
+}
+.ad-board-item b{display:block;font-size:14px;color:#fff}
+.ad-board-item .meta{color:#a7f3d0;font-size:11.5px;margin-top:3px}
 .readme-card{background:#f8fafc;border-color:#cbd5e1}
 .readme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
 .readme-box{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font-size:12px}
@@ -542,11 +547,21 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
   <div class="drawer-lbl">MENU</div>
   <button class="drawer-item" onclick="toggleDrawer(false);goHome()">🏠 Home / Portal</button>
-  <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('adPublishSection')">📢 Publish Ad / Offer</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('adPublishSection')">📢 Ad Board & Publish</button>
   <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('readmeSection')">📘 README & Docs</button>
   <button class="drawer-item" onclick="toggleDrawer(false);openAuthModal('login')">🔐 Login / Sign Up Popup</button>
   <button class="drawer-item" onclick="toggleDrawer(false);toggleScanner()">📷 Scan Dukaan QR</button>
   <button class="drawer-item" onclick="toggleDrawer(false);showSavedShops()">🔖 Saved Dukaanein (<span id="savedCount">0</span>)</button>
+
+  <div id="scannerArea" class="scanner-box hidden" style="margin:6px 0">
+    <video id="scanVideo" playsinline></video>
+    <div class="small" style="color:#a7f3d0;margin-top:6px" id="scanStatus">Camera ko QR code ke samne rakhein...</div>
+    <div class="row" style="margin-top:6px">
+      <input id="manualShopInput" placeholder="Link / Naam / ID" style="margin:0;font-size:12px">
+      <button type="button" class="b sm" onclick="openManualShop()">Khollo</button>
+    </div>
+    <button type="button" class="r sm" style="margin-top:8px" onclick="stopScanner()">✖ Band Karein</button>
+  </div>
 
   <div class="drawer-lbl">ALL 20 CATEGORIES (FULL)</div>
   <div id="drawerCatGrid" class="drawer-cat-grid"></div>
@@ -637,27 +652,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- AD / PUBLISH SECTION -->
-    <section id="adPublishSection" class="card ad-publish-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <div>
-          <b style="font-size:15.5px">📢 Publish Ad / Offer / List</b>
-          <div class="small">Apni dukaan ka offer ya ad publish karein aur WhatsApp par bhejein</div>
-        </div>
-        <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35)">Live Board</span>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <input id="adTitle" placeholder="Offer / Ad Title (e.g. Eid Flat 20% Off)" style="background:#fff;color:#062e20">
-        <input id="adPrice" placeholder="Price (e.g. Rs 1,800)" style="background:#fff;color:#062e20">
-        <input id="adShop" value="SM footwear Pakistan" placeholder="Shop Name" style="background:#fff;color:#062e20">
-      </div>
-      <div class="row">
-        <button type="button" onclick="publishAd(false)">🚀 Publish Ad</button>
-        <button type="button" class="wa" onclick="publishAd(true)">📲 Publish & WhatsApp</button>
-      </div>
-      <div id="adsBoard" class="ad-chips"></div>
-    </section>
-
     <!-- SHOPS ON TAPBAZAR SHOWCASE -->
     <div class="shops-showcase" id="shopsShowcase">
       <div class="sec-head">
@@ -703,45 +697,34 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <div class="portal-side">
-      <!-- MAIN PAGE QR SCANNER FOR CUSTOMERS -->
-      <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <div>
-            <b style="font-size:15px;color:#064e3b">📷 Customer Hain? Dukaan QR Scan Karein</b>
-            <div class="small">QR code scan karein ya dukaan link/naam/ID paste karein</div>
-          </div>
-          <button class="g sm" onclick="toggleScanner()">📷 Scan QR</button>
+    <!-- AD BOARD (REPLACED CUSTOMER QR & LOGIN BARS) -->
+    <section id="adPublishSection" class="card ad-publish-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <b style="font-size:16px">📢 TapBazar Ad Board</b>
+          <div class="small">Apni dukaan ka offer ya ad publish karein aur WhatsApp par share karein</div>
         </div>
-        <div id="scannerArea" class="scanner-box hidden">
-          <video id="scanVideo" playsinline></video>
-          <div class="small" style="color:#a7f3d0;margin-top:6px" id="scanStatus">Camera ko QR code ke samne rakhein...</div>
-          <button class="r sm" style="margin-top:8px" onclick="stopScanner()">✖ Camera Band Karein</button>
-        </div>
-        <div class="row" style="margin-top:8px">
-          <input id="manualShopInput" placeholder="🔗 Ya Dukaan Link / Naam / ID paste karein" style="margin:0;font-size:13px">
-          <button class="b sm" onclick="openManualShop()">Khollo →</button>
-        </div>
+        <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35)">Live Ads</span>
       </div>
+      <div class="row" style="margin-top:8px">
+        <input id="adTitle" placeholder="Offer / Ad Title (e.g. Eid Flat 20% Off)" style="background:#fff;color:#062e20">
+        <input id="adPrice" placeholder="Price (e.g. Rs 1,800)" style="background:#fff;color:#062e20">
+        <input id="adShop" value="SM footwear Pakistan" placeholder="Shop Name" style="background:#fff;color:#062e20">
+      </div>
+      <div class="row">
+        <button type="button" onclick="publishAd(false)">🚀 Publish Ad</button>
+        <button type="button" class="wa" onclick="publishAd(true)">📲 Publish & WhatsApp</button>
+      </div>
+      <div id="adsBoard" class="ad-board-grid"></div>
+    </section>
 
-      <!-- SAVED SHOPS LIST -->
-      <div id="savedShopsCard" class="card hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <b style="font-size:15px;color:#064e3b">🔖 Saved Dukaanein</b>
-          <button class="b sm" onclick="$('savedShopsCard').classList.add('hidden')">✖</button>
-        </div>
-        <div id="savedShopsList" style="margin-top:8px"></div>
+    <!-- SAVED SHOPS LIST (ONLY SHOWN WHEN OPENED) -->
+    <div id="savedShopsCard" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="font-size:15px;color:#064e3b">🔖 Saved Dukaanein</b>
+        <button class="b sm" onclick="$('savedShopsCard').classList.add('hidden')">✖</button>
       </div>
-
-      <!-- QUICK AUTH TRIGGER CARD -->
-      <div class="card" style="text-align:center">
-        <b style="font-size:15.5px;color:#064e3b;display:block">🏪 Dukandaar / Admin Account</b>
-        <div class="small" style="margin:4px 0 10px">Glass popup se Login ya New Sign Up karein</div>
-        <div class="row">
-          <button onclick="openAuthModal('login')">🔐 Login</button>
-          <button class="b" onclick="openAuthModal('signup')">✨ New Sign Up</button>
-        </div>
-      </div>
+      <div id="savedShopsList" style="margin-top:8px"></div>
     </div>
 
     <!-- README SECTION -->
@@ -970,7 +953,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
     <div class="tb-footer-cols">
-      <div><h4>Shop</h4><a onclick="goHome()">Products</a><a onclick="toggleScanner()">Nearby QR Shops</a><a onclick="showSavedShops()">Saved Shops</a></div>
+      <div><h4>Shop</h4><a onclick="goHome()">Products</a><a onclick="toggleDrawer(true);toggleScanner()">Nearby QR Shops</a><a onclick="showSavedShops()">Saved Shops</a></div>
       <div><h4>Shop by City</h4><a onclick="notify('📍 Lahore stores active')">Lahore</a><a onclick="notify('📍 Islamabad stores active')">Islamabad</a><a onclick="notify('📍 Karachi stores active')">Karachi</a></div>
       <div><h4>Company</h4><a onclick="goHome()">About TapBazar</a><a onclick="openAuthModal('signup')">Register your business</a></div>
       <div><h4>Help & Legal</h4><a href="https://wa.me/923216556089" target="_blank" rel="noopener">Support WhatsApp</a><a onclick="openCookieBanner()">Privacy & Cookies</a></div>
@@ -1033,10 +1016,10 @@ function scrollToSection(id){
 function renderAdsBoard(){
   const box = $('adsBoard'); if(!box) return;
   if(!ADS.length){
-    box.innerHTML = '<div class="ad-chip"><b>SM footwear Pakistan</b><div class="small">Walton Road • Rs 500+ Plan</div></div>';
+    box.innerHTML = '<div class="ad-board-item"><b>SM footwear Pakistan</b><div class="meta">Walton Road • Rs 500+ Plan</div></div>';
     return;
   }
-  box.innerHTML = ADS.slice(0,8).map(a=>`<div class="ad-chip"><b>${esc(a.title)}</b><div class="small">${esc(a.price||'Best Price')} • ${esc(a.shop||'TapBazar')}</div></div>`).join('');
+  box.innerHTML = ADS.slice(0,8).map(a=>`<div class="ad-board-item"><b>${esc(a.title)}</b><div class="meta">${esc(a.price||'Best Price')} • ${esc(a.shop||'TapBazar')}</div></div>`).join('');
 }
 
 async function publishAd(sendWA){
@@ -1052,7 +1035,7 @@ async function publishAd(sendWA){
   $('adTitle').value = '';
   $('adPrice').value = '';
   renderAdsBoard();
-  notify('✅ Ad publish ho gaya!');
+  notify('✅ Ad board mein publish ho gaya!');
   if(sendWA){
     const text = `TapBazar Ad: ${title} (${price}) - ${shop} | https://tapbazar-omega.vercel.app`;
     window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
@@ -1256,7 +1239,7 @@ function updateHero(){
 
 async function toggleScanner(){
   if(!$('scannerArea').classList.contains('hidden')){ stopScanner(); return; }
-  try{ $('scannerArea').classList.remove('hidden'); scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); const v=$('scanVideo'); v.srcObject=scanStream; await v.play(); }catch(e){ stopScanner(); notify('⚠️ Camera permission nahi mili'); }
+  try{ $('scannerArea').classList.remove('hidden'); scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); const v=$('scanVideo'); v.srcObject=scanStream; await v.play(); }catch(e){ $('scannerArea').classList.remove('hidden'); if($('scanStatus')) $('scanStatus').innerText='Camera nahi mila — neeche link/naam daal kar kholein.'; notify('⚠️ Camera permission nahi mili'); }
 }
 function stopScanner(){ if(scanTimer){clearInterval(scanTimer);scanTimer=null;} if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;} $('scannerArea').classList.add('hidden'); }
 async function handleScannedValue(raw){ let k=(raw||'').trim(); if(!k) return; if(k.includes('shop=')) try{k=new URL(k).searchParams.get('shop')||k;}catch(e){} await loadCloudData(); const t=findShopByKey(k); if(t&&t.on!==false) openShop(t.id); else notify('⚠️ Dukaan nahi mili'); }
