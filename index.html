@@ -694,6 +694,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
     <div class="head-actions no-print">
+      <button type="button" id="guitarBtn" class="b sm" onclick="toggleSoftGuitar()">🔇 Guitar</button>
       <button type="button" class="sm" onclick="openAuthModal('login')">Login</button>
       <div class="live-dot"><span class="pulse"></span> LIVE</div>
     </div>
@@ -1101,6 +1102,89 @@ let U = JSON.parse(localStorage.getItem('u')||'null'),
     selectedPill = 'All', authMode = 'login', customerCoords = null;
 
 let activeVisitKey = null, activeChatMode = null;
+
+/* SOFT GUITAR AMBIENT LOOP (WEB AUDIO API) */
+let guitarCtx = null, guitarTimer = null, guitarStep = 0;
+let guitarEnabled = localStorage.getItem('tb_guitar_on') === '1';
+const GUITAR_NOTES = [196.00, 246.94, 293.66, 392.00, 220.00, 261.63, 329.63, 440.00, 196.00, 246.94, 329.63, 392.00, 164.81, 246.94, 293.66, 392.00];
+
+function updateGuitarBtn(){
+  const b = $('guitarBtn');
+  if(!b) return;
+  b.innerText = guitarEnabled ? '🔊 Guitar' : '🔇 Guitar';
+  b.classList.toggle('g', guitarEnabled);
+  b.classList.toggle('b', !guitarEnabled);
+}
+
+function pluckGuitar(freq){
+  if(!guitarCtx) return;
+  const now = guitarCtx.currentTime;
+  const osc1 = guitarCtx.createOscillator();
+  const osc2 = guitarCtx.createOscillator();
+  const filter = guitarCtx.createBiquadFilter();
+  const gain = guitarCtx.createGain();
+
+  osc1.type = 'triangle';
+  osc2.type = 'sine';
+  osc1.frequency.setValueAtTime(freq, now);
+  osc2.frequency.setValueAtTime(freq * 2, now);
+
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(1400, now);
+  filter.frequency.exponentialRampToValueAtTime(320, now + 1.1);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(0.045, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+
+  const subGain = guitarCtx.createGain();
+  subGain.gain.setValueAtTime(0.008, now);
+  subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+
+  osc1.connect(filter);
+  osc2.connect(subGain);
+  subGain.connect(filter);
+  filter.connect(gain);
+  gain.connect(guitarCtx.destination);
+
+  osc1.start(now);
+  osc2.start(now);
+  osc1.stop(now + 1.5);
+  osc2.stop(now + 1.5);
+}
+
+function startSoftGuitar(){
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtx) return;
+  if(!guitarCtx) guitarCtx = new AudioCtx();
+  if(guitarCtx.state === 'suspended') guitarCtx.resume().catch(()=>{});
+  if(guitarTimer) clearInterval(guitarTimer);
+  guitarStep = 0;
+  pluckGuitar(GUITAR_NOTES[0]);
+  guitarTimer = setInterval(()=>{
+    if(!guitarEnabled) return;
+    guitarStep = (guitarStep + 1) % GUITAR_NOTES.length;
+    pluckGuitar(GUITAR_NOTES[guitarStep]);
+  }, 620);
+  updateGuitarBtn();
+}
+
+function stopSoftGuitar(){
+  if(guitarTimer){ clearInterval(guitarTimer); guitarTimer = null; }
+  updateGuitarBtn();
+}
+
+function toggleSoftGuitar(){
+  guitarEnabled = !guitarEnabled;
+  localStorage.setItem('tb_guitar_on', guitarEnabled ? '1' : '0');
+  if(guitarEnabled){ startSoftGuitar(); notify('🎸 Soft guitar on'); }
+  else{ stopSoftGuitar(); notify('🔇 Guitar muted'); }
+}
+
+document.addEventListener('pointerdown', function initGuitarOnce(){
+  if(guitarEnabled && !guitarTimer) startSoftGuitar();
+  document.removeEventListener('pointerdown', initGuitarOnce);
+}, {passive:true});
 
 const $ = i => document.getElementById(i),
       esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),
@@ -1513,6 +1597,7 @@ async function togShop(id){ const s=S.find(x=>Number(x.id)===Number(id)); if(s){
 async function appPay(pid,sid){ const p=P.find(x=>Number(x.id)===Number(pid)); if(p){p.status='Approved';await syncPayReqToCloud(p);} const s=S.find(x=>Number(x.id)===Number(sid)); if(s){s.sub='PAID';s.on=true;await syncShopToCloud(s);} admin(); }
 
 if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+updateGuitarBtn();
 renderDrawerCategories();
 renderAdsBoard();
 initCookieBanner();
