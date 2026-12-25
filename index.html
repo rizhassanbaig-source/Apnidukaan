@@ -9,12 +9,12 @@
 <meta property="og:site_name" content="TapBazar">
 <meta property="og:title" content="TapBazar — Cloud QR Shop & Direct WhatsApp Order">
 <meta property="og:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
-<meta property="og:url" content="https://apnidukanpk-omega.vercel.app/">
-<meta property="og:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
+<meta property="og:url" content="https://tapbazar-omega.vercel.app/">
+<meta property="og:image" content="https://tapbazar-omega.vercel.app/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TapBazar — Cloud QR Shop & Direct WhatsApp Order">
 <meta name="twitter:description" content="Dukaan ka QR scan karein, page save karein aur ghar baithe WhatsApp par order dein.">
-<meta name="twitter:image" content="https://apnidukanpk-omega.vercel.app/og-card.png">
+<meta name="twitter:image" content="https://tapbazar-omega.vercel.app/og-card.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#059669">
 <style>
@@ -209,9 +209,11 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
     align-items:start;
   }
   .hero-banner{grid-column:1 / -1;margin-bottom:0}
+  .ad-publish-card{grid-column:1 / -1;margin:0}
   .shops-showcase{grid-column:1 / -1;margin:0}
   .cat-showcase{grid-column:1 / -1;margin:0}
   #login > .portal-side{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .readme-card{grid-column:1 / -1;margin:0}
   .shop-grid{grid-template-columns:repeat(3,1fr)}
 }
 
@@ -239,7 +241,27 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
 .h-stat b{display:block;font-size:15px;color:#fff}
 .h-stat span{font-size:10.5px;color:#d1fae5}
 
-/* SHOPS ON TAPBAZAR SHOWCASE (Screenshot Match) */
+/* AD / PUBLISH & README CARDS */
+.ad-publish-card{
+  background:linear-gradient(135deg,#064e3b 0%,#0f766e 100%);
+  color:#fff;
+  border-color:transparent;
+}
+.ad-publish-card .small{color:#d1fae5}
+.ad-chips{display:flex;gap:8px;overflow-x:auto;padding-top:8px}
+.ad-chip{
+  background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.28);
+  border-radius:12px;
+  padding:8px 11px;
+  min-width:170px;
+  font-size:12px;
+}
+.readme-card{background:#f8fafc;border-color:#cbd5e1}
+.readme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.readme-box{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font-size:12px}
+
+/* SHOPS ON TAPBAZAR SHOWCASE */
 .shops-showcase{
   background:var(--mint-card);
   border:1.5px solid var(--mint-border);
@@ -290,7 +312,7 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
 }
 .shop-name-ticker span{cursor:pointer}
 
-/* 20 CATEGORIES SHOWCASE — FULL RIGHT SIDE */
+/* 20 CATEGORIES SHOWCASE */
 .cat-showcase{
   background:var(--mint-card);
   border:1.5px solid var(--mint-border);
@@ -379,7 +401,7 @@ button.r{background:#dc2626;color:#fff;box-shadow:none}
 button.wa{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,0.28)}
 button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
-.row{display:flex;gap:8px}.row button,.row input,.row select{flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button,.row input,.row select{flex:1;min-width:140px}
 
 .logo{
   width:56px;height:56px;border-radius:16px;
@@ -395,7 +417,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 }
 .badge.red{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 .badge.warn{background:#fef3c7;color:#92400e;border-color:#fcd34d}
-.unit-tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;background:#e6f6ee;color:#047857;margin-top:3px;margin-right:4px}
 .qual-tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;margin-top:3px}
 
 .shop-hero-card{
@@ -428,7 +449,6 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 #scanVideo{width:100%;max-height:240px;border-radius:12px;background:#000;object-fit:cover}
 
 .admin-pay-box,.vis-box{background:#f3fbf7;border:1.5px solid var(--mint-border);border-radius:15px;padding:12px;margin:10px 0}
-.fee-calc-box{background:#e6f6ee;border:1px solid #6ee7b7;border-radius:12px;padding:10px;margin-top:8px;font-size:12.5px;color:#064e3b}
 .vis-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .vis-mini{background:#fff;border:1px solid var(--mint-border);border-radius:11px;padding:8px 6px;text-align:center}
 .vis-mini b{display:block;font-size:14px;color:#047857}
@@ -504,7 +524,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
 <div id="toast" class="toast">✨ Ready!</div>
 
-<!-- GLASS SIDEBAR DRAWER (FULL CATEGORIES INCLUDED) -->
+<!-- GLASS SIDEBAR DRAWER -->
 <div id="drawerBackdrop" class="drawer-backdrop hidden no-print" onclick="toggleDrawer(false)"></div>
 <aside id="glassDrawer" class="glass-drawer hidden no-print">
   <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.24)">
@@ -522,6 +542,8 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
   <div class="drawer-lbl">MENU</div>
   <button class="drawer-item" onclick="toggleDrawer(false);goHome()">🏠 Home / Portal</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('adPublishSection')">📢 Publish Ad / Offer</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('readmeSection')">📘 README & Docs</button>
   <button class="drawer-item" onclick="toggleDrawer(false);openAuthModal('login')">🔐 Login / Sign Up Popup</button>
   <button class="drawer-item" onclick="toggleDrawer(false);toggleScanner()">📷 Scan Dukaan QR</button>
   <button class="drawer-item" onclick="toggleDrawer(false);showSavedShops()">🔖 Saved Dukaanein (<span id="savedCount">0</span>)</button>
@@ -615,6 +637,27 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
+    <!-- AD / PUBLISH SECTION -->
+    <section id="adPublishSection" class="card ad-publish-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <b style="font-size:15.5px">📢 Publish Ad / Offer / List</b>
+          <div class="small">Apni dukaan ka offer ya ad publish karein aur WhatsApp par bhejein</div>
+        </div>
+        <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35)">Live Board</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="adTitle" placeholder="Offer / Ad Title (e.g. Eid Flat 20% Off)" style="background:#fff;color:#062e20">
+        <input id="adPrice" placeholder="Price (e.g. Rs 1,800)" style="background:#fff;color:#062e20">
+        <input id="adShop" value="SM footwear Pakistan" placeholder="Shop Name" style="background:#fff;color:#062e20">
+      </div>
+      <div class="row">
+        <button type="button" onclick="publishAd(false)">🚀 Publish Ad</button>
+        <button type="button" class="wa" onclick="publishAd(true)">📲 Publish & WhatsApp</button>
+      </div>
+      <div id="adsBoard" class="ad-chips"></div>
+    </section>
+
     <!-- SHOPS ON TAPBAZAR SHOWCASE -->
     <div class="shops-showcase" id="shopsShowcase">
       <div class="sec-head">
@@ -629,7 +672,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <div id="allShopsGrid" class="shop-grid hidden" style="margin-top:10px"></div>
     </div>
 
-    <!-- 20 CATEGORIES SHOWCASE (FULL RIGHT SIDE) -->
+    <!-- 20 CATEGORIES SHOWCASE -->
     <div class="cat-showcase">
       <div class="cat-head">
         <b>🛍️ Browse Categories (20 Ready)</b>
@@ -700,6 +743,22 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
       </div>
     </div>
+
+    <!-- README SECTION -->
+    <section id="readmeSection" class="card readme-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <b style="font-size:15.5px;color:#064e3b">📘 README.md — TapBazar (V16.8)</b>
+          <div class="small">Cloud QR storefront, direct WhatsApp ordering & hyper-local shop directory</div>
+        </div>
+        <button type="button" class="b sm" onclick="copyReadme()">📋 Copy README</button>
+      </div>
+      <div class="readme-grid">
+        <div class="readme-box"><b>Live URL</b><br><span class="small">https://tapbazar-omega.vercel.app</span></div>
+        <div class="readme-box"><b>Subscription Plan</b><br><span class="small">Rs 500 base + Rs 200 per 50 products</span></div>
+        <div class="readme-box"><b>Support & Orders</b><br><span class="small">WhatsApp: +923216556089 • Walton Road, Lahore</span></div>
+      </div>
+    </section>
   </div>
 
   <!-- CUSTOMER DIRECT SHOP PAGE -->
@@ -904,7 +963,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="tb-app-box">
-          <img class="tb-app-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Fapnidukanpk-omega.vercel.app%2F" alt="TapBazar QR">
+          <img class="tb-app-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Ftapbazar-omega.vercel.app%2F" alt="TapBazar QR">
           <div><b style="color:#fff;font-size:14px;display:block">Get the TapBazar QR App</b><div class="small" style="color:#cbd5e1">Scan to open instant storefront & save to home screen.</div></div>
         </div>
         <div class="small" style="color:#cbd5e1"><b style="color:#34d399;font-size:11px;display:block">CONTACT US</b>EMAIL: <span style="color:#fff">support@tapbazar.pk</span> • PHONE: <a href="tel:+923216556089" style="color:#fff;text-decoration:none">+923216556089</a></div>
@@ -955,15 +1014,55 @@ let U = JSON.parse(localStorage.getItem('u')||'null'),
     P = JSON.parse(localStorage.getItem('pr')||'[]'),
     ADM_ACC = JSON.parse(localStorage.getItem('adm_acc')||'null'),
     SAVED_SHOPS = JSON.parse(localStorage.getItem('tb_saved_shops')||'[]'),
+    ADS = JSON.parse(localStorage.getItem('tb_ads')||'[]'),
     VISITOR_LOGS = [],
     cur = null, cart = [], tempImg = '', scanStream = null, scanTimer = null,
     selectedPill = 'All', authMode = 'login', customerCoords = null;
 
-let currentGeo = { city: 'Unknown', region: '', country: 'Unknown' }, activeVisitKey = null, activeChatMode = null;
+let activeVisitKey = null, activeChatMode = null;
 
 const $ = i => document.getElementById(i),
       esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),
       normPhone = ph => { let d = String(ph||'').replace(/\D/g,''); if(d.startsWith('03') && d.length===11) d = '92' + d.slice(1); return d; };
+
+function scrollToSection(id){
+  goHome();
+  setTimeout(()=>{ const el = $(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
+}
+
+function renderAdsBoard(){
+  const box = $('adsBoard'); if(!box) return;
+  if(!ADS.length){
+    box.innerHTML = '<div class="ad-chip"><b>SM footwear Pakistan</b><div class="small">Walton Road • Rs 500+ Plan</div></div>';
+    return;
+  }
+  box.innerHTML = ADS.slice(0,8).map(a=>`<div class="ad-chip"><b>${esc(a.title)}</b><div class="small">${esc(a.price||'Best Price')} • ${esc(a.shop||'TapBazar')}</div></div>`).join('');
+}
+
+async function publishAd(sendWA){
+  const title = ($('adTitle').value||'').trim();
+  const price = ($('adPrice').value||'').trim() || 'Best Price';
+  const shop = ($('adShop').value||'').trim() || 'TapBazar';
+  if(!title) return notify('⚠️ Offer / Ad title likhein!');
+  const item = {id:Date.now(),title,price,shop,ts:Date.now()};
+  ADS.unshift(item);
+  ADS = ADS.slice(0,12);
+  localStorage.setItem('tb_ads', JSON.stringify(ADS));
+  await fbPut(`ads/${item.id}`, item);
+  $('adTitle').value = '';
+  $('adPrice').value = '';
+  renderAdsBoard();
+  notify('✅ Ad publish ho gaya!');
+  if(sendWA){
+    const text = `TapBazar Ad: ${title} (${price}) - ${shop} | https://tapbazar-omega.vercel.app`;
+    window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
+  }
+}
+
+function copyReadme(){
+  const text = 'TapBazar (V16.8) — https://tapbazar-omega.vercel.app | Plan: Rs 500 base + Rs 200 / 50 products | Support: +923216556089';
+  copyText(text, 'README');
+}
 
 function renderDrawerCategories(){
   if(!$('drawerCatGrid')) return;
@@ -1000,9 +1099,7 @@ function renderShopsShowcase(){
     </div>`;
   });
   strip.innerHTML = html;
-
   ticker.innerHTML = activeShops.slice(0,12).map(sh=>`<span onclick="openShop(${sh.id})">${esc(sh.name)}</span>`).join('');
-
   grid.innerHTML = activeShops.map(sh=>`<div class="grid-card" onclick="openShop(${sh.id})" style="cursor:pointer">
     <div>
       ${sh.banner ? `<img src="${sh.banner}" class="grid-img" alt="${esc(sh.name)}">` : `<div class="grid-placeholder">🏪</div>`}
@@ -1013,12 +1110,7 @@ function renderShopsShowcase(){
   </div>`).join('');
 }
 
-function toggleAllShopsModal(){
-  const grid = $('allShopsGrid');
-  if(!grid) return;
-  grid.classList.toggle('hidden');
-}
-
+function toggleAllShopsModal(){ const grid = $('allShopsGrid'); if(grid) grid.classList.toggle('hidden'); }
 function initCookieBanner(){ if(!localStorage.getItem('tb_cookie_consent')) $('cookieBanner').classList.remove('hidden'); }
 function openCookieBanner(){ $('cookieBanner').classList.remove('hidden'); }
 function setCookieConsent(val){ localStorage.setItem('tb_cookie_consent', val); $('cookieBanner').classList.add('hidden'); notify(val==='all'?'🍪 All cookies accepted':'🍪 Essential cookies active'); }
@@ -1038,11 +1130,11 @@ function syncSavedUI(){
 function actionCall(){ const sh = getActiveShopForActions(); window.location.href = `tel:+${normPhone((sh&&(sh.whats||sh.phone))||SUPPORT_PHONE)}`; }
 function actionDirections(){ const sh = getActiveShopForActions(); window.open(sh ? buildMapsUrl(sh.geo, `${sh.name} ${sh.area||''}`) : 'https://www.google.com/maps/search/?api=1&query=Walton+Road+Lahore', '_blank'); }
 function actionWhatsApp(){ const sh = getActiveShopForActions(); if(sh) chatCurrentShopWA(); else window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent('Assalam-o-Alaikum TapBazar Support')}`, '_blank'); }
-function actionShare(){ const sh = getActiveShopForActions(); const url = sh ? getShopUrl(sh) : window.location.href; if(navigator.share) navigator.share({title:sh?sh.name:'TapBazar',url}).catch(()=>copyText(url)); else copyText(url); }
-function actionWebsite(){ const sh = getActiveShopForActions(); window.open(sh ? getShopUrl(sh) : (window.location.origin+window.location.pathname), '_blank'); }
+function actionShare(){ const sh = getActiveShopForActions(); const url = sh ? getShopUrl(sh) : 'https://tapbazar-omega.vercel.app/'; if(navigator.share) navigator.share({title:sh?sh.name:'TapBazar',url}).catch(()=>copyText(url)); else copyText(url); }
+function actionWebsite(){ const sh = getActiveShopForActions(); window.open(sh ? getShopUrl(sh) : 'https://tapbazar-omega.vercel.app/', '_blank'); }
 function actionSave(){
   const sh = getActiveShopForActions();
-  const entry = sh ? {id:String(sh.id),name:sh.name,area:sh.area||'',url:getShopUrl(sh)} : {id:'PORTAL',name:'TapBazar Portal',area:'Lahore',url:window.location.origin+window.location.pathname};
+  const entry = sh ? {id:String(sh.id),name:sh.name,area:sh.area||'',url:getShopUrl(sh)} : {id:'PORTAL',name:'TapBazar Portal',area:'Lahore',url:'https://tapbazar-omega.vercel.app/'};
   const idx = SAVED_SHOPS.findIndex(x=>String(x.id)===String(entry.id));
   if(idx>=0){ SAVED_SHOPS.splice(idx,1); notify('🔖 Removed from Saved'); } else { SAVED_SHOPS.unshift(entry); notify('🔖 Saved!'); }
   localStorage.setItem('tb_saved_shops', JSON.stringify(SAVED_SHOPS)); syncSavedUI(); renderSavedShopsList();
@@ -1097,7 +1189,7 @@ function switchAuthMode(mode){ authMode = mode; $('modeLoginBtn').classList.togg
 function pickCat(label){ if($('st')) $('st').value = label; notify('✅ Category selected: ' + label); }
 function toggleCatGrid(){ const grid=$('catGrid'), btn=$('catToggleBtn'); const exp=grid.classList.toggle('expanded'); btn.innerText=exp?'Compact':'Full Width'; }
 function calcSubscriptionFee(cnt){ const c=Number(cnt||0), base=500, addon=(c>50?Math.floor((c-1)/50):0)*200; return {count:c,base,addon,total:base+addon}; }
-function svLocal(){ try{ localStorage.setItem('s',JSON.stringify(S)); localStorage.setItem('pr',JSON.stringify(P)); if(ADM_ACC) localStorage.setItem('adm_acc',JSON.stringify(ADM_ACC)); }catch(e){} }
+function svLocal(){ try{ localStorage.setItem('s',JSON.stringify(S)); localStorage.setItem('pr',JSON.stringify(P)); localStorage.setItem('tb_ads',JSON.stringify(ADS)); if(ADM_ACC) localStorage.setItem('adm_acc',JSON.stringify(ADM_ACC)); }catch(e){} }
 async function fbPut(path,data){ try{ await fetch(`${FIREBASE_DB_URL}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); }catch(e){} }
 async function fbDelete(path){ try{ await fetch(`${FIREBASE_DB_URL}/${path}.json`,{method:'DELETE'}); }catch(e){} }
 async function fbGet(path){ try{ const r=await fetch(`${FIREBASE_DB_URL}/${path}.json`); return r.ok?await r.json():null; }catch(e){ return null; } }
@@ -1141,10 +1233,11 @@ function sendChatMsg(){ const raw=($('chatInput').value||'').trim(); if(!raw) re
 async function syncShopToCloud(o){ svLocal(); if(o&&o.id) await fbPut(`shops/${o.id}`,o); }
 async function syncPayReqToCloud(o){ svLocal(); if(o&&o.id) await fbPut(`payRequests/${o.id}`,o); }
 async function loadCloudData(){
-  const [sh,rq,ac]=await Promise.all([fbGet('shops'),fbGet('payRequests'),fbGet('adminAccount')]);
+  const [sh,rq,ac,adsCloud]=await Promise.all([fbGet('shops'),fbGet('payRequests'),fbGet('adminAccount'),fbGet('ads')]);
   if(sh) S=Object.values(sh).filter(Boolean).map(x=>({...x,items:Array.isArray(x.items)?x.items:[]}));
   if(rq) P=Object.values(rq).filter(Boolean);
   if(ac) ADM_ACC=ac;
+  if(adsCloud){ ADS=Object.values(adsCloud).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdsBoard(); }
   svLocal();
 }
 
@@ -1158,7 +1251,7 @@ function updateHero(){
   $('statShops').innerText=S.length; $('statProds').innerText=S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
   if($('drawerShops')) $('drawerShops').innerText=S.length;
   if($('drawerProds')) $('drawerProds').innerText=S.reduce((sum,s)=>sum+(s.items?s.items.length:0),0);
-  renderShopsShowcase(); syncSavedUI();
+  renderShopsShowcase(); syncSavedUI(); renderAdsBoard();
 }
 
 async function toggleScanner(){
@@ -1261,6 +1354,7 @@ async function appPay(pid,sid){ const p=P.find(x=>Number(x.id)===Number(pid)); i
 
 if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 renderDrawerCategories();
+renderAdsBoard();
 initCookieBanner();
 show();
 </script>
