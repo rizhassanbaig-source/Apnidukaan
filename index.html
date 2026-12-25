@@ -84,7 +84,13 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
   border-radius:20px;
   font-weight:900;
 }
-.head-actions{display:flex;align-items:center;gap:6px}
+.head-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.weather-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#f0fdf4;border:1px solid #86efac;color:#065f46;
+  padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;
+  cursor:pointer;white-space:nowrap;width:auto;margin:0;box-shadow:none;
+}
 .live-dot{
   display:inline-flex;align-items:center;gap:5px;
   background:#ecfdf5;
@@ -487,6 +493,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 }
 .badge.red{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 .badge.warn{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.badge.info{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
 .qual-tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;margin-top:3px}
 
 .shop-hero-card{
@@ -529,7 +536,9 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 .vis-mini{background:#fff;border:1px solid var(--mint-border);border-radius:11px;padding:8px 6px;text-align:center}
 .vis-mini b{display:block;font-size:14px;color:#047857}
 .vis-mini span{font-size:10.5px;color:var(--muted);font-weight:700}
-.vis-card{background:#fff;border:1px solid var(--mint-border);border-radius:12px;padding:9px 10px;margin:6px 0;font-size:12px}
+.vis-card{background:#fff;border:1px solid var(--mint-border);border-radius:12px;padding:10px 11px;margin:7px 0;font-size:12px}
+.vis-meta-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.vis-detail{font-size:11.5px;color:#334155;margin-top:5px;line-height:1.45}
 
 .cart-box{background:#e6f7ee;border:2px dashed #059669;color:#064e3b;font-size:14px;padding:14px;border-radius:16px;margin-top:10px}
 .cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #c6ebd9}
@@ -689,11 +698,12 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <button type="button" class="b sm no-print" onclick="toggleDrawer(true)">☰</button>
       <div class="brand-logo">TB</div>
       <div>
-        <h1>TapBazar <span class="ver-pill">V16.8</span></h1>
+        <h1>TapBazar <span class="ver-pill">V16.9</span></h1>
         <p style="margin:1px 0 0;color:#4b6b5e;font-size:11px">QR Store • WhatsApp Order • Maps</p>
       </div>
     </div>
     <div class="head-actions no-print">
+      <button type="button" id="weatherPill" class="weather-pill" onclick="refreshWeather(true)" title="Tap to refresh weather">🌤️ --°C</button>
       <button type="button" id="guitarBtn" class="b sm" onclick="toggleSoftGuitar()">🔇 Guitar</button>
       <button type="button" class="sm" onclick="openAuthModal('login')">Login</button>
       <div class="live-dot"><span class="pulse"></span> LIVE</div>
@@ -787,7 +797,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- AD BOARD (WITH PICTURE UPLOAD, PREVIEW, SHARE & DELETE) -->
+    <!-- AD BOARD -->
     <section id="adPublishSection" class="card ad-publish-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <div>
@@ -817,7 +827,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <div id="adsBoard" class="ad-board-grid"></div>
     </section>
 
-    <!-- SAVED SHOPS LIST (ONLY SHOWN WHEN OPENED) -->
+    <!-- SAVED SHOPS LIST -->
     <div id="savedShopsCard" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <b style="font-size:15px;color:#064e3b">🔖 Saved Dukaanein</b>
@@ -830,7 +840,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
     <section id="readmeSection" class="card readme-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <div>
-          <b style="font-size:15.5px;color:#064e3b">📘 README.md — TapBazar (V16.8)</b>
+          <b style="font-size:15.5px;color:#064e3b">📘 README.md — TapBazar (V16.9)</b>
           <div class="small">Cloud QR storefront, direct WhatsApp ordering & hyper-local shop directory</div>
         </div>
         <button type="button" class="b sm" onclick="copyReadme()">📋 Copy README</button>
@@ -1010,7 +1020,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
       <div class="vis-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <b style="font-size:14px;color:#064e3b">👀 Website Visitor Logs</b>
+          <b style="font-size:14px;color:#064e3b">👀 Website Visitor Logs (Kaun & Kahan Se)</b>
           <button class="r sm" onclick="clearVisitorLogs()">🗑️ Clear Logs</button>
         </div>
         <div class="vis-mini-grid">
@@ -1018,7 +1028,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
           <div class="vis-mini"><b id="vUnique">0</b><span>Unique Devices</span></div>
           <div class="vis-mini"><b id="vReturn">0</b><span>Returning</span></div>
         </div>
-        <input id="vq" placeholder="🔍 Filter city, source, device, ya page..." oninput="renderVisitorLogs()">
+        <input id="vq" placeholder="🔍 Filter visitor ID, source (WhatsApp/Google/QR), device, page..." oninput="renderVisitorLogs()">
         <div id="vlist"></div>
       </div>
       <input id="aq" placeholder="🔍 Search Dukaan..." oninput="admin()">
@@ -1083,6 +1093,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 <script>
 const FIREBASE_DB_URL = 'https://apnidukan-ba200-default-rtdb.asia-southeast1.firebasedatabase.app';
 const SUPPORT_PHONE = '923216556089';
+const WEATHER_CACHE_KEY = 'tb_weather_v1';
 
 const CATS_20 = [
   ['Grocery','🛒'],['Shoes','👟'],['Mobile','📱'],['Clothes','👕'],['Bakery','🍰'],
@@ -1289,7 +1300,7 @@ async function publishAd(sendWA){
 }
 
 function copyReadme(){
-  const text = 'TapBazar (V16.8) — https://tapbazar-omega.vercel.app | Plan: Rs 500 base + Rs 200 / 50 products | Support: +923216556089';
+  const text = 'TapBazar (V16.9) — https://tapbazar-omega.vercel.app | Plan: Rs 500 base + Rs 200 / 50 products | Support: +923216556089';
   copyText(text, 'README');
 }
 
@@ -1423,6 +1434,104 @@ async function fbPut(path,data){ try{ await fetch(`${FIREBASE_DB_URL}/${path}.js
 async function fbDelete(path){ try{ await fetch(`${FIREBASE_DB_URL}/${path}.json`,{method:'DELETE'}); }catch(e){} }
 async function fbGet(path){ try{ const r=await fetch(`${FIREBASE_DB_URL}/${path}.json`); return r.ok?await r.json():null; }catch(e){ return null; } }
 
+/* WEATHER WIDGET (OPEN-METEO FREE) */
+function weatherIconFromCode(code){
+  if(code === 0) return '☀️';
+  if([1,2].includes(code)) return '🌤️';
+  if(code === 3) return '☁️';
+  if([45,48].includes(code)) return '🌫️';
+  if([51,53,55,61,63,65,80,81,82].includes(code)) return '🌧️';
+  if([95,96,99].includes(code)) return '⛈️';
+  return '🌡️';
+}
+
+function renderWeatherPill(data, label){
+  const el = $('weatherPill');
+  if(!el || !data) return;
+  const ico = weatherIconFromCode(data.code);
+  const temp = Math.round(data.temp);
+  el.innerText = `${ico} ${temp}°C • ${label || 'Lahore'}`;
+}
+
+async function fetchWeather(lat = 31.4912, lng = 74.3618, label = 'Lahore', force = false){
+  const cached = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || 'null');
+  if(!force && cached && cached.label === label && (Date.now() - cached.ts) < 20 * 60 * 1000){
+    renderWeatherPill(cached, cached.label);
+    return;
+  }
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&current=temperature_2m,weather_code,wind_speed_10m&timezone=Asia%2FKarachi`;
+    const res = await fetch(url);
+    if(!res.ok) return;
+    const json = await res.json();
+    const curW = json && json.current;
+    if(!curW) return;
+    const payload = {
+      temp: curW.temperature_2m,
+      code: curW.weather_code,
+      wind: curW.wind_speed_10m,
+      label,
+      ts: Date.now()
+    };
+    localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(payload));
+    renderWeatherPill(payload, label);
+  }catch(_e){}
+}
+
+async function refreshWeather(useGPS = false){
+  const activeShop = getActiveShopForActions();
+  if(activeShop && activeShop.geo && activeShop.geo.lat != null && activeShop.geo.lng != null){
+    await fetchWeather(activeShop.geo.lat, activeShop.geo.lng, activeShop.area || activeShop.name, true);
+    notify('🌤️ Shop weather updated');
+    return;
+  }
+  if(useGPS && navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        fetchWeather(pos.coords.latitude.toFixed(4), pos.coords.longitude.toFixed(4), 'My Area', true);
+        notify('🌤️ GPS weather updated');
+      },
+      () => fetchWeather(31.4912, 74.3618, 'Lahore', true),
+      {timeout:6000}
+    );
+  } else {
+    await fetchWeather(31.4912, 74.3618, 'Lahore', true);
+  }
+}
+
+/* VISITOR LOGS (CLEAR SOURCE + IDENTITY) */
+function detectSourceLabel(ref){
+  const r = String(ref || '').trim();
+  if(!r) return 'Direct / QR Scan';
+  try{
+    const host = new URL(r).hostname.toLowerCase();
+    if(host.includes('whatsapp') || host.includes('wa.me')) return 'WhatsApp';
+    if(host.includes('google')) return 'Google';
+    if(host.includes('facebook') || host.includes('fb.com')) return 'Facebook';
+    if(host.includes('instagram')) return 'Instagram';
+    if(host.includes('tiktok')) return 'TikTok';
+    return host.replace(/^www\./, '');
+  }catch(_e){
+    return r.slice(0, 32);
+  }
+}
+
+function detectDeviceLabel(ua){
+  const s = String(ua || navigator.userAgent || '').toLowerCase();
+  if(s.includes('android')) return 'Android Mobile';
+  if(s.includes('iphone') || s.includes('ipad')) return 'iPhone / iOS';
+  if(s.includes('windows')) return 'Windows PC';
+  if(s.includes('mac')) return 'Mac';
+  return 'Browser';
+}
+
+function formatLogTime(ts){
+  if(!ts) return '';
+  try{
+    return new Date(ts).toLocaleString('en-PK', {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+  }catch(_e){ return ''; }
+}
+
 function getVisitorIdentity(){
   let vid=localStorage.getItem('ad_vid'), vcount=parseInt(localStorage.getItem('ad_vcount')||'0',10);
   const isReturning=Boolean(vid)&&vcount>0;
@@ -1433,17 +1542,61 @@ function getVisitorIdentity(){
 }
 async function trackVisit(pageLabel){
   const idInfo=getVisitorIdentity();
+  const refRaw = document.referrer || '';
+  const sourceLabel = detectSourceLabel(refRaw);
+  const deviceLabel = detectDeviceLabel(navigator.userAgent);
+  const signedRole = U ? `${U.role} (${U.name||U.phone||''})` : 'Guest / Customer';
   if(!activeVisitKey){
     activeVisitKey=`${idInfo.sessionId}_${Date.now()}`;
-    await fbPut(`visitorLogs/${activeVisitKey}`,{key:activeVisitKey,ts:Date.now(),visitorId:idInfo.visitorId,visitorType:idInfo.visitorType,visitCount:idInfo.visitCount,location:'Lahore, PK',source:document.referrer||'Direct',device:navigator.userAgent.slice(0,32),page:pageLabel||'Home Portal'});
-  } else await fbPut(`visitorLogs/${activeVisitKey}/page`, pageLabel||'Home Portal');
+    await fbPut(`visitorLogs/${activeVisitKey}`,{
+      key:activeVisitKey,
+      ts:Date.now(),
+      visitorId:idInfo.visitorId,
+      visitorType:idInfo.visitorType,
+      visitCount:idInfo.visitCount,
+      location:'Lahore, PK',
+      source:sourceLabel,
+      referrer:refRaw || 'Direct',
+      device:deviceLabel,
+      userLabel:signedRole,
+      page:pageLabel||'Home Portal'
+    });
+  } else {
+    await fbPut(`visitorLogs/${activeVisitKey}/page`, pageLabel||'Home Portal');
+    await fbPut(`visitorLogs/${activeVisitKey}/userLabel`, signedRole);
+  }
 }
 async function loadVisitorLogs(){ const d=await fbGet('visitorLogs'); VISITOR_LOGS=d?Object.values(d).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0)):[]; renderVisitorLogs(); }
 function renderVisitorLogs(){
   if(!$('vlist')) return;
-  $('vTotal').innerText=VISITOR_LOGS.length; $('vUnique').innerText=new Set(VISITOR_LOGS.map(x=>x.visitorId)).size; $('vReturn').innerText=VISITOR_LOGS.filter(x=>x.visitorType==='RETURNING').length;
+  $('vTotal').innerText=VISITOR_LOGS.length;
+  $('vUnique').innerText=new Set(VISITOR_LOGS.map(x=>x.visitorId)).size;
+  $('vReturn').innerText=VISITOR_LOGS.filter(x=>x.visitorType==='RETURNING').length;
   const q=(($('vq')&&$('vq').value)||'').toLowerCase().trim();
-  $('vlist').innerHTML=VISITOR_LOGS.filter(x=>!q||`${x.location||''} ${x.page||''}`.toLowerCase().includes(q)).slice(0,25).map(x=>`<div class="vis-card"><b>📍 ${esc(x.location||'Unknown')}</b> • ${esc(x.page||'')}</div>`).join('')||'<p class="small">Koi log nahi</p>';
+  const rows = VISITOR_LOGS.filter(x=>{
+    if(!q) return true;
+    const hay = `${x.visitorId||''} ${x.visitorType||''} ${x.userLabel||''} ${x.location||''} ${x.source||''} ${x.referrer||''} ${x.device||''} ${x.page||''}`.toLowerCase();
+    return hay.includes(q);
+  });
+  $('vlist').innerHTML = rows.slice(0,25).map(x=>{
+    const typeCls = x.visitorType==='RETURNING' ? 'info' : '';
+    const src = x.source || detectSourceLabel(x.referrer);
+    const dev = x.device || 'Browser';
+    const who = x.userLabel || 'Guest / Customer';
+    const when = formatLogTime(x.ts);
+    return `<div class="vis-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <b>👤 ${esc(who)} <span class="small" style="font-weight:600">(${esc(x.visitorId||'Visitor')})</span></b>
+        <span class="badge ${typeCls}">${esc(x.visitorType||'NEW')} • #${Number(x.visitCount||1)}</span>
+      </div>
+      <div class="vis-meta-row">
+        <span class="badge">🔗 From: ${esc(src)}</span>
+        <span class="badge info">📱 ${esc(dev)}</span>
+        <span class="badge warn">📄 ${esc(x.page||'Portal')}</span>
+      </div>
+      <div class="vis-detail">📍 ${esc(x.location||'Lahore, PK')}${when ? ` • 🕒 ${esc(when)}` : ''}${x.referrer && x.referrer!=='Direct' ? `<br><span class="small">Ref: ${esc(String(x.referrer).slice(0,60))}</span>` : ''}</div>
+    </div>`;
+  }).join('') || '<p class="small">Koi log nahi</p>';
 }
 async function clearVisitorLogs(){ await fbDelete('visitorLogs'); VISITOR_LOGS=[]; renderVisitorLogs(); }
 
@@ -1530,8 +1683,8 @@ async function show(){
   await loadCloudData(); updateHero();
   if(lockedShopKey){ const t=findShopByKey(lockedShopKey); if(t&&t.on!==false){ openShop(t.id); return; } $('login').classList.remove('hidden'); trackVisit('Home'); return; }
   if(!U){ $('login').classList.remove('hidden'); syncChatWidget(); trackVisit('Home'); return; }
-  if(U.role==='dukandar'){ $('duk').classList.remove('hidden'); $('dn2').innerText=U.name+' (Dukandaar)'; syncChatWidget(); myShop(); }
-  else{ $('adm').classList.remove('hidden'); syncChatWidget(); admin(); }
+  if(U.role==='dukandar'){ $('duk').classList.remove('hidden'); $('dn2').innerText=U.name+' (Dukandaar)'; syncChatWidget(); trackVisit('Dukandar Panel'); myShop(); }
+  else{ $('adm').classList.remove('hidden'); syncChatWidget(); trackVisit('Admin Panel'); admin(); }
 }
 
 function openShop(id){
@@ -1541,6 +1694,10 @@ function openShop(id){
   if(s.banner){$('dbanner').src=s.banner;$('dbanner').classList.remove('hidden');}else{$('dbanner').classList.add('hidden');}
   $('dn').innerText=s.name; $('di').innerText=(s.type||'Shop')+' • '+(s.area||''); $('dp').innerText=s.sub||'FREE'; $('dl').innerText=s.logo||'🏪';
   buildCatPills(s.items||[]); renderShopProds(s.items||[]); rc(); syncSavedUI(); syncChatWidget();
+  trackVisit('Shop: ' + s.name);
+  if(s.geo && s.geo.lat != null && s.geo.lng != null){
+    fetchWeather(s.geo.lat, s.geo.lng, s.area || s.name, false);
+  }
 }
 function switchCustomerTab(t){ $('secShop').classList.toggle('hidden',t!=='shop'); $('secCart').classList.toggle('hidden',t!=='cart'); $('bnavShop').classList.toggle('active',t==='shop'); $('bnavCart').classList.toggle('active',t==='cart'); }
 function buildCatPills(items){ const qs=['All',...new Set((items||[]).map(p=>(p.q||'').trim()).filter(Boolean))]; $('catPills').innerHTML=qs.map(q=>`<button type="button" class="cat-pill ${selectedPill===q?'active':''}" onclick="selectPill(decodeURIComponent('${encodeURIComponent(q)}'))">${esc(q)}</button>`).join(''); }
@@ -1602,6 +1759,7 @@ renderDrawerCategories();
 renderAdsBoard();
 initCookieBanner();
 show();
+fetchWeather(31.4912, 74.3618, 'Lahore', false);
 </script>
 </body>
 </html>
