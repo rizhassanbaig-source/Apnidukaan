@@ -210,6 +210,7 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
   }
   .hero-banner{grid-column:1 / -1;margin-bottom:0}
   .shops-showcase{grid-column:1 / -1;margin:0}
+  .how-banner{grid-column:1 / -1;margin:0}
   .cat-showcase{grid-column:1 / -1;margin:0}
   .ad-publish-card{grid-column:1 / -1;margin:0}
   .readme-card{grid-column:1 / -1;margin:0}
@@ -239,6 +240,34 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
 }
 .h-stat b{display:block;font-size:15px;color:#fff}
 .h-stat span{font-size:10.5px;color:#d1fae5}
+
+/* HOW IT WORKS BANNER */
+.how-banner{
+  background:linear-gradient(135deg,#064e3b 0%,#047857 60%,#059669 100%);
+  color:#fff;
+  border:1.5px solid #34d399;
+  border-radius:20px;
+  padding:15px;
+  margin:10px 0 12px;
+  box-shadow:0 10px 24px rgba(6,78,59,0.16);
+}
+.how-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+@media (max-width:720px){
+  .how-grid{grid-template-columns:repeat(2,1fr)}
+}
+.how-step{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.24);
+  border-radius:14px;
+  padding:10px;
+}
+.how-step b{display:block;font-size:13px;color:#fff;margin-bottom:3px}
+.how-step span{display:block;font-size:11.5px;color:#d1fae5;line-height:1.35}
 
 /* AD BOARD & README CARDS */
 .ad-publish-card{
@@ -589,6 +618,7 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
 
   <div class="drawer-lbl">MENU</div>
   <button class="drawer-item" onclick="toggleDrawer(false);goHome()">🏠 Home / Portal</button>
+  <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('howItWorksBanner')">🧭 How It Works</button>
   <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('adPublishSection')">📢 Ad Board & Publish</button>
   <button class="drawer-item" onclick="toggleDrawer(false);scrollToSection('readmeSection')">📘 README & Docs</button>
   <button class="drawer-item" onclick="toggleDrawer(false);openAuthModal('login')">🔐 Login / Sign Up Popup</button>
@@ -707,6 +737,23 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       <div id="shopsTicker" class="shop-name-ticker"></div>
       <div id="allShopsGrid" class="shop-grid hidden" style="margin-top:10px"></div>
     </div>
+
+    <!-- HOW IT WORKS BANNER -->
+    <section id="howItWorksBanner" class="how-banner no-print">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <span style="font-size:10.5px;background:rgba(255,255,255,0.18);padding:2px 8px;border-radius:20px;font-weight:800">HOW IT WORKS</span>
+          <b style="display:block;font-size:17px;margin-top:4px">Dukandaar Apni Shop Kaise Banayein?</b>
+        </div>
+        <button type="button" class="b sm" onclick="openAuthModal('signup')">🚀 Start Shop</button>
+      </div>
+      <div class="how-grid">
+        <div class="how-step"><b>1. Sign Up & Launch</b><span>Dukandaar account banayein aur shop name, category, area + WhatsApp dein.</span></div>
+        <div class="how-step"><b>2. 16:9 Banner & GPS</b><span>1200×675 banner aur Google Maps / GPS location save karein.</span></div>
+        <div class="how-step"><b>3. QR & Products</b><span>QR print karein, products/price add karein aur Ad Board par offer lagayein.</span></div>
+        <div class="how-step"><b>4. WhatsApp & TID</b><span>Direct WhatsApp orders lein; Rs 500 + Rs 200/50 prods plan ki TID bhejein.</span></div>
+      </div>
+    </section>
 
     <!-- 20 CATEGORIES SHOWCASE -->
     <div class="cat-showcase">
