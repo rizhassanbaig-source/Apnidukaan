@@ -242,26 +242,62 @@ header h1{margin:0;font-size:19px;font-weight:800;display:flex;align-items:cente
 
 /* AD BOARD & README CARDS */
 .ad-publish-card{
-  background:linear-gradient(135deg,#064e3b 0%,#0f766e 100%);
-  color:#fff;
-  border-color:transparent;
+  background:linear-gradient(135deg,#ffffff 0%,#ecfdf5 100%);
+  color:#062e20;
+  border:1.5px solid #6ee7b7;
 }
-.ad-publish-card .small{color:#d1fae5}
+.ad-publish-card .small{color:#047857}
+.ad-upload-box{
+  border:2px dashed #059669;
+  background:#f3fbf7;
+  border-radius:14px;
+  padding:10px;
+  margin:7px 0;
+  text-align:center;
+  cursor:pointer;
+  color:#064e3b;
+}
+.ad-img-preview{
+  width:100%;
+  aspect-ratio:16/9;
+  max-height:190px;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:12px;
+  margin-top:8px;
+  border:2px solid #059669;
+  background:#ecfdf5;
+}
 .ad-board-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:8px;
-  margin-top:10px;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:10px;
+  margin-top:12px;
 }
 .ad-board-item{
-  background:rgba(255,255,255,0.14);
-  border:1px solid rgba(255,255,255,0.26);
-  border-radius:14px;
-  padding:10px 12px;
+  background:#064e3b;
+  color:#ecfdf5;
+  border:1px solid #059669;
+  border-radius:16px;
+  padding:10px;
   font-size:12.5px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.ad-card-img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:11px;
+  display:block;
+  background:#062e20;
 }
 .ad-board-item b{display:block;font-size:14px;color:#fff}
-.ad-board-item .meta{color:#a7f3d0;font-size:11.5px;margin-top:3px}
+.ad-board-item .meta{color:#a7f3d0;font-size:11.5px;margin-top:2px}
+.ad-card-actions{display:flex;gap:6px;flex-wrap:wrap}
 .readme-card{background:#f8fafc;border-color:#cbd5e1}
 .readme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
 .readme-box{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font-size:12px}
@@ -428,8 +464,14 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
   background:linear-gradient(135deg,#e8f8f0 0%,#f7fcfa 60%,#e3f5ec 100%);
   border:1.5px solid var(--mint-border);border-radius:20px;padding:14px;margin-bottom:10px;overflow:hidden;
 }
-.shop-banner-img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px;border:1.5px solid var(--mint-border);background:#d1fae5}
-.banner-preview{width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-top:8px;border:2px solid #059669}
+.shop-banner-img{
+  width:100%;aspect-ratio:16/9;max-height:230px;object-fit:cover;object-position:center top;
+  border-radius:14px;display:block;margin-bottom:12px;border:1.5px solid var(--mint-border);background:#d1fae5;
+}
+.banner-preview{
+  width:100%;aspect-ratio:16/9;max-height:190px;object-fit:cover;object-position:center top;
+  border-radius:12px;margin-top:10px;border:2px solid #059669;background:#ecfdf5;
+}
 .pill-row{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
 .pill-row::-webkit-scrollbar{display:none}
 .cat-pill{width:auto;margin:0;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;background:#e6f6ee;color:#064e3b;border:1px solid var(--mint-border);box-shadow:none}
@@ -697,19 +739,28 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
       </div>
     </div>
 
-    <!-- AD BOARD (REPLACED CUSTOMER QR & LOGIN BARS) -->
+    <!-- AD BOARD (WITH PICTURE UPLOAD, PREVIEW, SHARE & DELETE) -->
     <section id="adPublishSection" class="card ad-publish-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <div>
-          <b style="font-size:16px">📢 TapBazar Ad Board</b>
-          <div class="small">Apni dukaan ka offer ya ad publish karein aur WhatsApp par share karein</div>
+          <b style="font-size:16px;color:#064e3b">📢 TapBazar Ad Board</b>
+          <div class="small">Apni dukaan ka offer, tasveer aur ad publish karein aur WhatsApp par share karein</div>
         </div>
-        <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35)">Live Ads</span>
+        <span class="badge">Live Ads</span>
       </div>
       <div class="row" style="margin-top:8px">
-        <input id="adTitle" placeholder="Offer / Ad Title (e.g. Eid Flat 20% Off)" style="background:#fff;color:#062e20">
-        <input id="adPrice" placeholder="Price (e.g. Rs 1,800)" style="background:#fff;color:#062e20">
-        <input id="adShop" value="SM footwear Pakistan" placeholder="Shop Name" style="background:#fff;color:#062e20">
+        <input id="adTitle" placeholder="Offer / Ad Title (e.g. Eid Flat 20% Off)">
+        <input id="adPrice" placeholder="Price (e.g. Rs 1,800)">
+        <input id="adShop" value="SM footwear Pakistan" placeholder="Shop Name">
+      </div>
+      <div class="ad-upload-box" onclick="$('adImg').click()">
+        <div style="font-weight:800;font-size:13px">📸 Ad Picture Lagayein (Tap Karein — 16:9 Recommended)</div>
+        <div class="small">Optional tasveer preview ke saath board par publish hogi</div>
+        <input type="file" id="adImg" accept="image/*" class="hidden" onchange="handleAdImg(this)">
+      </div>
+      <div id="adImgPreviewWrap" class="hidden" style="margin-bottom:8px">
+        <img id="adImgPrev" class="ad-img-preview" alt="Ad Image Preview">
+        <button type="button" class="r sm" style="margin-top:6px" onclick="clearAdImg()">✖ Picture Hatayein</button>
       </div>
       <div class="row">
         <button type="button" onclick="publishAd(false)">🚀 Publish Ad</button>
@@ -841,10 +892,10 @@ button.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
         </div>
         <div class="img-upload-box" onclick="$('sbanner').click()">
           <div style="font-weight:700;color:#047857;font-size:13px">📢 Header / Bio Picture Lagayein (Tap Karein)</div>
-          <div class="small">Customer ko dukaan ke top par advertising banner nazar aayega</div>
+          <div class="small">Recommended: Wide 16:9 banner (1200×675, text center/top safe)</div>
           <input type="file" id="sbanner" accept="image/*" class="hidden" onchange="handleBannerImg(this)">
-          <img id="bannerPrev" class="banner-preview hidden" alt="Banner Preview">
         </div>
+        <img id="bannerPrev" class="banner-preview hidden" alt="Banner Preview">
       </div>
       <div class="share-box">
         <b style="font-size:14px;color:#064e3b">📱 Real Dukaan Ka QR Code & Link:</b>
@@ -999,7 +1050,7 @@ let U = JSON.parse(localStorage.getItem('u')||'null'),
     SAVED_SHOPS = JSON.parse(localStorage.getItem('tb_saved_shops')||'[]'),
     ADS = JSON.parse(localStorage.getItem('tb_ads')||'[]'),
     VISITOR_LOGS = [],
-    cur = null, cart = [], tempImg = '', scanStream = null, scanTimer = null,
+    cur = null, cart = [], tempImg = '', tempAdImg = '', scanStream = null, scanTimer = null,
     selectedPill = 'All', authMode = 'login', customerCoords = null;
 
 let activeVisitKey = null, activeChatMode = null;
@@ -1013,31 +1064,95 @@ function scrollToSection(id){
   setTimeout(()=>{ const el = $(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
 }
 
+function handleAdImg(inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const rat = Math.min(1200 / img.width, 675 / img.height, 1);
+      c.width = Math.round(img.width * rat);
+      c.height = Math.round(img.height * rat);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      tempAdImg = c.toDataURL('image/jpeg', 0.78);
+      $('adImgPrev').src = tempAdImg;
+      $('adImgPreviewWrap').classList.remove('hidden');
+      notify('📸 Ad picture ready!');
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function clearAdImg(){
+  tempAdImg = '';
+  if($('adImg')) $('adImg').value = '';
+  if($('adImgPrev')) $('adImgPrev').src = '';
+  if($('adImgPreviewWrap')) $('adImgPreviewWrap').classList.add('hidden');
+}
+
 function renderAdsBoard(){
   const box = $('adsBoard'); if(!box) return;
   if(!ADS.length){
-    box.innerHTML = '<div class="ad-board-item"><b>SM footwear Pakistan</b><div class="meta">Walton Road • Rs 500+ Plan</div></div>';
+    box.innerHTML = `<div class="ad-board-item">
+      <div><b>SM footwear Pakistan</b><div class="meta">Walton Road • Rs 500+ Plan</div></div>
+      <div class="ad-card-actions">
+        <button type="button" class="wa sm" onclick="shareAdWAByIndex(-1)">📲 Share</button>
+      </div>
+    </div>`;
     return;
   }
-  box.innerHTML = ADS.slice(0,8).map(a=>`<div class="ad-board-item"><b>${esc(a.title)}</b><div class="meta">${esc(a.price||'Best Price')} • ${esc(a.shop||'TapBazar')}</div></div>`).join('');
+  box.innerHTML = ADS.slice(0,12).map((a,idx)=>`<div class="ad-board-item">
+    <div>
+      ${a.img ? `<img src="${a.img}" class="ad-card-img" alt="${esc(a.title)}">` : ''}
+      <b style="margin-top:${a.img?'8px':'0'}">${esc(a.title)}</b>
+      <div class="meta">${esc(a.price||'Best Price')} • ${esc(a.shop||'TapBazar')}</div>
+    </div>
+    <div class="ad-card-actions">
+      <button type="button" class="wa sm" onclick="shareAdWAByIndex(${idx})">📲 Share</button>
+      <button type="button" class="r sm" onclick="deleteAd(${idx})">🗑️ Delete</button>
+    </div>
+  </div>`).join('');
+}
+
+function shareAdWAByIndex(idx){
+  const text = idx < 0
+    ? 'TapBazar Ad: SM footwear Pakistan (Walton Road, Lahore) | https://tapbazar-omega.vercel.app/'
+    : (() => {
+        const a = ADS[idx]; if(!a) return '';
+        return `TapBazar Ad: ${a.title} (${a.price||'Best Price'}) - ${a.shop||'TapBazar'} | https://tapbazar-omega.vercel.app/`;
+      })();
+  if(!text) return;
+  window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+async function deleteAd(idx){
+  const target = ADS[idx]; if(!target) return;
+  ADS.splice(idx, 1);
+  localStorage.setItem('tb_ads', JSON.stringify(ADS));
+  if(target.id) await fbDelete(`ads/${target.id}`);
+  renderAdsBoard();
+  notify('🗑️ Ad delete ho gaya!');
 }
 
 async function publishAd(sendWA){
   const title = ($('adTitle').value||'').trim();
   const price = ($('adPrice').value||'').trim() || 'Best Price';
-  const shop = ($('adShop').value||'').trim() || 'TapBazar';
+  const shop = ($('adShop').value||'').trim() || 'SM footwear Pakistan';
   if(!title) return notify('⚠️ Offer / Ad title likhein!');
-  const item = {id:Date.now(),title,price,shop,ts:Date.now()};
+  const item = {id:Date.now(),title,price,shop,img:tempAdImg||'',ts:Date.now()};
   ADS.unshift(item);
   ADS = ADS.slice(0,12);
   localStorage.setItem('tb_ads', JSON.stringify(ADS));
   await fbPut(`ads/${item.id}`, item);
   $('adTitle').value = '';
   $('adPrice').value = '';
+  clearAdImg();
   renderAdsBoard();
   notify('✅ Ad board mein publish ho gaya!');
   if(sendWA){
-    const text = `TapBazar Ad: ${title} (${price}) - ${shop} | https://tapbazar-omega.vercel.app`;
+    const text = `TapBazar Ad: ${title} (${price}) - ${shop} | https://tapbazar-omega.vercel.app/`;
     window.open(`https://wa.me/${SUPPORT_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
   }
 }
@@ -1246,7 +1361,22 @@ async function handleScannedValue(raw){ let k=(raw||'').trim(); if(!k) return; i
 function openManualShop(){ handleScannedValue(($('manualShopInput').value||'').trim()); }
 function goHome(){ stopScanner(); cur=null; if(window.location.search.includes('shop=')) window.location.href=window.location.origin+window.location.pathname; else show(); }
 
-function handleBannerImg(inp){ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{ const img=new Image(); img.onload=async()=>{ const c=document.createElement('canvas'), rat=Math.min(720/img.width,360/img.height,1); c.width=Math.round(img.width*rat); c.height=Math.round(img.height*rat); c.getContext('2d').drawImage(img,0,0,c.width,c.height); const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone)); if(my){ my.banner=c.toDataURL('image/jpeg',0.72); await syncShopToCloud(my); myShop(); notify('🖼️ Banner save!'); } }; img.src=e.target.result; }; r.readAsDataURL(f); }
+function handleBannerImg(inp){
+  const f=inp.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=async()=>{
+      const c=document.createElement('canvas'), rat=Math.min(1200/img.width,675/img.height,1);
+      c.width=Math.round(img.width*rat); c.height=Math.round(img.height*rat);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone));
+      if(my){ my.banner=c.toDataURL('image/jpeg',0.8); await syncShopToCloud(my); myShop(); notify('🖼️ Banner save!'); }
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
 async function removeShopBanner(){ const my=S.find(s=>normPhone(s.phone)===normPhone(U.phone)); if(!my) return; delete my.banner; await syncShopToCloud(my); myShop(); }
 function handleImg(inp){ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'), m=220; let w=img.width,h=img.height; if(w>h){if(w>m){h*=m/w;w=m;}}else{if(h>m){w*=m/h;h=m;}} c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h); tempImg=c.toDataURL('image/jpeg',0.65); $('imgPrev').src=tempImg; $('imgPrev').classList.remove('hidden'); }; img.src=e.target.result; }; r.readAsDataURL(f); }
 
